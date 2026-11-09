@@ -523,13 +523,16 @@
       '<span class="tier tier-' + m.tier + '">' + esc(E.tierLabel(m.tier)) + '</span></div>' +
       '<p class="conclusion-price beginner-only">单次约 <b>¥' + fmt(pick.cost, 3) + '</b> · 每天 ' + state.callsPerDay + ' 次约 <b>¥' + fmt(monthly, 2) + '/月</b></p>' +
       '<p class="conclusion-price dev-only">本步约 <b>¥' + fmt(pick.cost, 3) + '</b> · ' + esc(priceShort(m)) + ' / 百万 token</p>' +
+      '<div class="why-pick"><div class="why-label">为什么是它</div>' +
       '<ul class="conclusion-reasons">' + reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      ((pick.cautions && pick.cautions.length) ? '<div class="why-caution">要注意：' + esc(pick.cautions.slice(0, 2).join('；')) + '</div>' : '') +
+      '</div>' +
       '<ol class="next-steps">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
       '<div class="conclusion-actions">' +
       '<button class="btn btn-primary" id="copyFirstPrompt">复制第一句提示词</button>' +
       (m.url ? '<a class="btn btn-ghost" href="' + esc(m.url) + '" target="_blank" rel="noopener">打开 ' + esc(m.name) + ' 官网</a>' : '') +
       '<button class="btn btn-ghost" id="sharePlanBtn">复制分享链接</button>' +
-      '<button class="btn btn-ghost" id="showAllSteps">展开每一步</button>' +
+      '<button class="btn btn-ghost" id="showAllSteps">展开完整拆解</button>' +
       '<label class="calls-input">每天 <input id="callsPerDay" type="number" min="1" value="' + state.callsPerDay + '"> 次</label>' +
       '</div></section>';
   }
@@ -634,6 +637,15 @@
 
     bindScoreHelp($('results'));
     bindResultFeedback(plan);
+    var det = $('resultDetails');
+    if (det) {
+      var sum = det.querySelector('summary');
+      if (sum) sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        det.open = !det.open;
+        if (det.open) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     $('routeTabs').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-route]'); if (!b) return;

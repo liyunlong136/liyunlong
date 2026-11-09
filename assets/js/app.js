@@ -1002,7 +1002,8 @@
       if (state.lib.country === 'cn' && m.country !== 'CN') return false;
       if (state.lib.country === 'global' && m.country === 'CN') return false;
       if (state.lib.country === 'open' && !m.open) return false;
-      if (state.lib.tier !== 'all' && String(m.tier) !== state.lib.tier) return false;
+      if (state.lib.tier === 'top') { if (m.tier < 4) return false; }
+      else if (state.lib.tier !== 'all' && String(m.tier) !== state.lib.tier) return false;
       if (state.lib.flag === 'cn' && m.country !== 'CN') return false;
       if (state.lib.flag === 'private' && !m.open) return false;
       if (state.lib.flag === 'filed' && m.country !== 'CN') return false;
@@ -1059,6 +1060,30 @@
         : { k: '免费', c: 'ok', t: '当前价格为 0' });
     }
     return f;
+  }
+
+  function renderTopModels() {
+    var box = $('topModelList');
+    if (!box) return;
+    function avg(m) {
+      var d = m.dims, n = 0, s = 0;
+      E.DIMS.forEach(function (k) { n++; s += d[k]; });
+      return s / n;
+    }
+    function pick(country) {
+      return MODELS.filter(function (m) {
+        return m.tier >= 4 && (country === 'CN' ? m.country === 'CN' : m.country !== 'CN');
+      }).sort(function (a, b) { return b.tier - a.tier || avg(b) - avg(a); }).slice(0, 5);
+    }
+    var list = pick('CN').concat(pick('GLOBAL'));
+    box.innerHTML = list.map(function (m) {
+      return '<button class="top-card js-model" data-model="' + esc(m.id) + '">' +
+        '<span class="top-flag">' + (m.country === 'CN' ? '国产' : '海外') + '</span>' +
+        '<b>' + esc(m.name) + '</b>' +
+        '<span class="top-sub">' + esc(m.vendor) + ' · ' + esc(E.tierLabel(m.tier)) + '</span>' +
+        '<span class="top-meta">' + priceShort(m) + ' ' + evidenceBadge(m) + '</span>' +
+        '</button>';
+    }).join('');
   }
 
   function renderLibrary() {
@@ -1562,6 +1587,7 @@
     renderPriceSync();
     renderLibStats();
     renderLibrary();
+    renderTopModels();
     renderAbout();
     var md = $('modelDlg');
     if (md && md.open && md.getAttribute('data-id')) {
@@ -1846,9 +1872,23 @@
     }, true);
   }
 
+  function updateVisitTime() {
+    var el = $('visitTime');
+    if (!el) return;
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    el.textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    el.title = '这是你本次打开页面的时间；数据版本见页脚';
+  }
+
   function init() {
     document.body.dataset.audience = state.audience;
     installDialogFocus();
+    updateVisitTime();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updateVisitTime();
+    });
     bind();
     applyPrices(window.MP_PRICES);
     renderPriceSync();
@@ -1874,6 +1914,7 @@
     renderAbout();
     renderLibStats();
     renderLibrary();
+    renderTopModels();
     renderAlgoNav(); renderAlgos();
     renderPromptFilters(); renderPrompts();
     renderSolutions(); initCalc();

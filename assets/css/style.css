@@ -1068,3 +1068,20 @@ details.panel.optional-fold[open]>.panel-head{margin-bottom:16px}
   .result-feedback{padding:10px 12px}
   .rf-actions .btn{flex:1 1 30%;justify-content:center}
 }
+
+
+/* 顶尖模型 */
+.top-models{margin:0 0 18px}
+.top-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.top-card{
+  text-align:left;border:1px solid var(--line);border-radius:11px;padding:10px;
+  background:rgba(12,18,32,.55);color:var(--txt);cursor:pointer;transition:.18s;
+  display:flex;flex-direction:column;gap:3px;min-width:0
+}
+.top-card:hover{border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.05)}
+.top-flag{font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 4px;align-self:flex-start}
+.top-card b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-sub{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{font-size:10px;color:var(--muted);margin-top:2px}
+@media(max-width:900px){.top-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.top-grid{grid-template-columns:repeat(2,1fr)}}

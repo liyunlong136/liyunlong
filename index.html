@@ -66,7 +66,7 @@
   <!-- ================= 选型 ================= -->
   <section class="view active" id="view-pick">
     <div class="hero">
-      <span class="kicker"><i></i> 免费 · 无登录 · 数据快照 <span id="dataDate">—</span></span>
+      <span class="kicker"><i></i> 免费 · 无登录 · 本次访问 <span id="visitTime">—</span></span>
       <h1>告诉我你要做什么，<br><span class="grad">帮你选模型、估费用、写好第一句提示词。</span></h1>
       <p class="hero-sub">不用懂 token，也不用背提示词。说清产出、时间和预算，拆解、选型、模式、第一句话都给你安排好。也可以直接上传<strong>截图、PDF、Word 或代码</strong>，从你的文件开始。</p>
       <div class="hero-stats">
@@ -170,6 +170,15 @@
         <button class="btn btn-ghost btn-sm" data-view="solutions">看全部方案</button>
       </div>
       <div class="task-grid" id="taskGrid"></div>
+    </section>
+
+    <section class="top-models" id="topModels">
+      <div class="th-head">
+        <div><span class="kicker">顶尖模型</span><h2>国内外一线模型</h2>
+          <p>先看第一梯队，再进模型库按价格、上下文和证据等级筛。</p></div>
+        <button class="btn btn-ghost btn-sm" data-view="models">查看全部 125 个</button>
+      </div>
+      <div class="top-grid" id="topModelList"></div>
     </section>
 
     <section class="rank-home" id="rankHome">
@@ -335,6 +344,7 @@
       <button class="fchip" data-tier="3">L3 主力</button>
       <button class="fchip" data-tier="4">L4 旗舰</button>
       <button class="fchip" data-tier="5">L5 顶级</button>
+      <button class="fchip" data-tier="top">L4+ 顶尖</button>
     </div>
     <div class="filters" id="libFlagFilters">
       <button class="fchip on" data-flag="all">全部</button>

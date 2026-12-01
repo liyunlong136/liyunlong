@@ -17,8 +17,7 @@
       { api: 'gpt-5.5-mini', id: 'gpt-5.5-mini' }, { api: 'gpt-5.5', id: 'gpt-5.5' }, { api: 'gpt-5.1', id: 'gpt-5.1' }
     ] }
   };
-  var state = { provider: 'zhipu', key: '', running: false, mode: 'prompt', ctls: [], cancelRequested: false };
-  var TIMEOUT_MS = 45000;
+  var state = { provider: 'zhipu', key: '', running: false, mode: 'prompt' };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -57,26 +56,7 @@
       '【输出格式】按「目标复述 / 3 个判断 / 下一步」三节输出，总字数 500 以内。';
   }
 
-  function applyModeUI() {
-    var promptMode = state.mode === 'prompt';
-    var tagA = document.querySelector('#view-pk .pk-col .pk-tag');
-    var tagB = document.querySelector('#view-pk .pk-col.expert .pk-tag');
-    var hint = document.getElementById('pkModeHint');
-    if (tagA) tagA.textContent = promptMode ? '普通提示词' : '模型 A';
-    if (tagB) tagB.textContent = promptMode ? '专家提示词' : '模型 B';
-    $('pkModelB').disabled = promptMode;
-    if (hint) {
-      hint.textContent = promptMode
-        ? '同一模型，只换提示词：排除模型差异。'
-        : '同一提示词，只换模型：排除提示词差异。';
-    }
-    $('pkMode').querySelectorAll('button').forEach(function (x) {
-      x.classList.toggle('on', x.getAttribute('data-pk-mode') === state.mode);
-    });
-  }
-
   function buildPrompts() {
-    applyModeUI();
     var topic = ($('pkTopic').value || '').trim();
     if (!topic) return;
     var structured = '';
@@ -88,7 +68,6 @@
     }
 
     if (state.mode === 'prompt') {
-      // 同模型比提示词：两侧锁同一个模型，只换提示词
       var ma = selectedModel('pkModelA');
       $('pkModelB').value = $('pkModelA').value;
       $('pkModelB').disabled = true;
@@ -98,16 +77,7 @@
       $('pkPromptA').value = topic;
       $('pkPromptB').value = structured;
     } else {
-      // 同提示词比模型：两侧同提示词，必须不同模型
       $('pkModelB').disabled = false;
-      var mb = selectedModel('pkModelB');
-      if (mb && $('pkModelA').value === $('pkModelB').value) {
-        var opts2 = $('pkModelB').options;
-        for (var j = 0; j < opts2.length; j++) {
-          if (opts2[j].value !== $('pkModelA').value) { $('pkModelB').value = opts2[j].value; break; }
-        }
-        mb = selectedModel('pkModelB');
-      }
       $('pkPromptA').value = structured;
       $('pkPromptB').value = structured;
     }
@@ -136,38 +106,19 @@
     var payload = { model: apiModel, messages: [{ role: 'user', content: prompt }] };
     if (/openai/i.test(preset.name)) { payload.max_completion_tokens = maxTokens; }
     else { payload.max_tokens = maxTokens; payload.temperature = 0.6; }
-    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timedOut = false;
-    var timer = null;
-    if (ctl) {
-      state.ctls.push(ctl);
-      timer = setTimeout(function () { timedOut = true; try { ctl.abort(); } catch (e) { } }, TIMEOUT_MS);
+    var res = await fetch(preset.base.replace(/\/$/, '') + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      var txt = await res.text();
+      throw new Error('HTTP ' + res.status + '：' + txt.slice(0, 120));
     }
-    try {
-      var opts = {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-        body: JSON.stringify(payload)
-      };
-      if (ctl) opts.signal = ctl.signal;
-      var res = await fetch(preset.base.replace(/\/$/, '') + '/chat/completions', opts);
-      if (!res.ok) {
-        var txt = await res.text();
-        throw new Error('HTTP ' + res.status + '：' + txt.slice(0, 120));
-      }
-      var data = await res.json();
-      var text = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
-      var u = data.usage || {};
-      return { text: text || '（返回为空）', inTok: u.prompt_tokens || null, outTok: u.completion_tokens || null, ms: performance.now() - t0 };
-    } catch (e) {
-      if (e && (e.name === 'AbortError' || (ctl && ctl.signal.aborted))) {
-        throw new Error(timedOut ? '请求超过 ' + Math.round(TIMEOUT_MS / 1000) + ' 秒未返回，已自动中断' : '已手动取消');
-      }
-      throw e;
-    } finally {
-      if (timer) clearTimeout(timer);
-      if (ctl) state.ctls = state.ctls.filter(function (c) { return c !== ctl; });
-    }
+    var data = await res.json();
+    var text = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
+    var u = data.usage || {};
+    return { text: text || '（返回为空）', inTok: u.prompt_tokens || null, outTok: u.completion_tokens || null, ms: performance.now() - t0 };
   }
 
   function outputHtml(r, model) {
@@ -278,21 +229,6 @@
     if ($('pkRun')) $('pkRun').textContent = hasKey ? '生成对比（会发送到厂商）' : '生成对比';
   }
 
-  function setRunningUI(running) {
-    state.running = running;
-    if (running) state.cancelRequested = false;
-    if ($('pkCancel')) $('pkCancel').hidden = !running;
-    if ($('pkRun')) $('pkRun').disabled = running;
-  }
-
-  function cancelRunning() {
-    if (!state.running) return;
-    state.cancelRequested = true;
-    state.ctls.forEach(function (c) { try { c.abort(); } catch (e) { } });
-    $('pkOutA').innerHTML = '<div class="pk-loading">取消中…</div>';
-    $('pkOutB').innerHTML = '<div class="pk-loading">取消中…</div>';
-  }
-
   async function runLive() {
     buildPrompts();
     var key = ($('pkKey').value || '').trim();
@@ -316,19 +252,14 @@
     var p = PRESETS[state.provider];
     var ma = selectedModel('pkModelA'), mb = selectedModel('pkModelB');
     var apiA = $('pkModelA').value, apiB = $('pkModelB').value;
-    setRunningUI(true);
-    $('pkOutA').innerHTML = '<div class="pk-loading">正在调用…（单侧最长 45 秒，可点「取消请求」）</div>';
-    $('pkOutB').innerHTML = '<div class="pk-loading">正在调用…（单侧最长 45 秒，可点「取消请求」）</div>';
+    state.running = true;
+    $('pkOutA').innerHTML = '<div class="pk-loading">正在调用…</div>';
+    $('pkOutB').innerHTML = '<div class="pk-loading">正在调用…</div>';
     try {
       var results = await Promise.allSettled([
         callModel(p, key, apiA, $('pkPromptA').value, 800),
         callModel(p, key, apiB, $('pkPromptB').value, 800)
       ]);
-      if (state.cancelRequested) {
-        setOutputs('<div class="pk-error">已取消请求，本次没有产生结果。</div>',
-          '<div class="pk-error">已取消请求，本次没有产生结果。</div>', '');
-        return;
-      }
       var ra = results[0].status === 'fulfilled' ? results[0].value : null;
       var rb = results[1].status === 'fulfilled' ? results[1].value : null;
       if (ra) ra.cost = (ma.priceIn * ra.inTok + ma.priceOut * ra.outTok) / 1e6;
@@ -336,27 +267,25 @@
       var errA = results[0].status === 'rejected' ? results[0].reason.message : '';
       var errB = results[1].status === 'rejected' ? results[1].reason.message : '';
       setOutputs(
-        ra ? outputHtml(ra, ma) : '<div class="pk-error">调用失败：' + esc(errA) + '<br><span>常见原因：Key 无效、模型名不对、浏览器被 CORS 拦截，或请求超过 45 秒。</span><button class="btn btn-sm" data-pk-retry>重试</button></div>',
-        rb ? outputHtml(rb, mb) : '<div class="pk-error">调用失败：' + esc(errB) + '<br><span>如果两边都失败，多半是 CORS；请换供应商或部署一个代理。</span><button class="btn btn-sm" data-pk-retry>重试</button></div>',
+        ra ? outputHtml(ra, ma) : '<div class="pk-error">调用失败：' + esc(errA) + '<br><span>常见原因：Key 无效、模型名不对、浏览器被 CORS 拦截。</span></div>',
+        rb ? outputHtml(rb, mb) : '<div class="pk-error">调用失败：' + esc(errB) + '<br><span>如果两边都失败，多半是 CORS；请换供应商或部署一个代理。</span></div>',
         diffHtml($('pkPromptA').value, $('pkPromptB').value, ma, mb, ra, rb)
       );
       if (window.MPTrack) MPTrack.event('pk_live', { okA: !!ra, okB: !!rb, provider: state.provider });
     } catch (e) {
       setOutputs('<div class="pk-error">' + esc(e.message) + '</div>', '', '');
-    } finally {
-      state.ctls = [];
-      setRunningUI(false);
-    }
+    } finally { state.running = false; }
   }
 
   function saveKey() {
-    // 只放内存：不写 localStorage/sessionStorage，刷新即失效，降低 XSS 读取风险
     state.key = $('pkKey').value.trim();
+    try { sessionStorage.setItem('mp_pk_key', state.key); } catch (e) { }
     updateRunLabel();
   }
 
   function init() {
     if (!$('pkTopic')) return;
+    try { var k = sessionStorage.getItem('mp_pk_key'); if (k) { $('pkKey').value = k; state.key = k; } } catch (e) { }
     fillModels();
     buildPrompts();
     $('pkProvider').addEventListener('change', function () {
@@ -376,26 +305,14 @@
     $('pkMode').addEventListener('click', function (e) {
       var b = e.target.closest('[data-pk-mode]'); if (!b) return;
       state.mode = b.getAttribute('data-pk-mode');
-      if (state.mode === 'model') {
-        // 同提示词比模型：两侧必须是不同模型，否则没有可比性
-        var av = $('pkModelA').value, bv = $('pkModelB').value;
-        if (av === bv) {
-          var opts = $('pkModelB').options;
-          for (var i = 0; i < opts.length; i++) {
-            if (opts[i].value !== av) { $('pkModelB').value = opts[i].value; break; }
-          }
-        }
-      }
+      $('pkMode').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
       buildPrompts();
     });
     $('pkRun').addEventListener('click', function () { saveKey(); runLive(); });
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('[data-pk-retry]')) { saveKey(); runLive(); }
-    });
     $('pkDemo').addEventListener('click', runDemo);
-    if ($('pkCancel')) $('pkCancel').addEventListener('click', cancelRunning);
     $('pkClearKey').addEventListener('click', function () {
       $('pkKey').value = ''; state.key = '';
+      try { sessionStorage.removeItem('mp_pk_key'); } catch (e) { }
     });
     $('pkKey').addEventListener('change', saveKey);
     $('pkKey').addEventListener('input', updateRunLabel);

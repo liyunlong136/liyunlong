@@ -16,11 +16,12 @@ function load(files) {
 }
 const ctx = load([
   'data/models.js', 'data/models-extra-cn.js', 'data/models-extra-global.js', 'data/models-extra-2.js',
-  'data/prices.js', 'data/task-hall.js', 'data/solutions.js', 'data/tasks.js',
+  'data/models-extra-global2.js', 'data/models-extra-global3.js',
+  'data/prices.js', 'data/price-history.js', 'data/task-hall.js', 'data/solutions.js', 'data/tasks.js',
   'data/prompts-extra.js', 'data/prompts-pack-1.js', 'data/prompts-pack-2.js',
   'data/prompts-pack-3.js', 'data/prompts-pack-4.js', 'data/prompts-pack-5.js'
 ]);
-const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || []);
+const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || []).concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || []);
 const PRICES = (ctx.MP_PRICES && ctx.MP_PRICES.entries) || {};
 MODELS.forEach(m => {
   const p = PRICES[m.id];
@@ -127,7 +128,7 @@ function ctxText(n) {
 }
 function tier(t) { return 'L' + t + ' ' + ({ 1: '免费', 2: '轻量', 3: '主力', 4: '旗舰', 5: '顶级' }[t] || ''); }
 function confLabel(c) {
-  return c === 'official' ? '官方价' : (c === 'ref' ? '折算价' : '推算价（非官方，下单前核对）');
+  return c === 'official' ? '官方价' : (c === 'ref' ? '折算价' : '推算价（下单前核对）');
 }
 function sourceLabel(m) {
   var map = { zhipu: '智谱官网', volc: '火山方舟', deepseek: 'DeepSeek 官网', hunyuan: '腾讯混元官网' };
@@ -182,8 +183,77 @@ function write(rel, html) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, html, 'utf8');
 }
+function whenNotToPick(m) {
+  var w = [];
+  var weakest = Object.keys(m.dims || {}).sort(function (a, b) { return m.dims[a] - m.dims[b]; }).slice(0, 2);
+  weakest.forEach(function (k) {
+    var label = ({ reasoning: '推理', coding: '代码', writing: '写作', chinese: '中文', longctx: '长文本', vision: '视觉', agent: 'Agent', math: '数学', speed: '速度', value: '性价比' })[k] || k;
+    w.push('如果你的核心需求是「' + label + '」，它不是最优选');
+  });
+  if (m.tier >= 4) w.push('如果你的预算很紧，同档更便宜的模型可能够用');
+  if (m.ctx && m.ctx <= 32768) w.push('如果你的资料超过 3 万字，它装不下，需要换长上下文模型');
+  if (m.open) w.push('如果你没有 GPU 或运维能力，"自托管零价"并不等于零成本');
+  if (m.country !== 'CN') w.push('如果你需要国内直连和发票结算，它会带来合规与采购成本');
+  if (m.priceConf === 'est') w.push('如果你要做正式采购决策，先按官网价重新核一遍');
+  return w.slice(0, 3).join('；') + '。';
+}
+function altReasonFor(m) {
+  var pool = MODELS.filter(function (x) { return x.id !== m.id && Math.abs(x.tier - m.tier) <= 1; });
+  if (!pool.length) return '同档位暂时没有其它模型可选，建议比较相邻等级。';
+  var band = (m.priceIn || 0) * 0.7 + (m.priceOut || 0) * 0.3;
+  var near = pool.sort(function (a, b) {
+    var pa = (a.priceIn || 0) * 0.7 + (a.priceOut || 0) * 0.3;
+    var pb = (b.priceIn || 0) * 0.7 + (b.priceOut || 0) * 0.3;
+    return Math.abs(pa - band) - Math.abs(pb - band);
+  })[0];
+  return '同档位里，' + near.name + ' 价格带最接近（' + priceCell(near) + '，' + tier(near.tier) + '）；如果它的强项正好是你的需求，就优先考虑它。';
+}
 function modelPage(m) {
-  var alts = MODELS.filter(x => x.id !== m.id && x.tier === m.tier).slice(0, 6);
+  // 同级对比：按能力向量余弦相似 + 价格带 + 同地区/同厂商取 6 个，并给出"为什么和它比"
+function dimVec(mm) {
+  var d = mm.dims || {};
+  return ['reasoning','coding','writing','chinese','longctx','vision','agent','math','value','speed']
+    .map(function (k) { return typeof d[k] === 'number' ? d[k] : (k === 'speed' ? (mm.speed || 5) : (k === 'value' ? 5 : 5)); });
+}
+function cosSim(a, b) {
+  var va = dimVec(a), vb = dimVec(b), dot = 0, na = 0, nb = 0;
+  for (var i = 0; i < va.length; i++) { dot += va[i] * vb[i]; na += va[i] * va[i]; nb += vb[i] * vb[i]; }
+  if (!na || !nb) return 0;
+  return dot / Math.sqrt(na * nb);
+}
+function priceBand(mm) {
+  var p = (mm.priceIn || 0) * 0.7 + (mm.priceOut || 0) * 0.3;
+  if (p <= 0) return 0;
+  if (p < 1) return 1;
+  if (p < 4) return 2;
+  if (p < 12) return 3;
+  if (p < 30) return 4;
+  return 5;
+}
+function altReason(x) {
+  var why = [];
+  if (x.country === m.country) why.push(x.country === 'CN' ? '同为国产，接入与合规路径相近' : '同为海外服务，接入方式相近');
+  else why.push(x.country === 'CN' ? '国内直连，延迟与合规更省心' : '海外服务，能力上限更高');
+  if (x.vendor === m.vendor) why.push('同厂牌，接口与计费口径一致');
+  if (Math.abs(x.tier - m.tier) <= 1) why.push('等级相邻（第 ' + x.tier + ' 档）');
+  var band = priceBand(x) - priceBand(m);
+  if (band === 0) why.push('价格在同一档');
+  else if (band < 0) why.push('更便宜');
+  else why.push('更贵但更强');
+  return why.slice(0, 2).join('，');
+}
+var alts = MODELS.filter(function (x) { return x.id !== m.id; })
+  .map(function (x) {
+    var sim = cosSim(x, m);
+    var sameVendor = x.vendor === m.vendor ? 0.06 : 0;
+    var sameCountry = x.country === m.country ? 0.03 : 0;
+    var tierNear = Math.abs(x.tier - m.tier) <= 1 ? 0.08 : (Math.abs(x.tier - m.tier) === 2 ? 0.02 : -0.05);
+    var bandNear = priceBand(x) === priceBand(m) ? 0.10 : (Math.abs(priceBand(x) - priceBand(m)) === 1 ? 0.03 : -0.04);
+    return { x: x, rank: sim + sameVendor + sameCountry + tierNear + bandNear, sim: sim };
+  })
+  .sort(function (a, b) { return b.rank - a.rank; })
+  .slice(0, 6)
+  .map(function (o) { o.x.whyCompare = altReason(o.x); return o.x; });
   var body = '<p class="crumb"><a href="../model/index.html">模型库</a> / ' + esc(m.vendor) + '</p>' +
     '<h1>' + esc(m.name) + '</h1><p class="lead">' + esc(m.desc) + '</p>' +
     '<div class="meta"><span>' + esc(m.vendor) + '</span><span>' + tier(m.tier) + '</span><span>' + (m.open ? '开源自托管' : 'API 调用') + '</span><span>' + (m.country === 'CN' ? '国内直连' : '海外服务') + '</span></div>' +
@@ -192,17 +262,38 @@ function modelPage(m) {
     '<section><h2>适合什么</h2><ul class="list">' + (m.bestFor || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>' +
     '<div class="cols"><section><h2>优势</h2><ul class="list good">' + (m.strengths || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>' +
     '<section><h2>注意</h2><ul class="list bad">' + (m.weaknesses || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section></div>' +
-    '<section><h2>可用模式</h2><div class="chips">' + chips(m.modes) + '</div></section>' +
+    '<section><h2>规格与可用性</h2><div class="kv">' +
+      '<div><span>许可证</span><b>' + esc(m.license || '未标注') + '</b></div>' +
+      '<div><span>参数规模</span><b>' + esc(m.params || '未公开') + '</b></div>' +
+      '<div><span>状态</span><b>' + esc(m.status || 'active') + '</b></div>' +
+      '<div><span>API 模型名</span><b>' + esc(m.apiModelId || m.id) + '</b></div>' +
+      '<div><span>可用性</span><b>' + esc(m.regionAvailability || '未标注') + '</b></div>' +
+      '</div></section>' +
+      '<section><h2>可用模式</h2><div class="chips">' + chips(m.modes) + '</div></section>' +
+    '<section><h2>什么情况下不要选它</h2><div class="warn-banner">' +
+    esc(whenNotToPick(m)) + '</div></section>' +
     '<section><h2>常见问题</h2><details open><summary>' + esc(m.name) + ' 多少钱？</summary><p>' + priceCell(m) + '。' + esc(m.priceNote || '') + '</p></details>' +
     '<details><summary>适合什么任务？</summary><p>' + esc((m.bestFor || []).join('、')) + '。</p></details>' +
-    '<details><summary>有什么缺点？</summary><p>' + esc((m.weaknesses || []).join('；')) + '。</p></details></section>' +
-    '<section><h2>同级对比</h2><div class="cards">' + alts.map(function (x) { var href = pairHref(m.id, x.id, '../') || (x.id + '.html'); return '<a class="card" href="' + esc(href) + '"><b>' + esc(x.name) + '</b><span>' + tier(x.tier) + ' · ' + esc(priceCell(x)) + '</span></a>'; }).join('') + '</div></section>' +
+    '<details><summary>有什么缺点？</summary><p>' + esc((m.weaknesses || []).join('；')) + '。</p></details>' +
+    '<details><summary>上下文能装多少内容？</summary><p>最大约 ' + ctxText(m.ctx) + ' 上下文，' + esc(m.name) + ' 的最大输出约 ' + ctxText(m.maxOut) + '。实际可用量会被系统提示词和历史对话占用。</p></details>' +
+    '<details><summary>许可证和商用限制？</summary><p>' + esc(m.license || '未标注') + '。' + (m.open ? '开源权重不等于可以无条件商用，部署前请核对官方协议。' : '闭源模型通过官方 API 使用，商用按厂商服务条款。') + '</p></details>' +
+    '<details><summary>怎么接入？</summary><p>API 模型名 <code>' + esc(m.apiModelId || m.id) + '</code>；接入方式：' + esc(m.api || '未标注') + '。' + esc(m.regionAvailability || '') + '。</p></details>' +
+    '<details><summary>价格是官方价吗？</summary><p>' + esc(confLabel(m.priceConf)) + '；来源：' + esc(sourceLabel(m)) + '；更新：' + (m.syncedAt ? esc(String(m.syncedAt).slice(0, 10)) : '数据快照日期') + '。' + (m.priceConf === 'est' ? '推算价不是厂商报价，只用于横向比较。' : '') + '</p></details>' +
+    '<details><summary>和同价位模型怎么选？</summary><p>' + esc(altReasonFor(m)) + '</p></details>' +
+    '</section>' +
+    '<section><h2>同级对比</h2><p class="muted">按能力向量相似度、价格带和地区挑出的 6 个直接竞品，不是简单按等级排列。</p><div class="cards">' + alts.map(function (x) { var href = pairHref(m.id, x.id, '../') || (x.id + '.html'); return '<a class="card" href="' + esc(href) + '"><b>' + esc(x.name) + '</b><span>' + tier(x.tier) + ' · ' + esc(priceCell(x)) + '</span><span class="why">' + esc(x.whyCompare || '') + '</span></a>'; }).join('') + '</div></section>' +
     '<p class="cta"><a class="btn" href="../index.html?model=' + encodeURIComponent(m.id) + '#models">在选型器里打开 ' + esc(m.name) + ' →</a></p>';
   var faq = {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: [
       { '@type': 'Question', name: m.name + ' 多少钱？', acceptedAnswer: { '@type': 'Answer', text: priceCell(m) + '。' + (m.priceNote || '') } },
-      { '@type': 'Question', name: m.name + ' 适合什么？', acceptedAnswer: { '@type': 'Answer', text: (m.bestFor || []).join('、') } }
+      { '@type': 'Question', name: m.name + ' 适合什么？', acceptedAnswer: { '@type': 'Answer', text: (m.bestFor || []).join('、') } },
+      { '@type': 'Question', name: m.name + ' 有什么缺点？', acceptedAnswer: { '@type': 'Answer', text: (m.weaknesses || []).join('；') } },
+      { '@type': 'Question', name: m.name + ' 上下文能装多少内容？', acceptedAnswer: { '@type': 'Answer', text: '最大约 ' + ctxText(m.ctx) + ' 上下文，最大输出约 ' + ctxText(m.maxOut) } },
+      { '@type': 'Question', name: m.name + ' 许可证和商用限制？', acceptedAnswer: { '@type': 'Answer', text: (m.license || '未标注') } },
+      { '@type': 'Question', name: m.name + ' 怎么接入？', acceptedAnswer: { '@type': 'Answer', text: 'API 模型名 ' + (m.apiModelId || m.id) + '；' + (m.api || '') } },
+      { '@type': 'Question', name: m.name + ' 价格是官方价吗？', acceptedAnswer: { '@type': 'Answer', text: confLabel(m.priceConf) + '；来源：' + sourceLabel(m) } },
+      { '@type': 'Question', name: m.name + ' 什么情况下不要选它？', acceptedAnswer: { '@type': 'Answer', text: whenNotToPick(m) } }
     ]
   };
   write('model/' + m.id + '.html', layout({
@@ -362,7 +453,7 @@ PAIR_LIST.forEach(comparePage);
 compareIndex();
 
 // main index canonical / OG / JSON-LD is handled separately.
-var urls = [SITE + '/', SITE + '/model/', SITE + '/task/', SITE + '/solution/', SITE + '/prompt/', SITE + '/compare/', SITE + '/methodology/'];
+var urls = [SITE + '/', SITE + '/model/', SITE + '/task/', SITE + '/solution/', SITE + '/prompt/', SITE + '/compare/'];
 MODELS.forEach(m => urls.push(SITE + '/model/' + m.id + '.html'));
 TASKS.forEach(t => urls.push(SITE + '/task/' + t.id + '.html'));
 SOLUTIONS.forEach(s => urls.push(SITE + '/solution/' + s.id + '.html'));

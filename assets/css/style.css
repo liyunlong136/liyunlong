@@ -122,7 +122,6 @@ textarea::placeholder,input::placeholder{color:#4b5a72}
 .check.on{border-color:rgba(94,234,212,.5);color:var(--txt);background:rgba(94,234,212,.07)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-[hidden]{display:none!important}
 .btn{
   border:1px solid var(--line2);background:rgba(148,163,184,.08);color:var(--txt);
   padding:10px 16px;border-radius:11px;font-size:14px;cursor:pointer;transition:.18s;font-weight:600
@@ -918,166 +917,39 @@ body[data-audience="dev"] .beginner-only{display:none!important}
 /* 价格来源 */
 .price-meta{font-size:9.5px;color:var(--dim);margin-top:4px;line-height:1.5}
 
-/* ===== 2026-11-08 修复：错误持久化 / 排除提示 / 价格状态口径 ===== */
-.error-state{padding:18px;border:1px solid rgba(248,113,113,.4);border-radius:14px;background:rgba(248,113,113,.06);margin:16px 0}
-.error-state .es-head{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
-.error-state .es-head b{font-size:16px;color:#fca5a5}
-.error-state .es-head span{font-size:11.5px;color:var(--dim)}
-.error-state p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.7}
-.error-state .es-detail{font-family:var(--mono);font-size:11.5px;color:#fecaca;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px;word-break:break-all}
-.error-state .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.exclude-note{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border:1px solid rgba(251,191,36,.35);border-radius:9px;background:rgba(251,191,36,.07);color:#fcd34d;font-size:12px;margin:0 0 12px;line-height:1.6}
-.exclude-note b{color:#fbbf24;font-weight:600}
-.exclude-note .hint-inline{color:rgba(252,211,77,.72);font-size:11px}
-.sync-note{flex-basis:100%;font-size:11px;color:var(--dim);margin-top:4px;line-height:1.6}
-.sync-note.err{color:#fca5a5}
-.sync-note.ok{color:var(--ok)}
-
-
-.pk-mode-hint{font-size:11.5px;color:var(--dim);margin:0 0 12px;line-height:1.6}
-.pk-mode-hint::before{content:'ⓘ ';color:var(--acc)}
-
-
-/* 结果结论：下一步动作 */
-.next-steps{
-  margin:12px 0 14px;padding:0;list-style:none;counter-reset:step;
-  display:flex;flex-direction:column;gap:7px
-}
-.next-steps li{
-  counter-increment:step;position:relative;padding-left:26px;
-  font-size:13px;line-height:1.65;color:var(--muted)
-}
-.next-steps li::before{
-  content:counter(step);position:absolute;left:0;top:1px;
-  width:18px;height:18px;border-radius:50%;
-  background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.3);
-  color:var(--acc);font-size:10.5px;font-weight:700;
-  display:flex;align-items:center;justify-content:center
-}
-.next-steps b{color:var(--txt);font-weight:600}
-
-@media (max-width:640px){
-  .conclusion-main h2{font-size:26px}
-  .conclusion-actions .btn{flex:1 1 100%;justify-content:center}
-  .conclusion-actions .calls-input{width:100%;justify-content:center}
-  .next-steps li{font-size:12.5px}
-  .feedback-dlg,.consent-dlg,.rank-dlg,.score-dlg,.why-dlg,.search-dlg,.model-dlg{
-    max-height:88dvh;overflow:auto
-  }
-}
-
-
-/* 资料库下拉 */
-.nav-more{position:relative}
-.nav-more-menu{
-  display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:150px;z-index:80;
-  padding:6px;border:1px solid var(--line);border-radius:11px;
-  background:#0d1424;box-shadow:0 16px 40px rgba(0,0,0,.45)
-}
-.nav-more.open .nav-more-menu{display:block}
-.nav-more-menu .tab{display:block;width:100%;text-align:left;margin:0;padding:8px 10px;border-radius:7px}
-.nav-more-menu .tab.active{background:rgba(94,234,212,.12);color:var(--acc)}
-
-/* 首页首屏聚焦：主按钮前置，补充信息折叠 */
-.actions-primary{margin:10px 0 8px}
-.actions-primary .btn-primary{min-height:44px;padding:0 26px;font-size:15px}
-.optional-fold{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
-.optional-fold>.fold-summary{
-  cursor:pointer;list-style:none;font-size:12.5px;color:var(--muted);
-  padding:6px 0;user-select:none
-}
-.optional-fold>.fold-summary::-webkit-details-marker{display:none}
-.optional-fold>.fold-summary::before{content:'＋ ';color:var(--acc)}
-.optional-fold[open]>.fold-summary::before{content:'－ '}
-.optional-fold[open]>.fold-summary{color:var(--txt)}
-details.panel.optional-fold{padding:18px 22px}
-details.panel.optional-fold>.panel-head{cursor:pointer;list-style:none;margin-bottom:0}
-details.panel.optional-fold>.panel-head::-webkit-details-marker{display:none}
-details.panel.optional-fold[open]>.panel-head{margin-bottom:16px}
-
-@media (max-width:720px){
-  .nav-more-menu{right:auto;left:0}
-  .actions-primary .btn-primary{width:100%}
-}
-
-
-/* 价格标签图例 */
+/* 价格三级标签图例 */
 .price-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:var(--dim)}
 .price-legend span{display:inline-flex;align-items:center;gap:4px}
 .price-legend .lg{font-style:normal;padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
 .price-legend .official{color:#7ee2c4;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07)}
 .price-legend .ref{color:#d8b48a;border-color:rgba(251,191,36,.25);background:rgba(251,191,36,.06)}
 .price-legend .est{color:var(--dim);border-color:var(--line)}
+.price-legend .selfhost{color:#a5b4fc;border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.07)}
 
+/* 模型详情：许可证 / 参数 / 状态 / API 名 / 可用性 */
+.dlg-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.dlg-facts>div{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:rgba(10,16,28,.5)}
+.dlg-facts span{display:block;font-size:10px;color:var(--dim);margin-bottom:3px}
+.dlg-facts b{font-size:12px;color:var(--txt);font-weight:600;word-break:break-word}
 
-/* 隐私三类数据 */
-.privacy-strip{grid-template-columns:repeat(3,1fr)}
-.privacy-strip>div.feedback{border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.05)}
-.privacy-strip>div.feedback b{color:#a5b4fc}
-.privacy-list{margin:8px 0 10px;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.7}
-.privacy-list li{margin:5px 0}
-.privacy-list b{color:var(--txt)}
-@media(max-width:720px){.privacy-strip{grid-template-columns:1fr}}
+/* 可搜索的模型下拉 */
+.combo-label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.combo{position:relative;display:flex;flex-direction:column;gap:4px}
+.combo-input{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(10,16,28,.6);color:var(--txt);font-size:12.5px}
+.combo-input:focus{outline:none;border-color:rgba(94,234,212,.5)}
+.combo-select{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(10,16,28,.6);color:var(--txt);font-size:12.5px}
 
+/* 模型库分页 */
+.lib-pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.lib-pager span{font-size:12px;color:var(--dim)}
+.lib-pager .btn[disabled]{opacity:.4;cursor:not-allowed}
 
-@media (max-width:640px){
-  .result-details table,.dlg-table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  .drop{height:auto;min-height:76px;padding:14px 12px}
-  .drop-text span{font-size:10.5px}
-  .panel{padding:16px}
-  .optional-fold[open]>.fold-summary{margin-bottom:6px}
-}
+.lib-pager-wrap{margin:0 0 14px}
 
-
-/* 资料库下拉不能被 .tabs 的横向滚动裁切 */
-.tabs{overflow:visible}
-@media (max-width:760px){
-  .tabs{flex-wrap:wrap;justify-content:flex-end;overflow:visible}
-  .head-inner{height:auto;min-height:56px;padding:6px 0}
-  .nav-more-menu{position:absolute;right:0;left:auto}
-}
-
-
-/* 证据等级 */
-.ev{display:inline-block;font-size:9px;padding:1px 5px;border-radius:4px;border:1px solid var(--line);margin-left:4px;vertical-align:middle;font-style:normal}
-.ev-a{color:#7ee2c4;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
-.ev-b{color:#d8b48a;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)}
-.ev-c{color:var(--dim);border-color:var(--line);background:rgba(148,163,184,.05)}
-
-/* 价格实时核验 */
-.live-price{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--dim);font-style:normal}
-.live-price.fresh{color:#7ee2c4;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.06)}
-.live-price.updated{color:#7ee2c4;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08)}
-.live-price.checking{color:#d8b48a;border-color:rgba(251,191,36,.25)}
-.live-price.error{color:#fca5a5;border-color:rgba(248,113,113,.3)}
-.live-price.local{color:var(--dim)}
-.live-price-note{font-size:10.5px;color:var(--dim);margin:4px 0 8px;line-height:1.6}
-.live-price-note.stale{color:#fcd34d}
-.rank-ref{margin-top:8px;font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:8px}
-
-/* 结果反馈 */
-.result-feedback{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(12,18,32,.5)}
-.rf-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
-.rf-head span{font-size:10.5px;color:var(--dim)}
-.rf-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.rf-actions .btn.on{border-color:rgba(94,234,212,.6);color:var(--acc)}
-.rf-reason{width:100%;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(6,9,16,.5);color:var(--txt);font-size:12px}
-.rf-done{margin-top:7px;font-size:11.5px;color:var(--acc)}
-
-@media (max-width:640px){
-  .result-feedback{padding:10px 12px}
-  .rf-actions .btn{flex:1 1 30%;justify-content:center}
-}
-
-
-/* 顶尖模型 */
+/* 首页顶尖模型 */
 .top-models{margin:0 0 18px}
 .top-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.top-card{
-  text-align:left;border:1px solid var(--line);border-radius:11px;padding:10px;
-  background:rgba(12,18,32,.55);color:var(--txt);cursor:pointer;transition:.18s;
-  display:flex;flex-direction:column;gap:3px;min-width:0
-}
+.top-card{text-align:left;border:1px solid var(--line);border-radius:11px;padding:10px;background:rgba(12,18,32,.55);color:var(--txt);cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:3px;min-width:0}
 .top-card:hover{border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.05)}
 .top-flag{font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 4px;align-self:flex-start}
 .top-card b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1086,11 +958,47 @@ details.panel.optional-fold[open]>.panel-head{margin-bottom:16px}
 @media(max-width:900px){.top-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.top-grid{grid-template-columns:repeat(2,1fr)}}
 
-
-/* 结论：为什么是它 */
+/* 结果：下一步 + 为什么是它 + 反馈 */
+.next-steps{margin:12px 0 14px;padding:0;list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:7px}
+.next-steps li{counter-increment:step;position:relative;padding-left:26px;font-size:13px;line-height:1.65;color:var(--muted)}
+.next-steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.3);color:var(--acc);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.next-steps b{color:var(--txt);font-weight:600}
 .why-pick{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(10,16,28,.45)}
 .why-label{font-size:11px;font-weight:700;color:var(--acc);margin-bottom:4px}
 .why-pick .conclusion-reasons{margin:0;padding-left:18px}
 .why-caution{margin-top:6px;font-size:11.5px;color:#d8b48a;line-height:1.6}
-.result-details>summary{user-select:none}
-.result-details[open]>summary::after{content:'（点击收起）';font-weight:400;color:var(--dim);font-size:10px}
+.result-feedback{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(12,18,32,.5)}
+.rf-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.rf-head span{font-size:10.5px;color:var(--dim)}
+.rf-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.rf-reason{width:100%;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(6,9,16,.5);color:var(--txt);font-size:12px}
+.rf-done{margin-top:7px;font-size:11.5px;color:var(--acc)}
+@media(max-width:640px){.result-feedback{padding:10px 12px}.rf-actions .btn{flex:1 1 30%;justify-content:center}}
+
+.ev{display:inline-block;font-size:9px;padding:1px 5px;border-radius:4px;border:1px solid var(--line);margin-left:4px;vertical-align:middle;font-style:normal}
+.ev-a{color:#7ee2c4;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.ev-b{color:#d8b48a;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)}
+.ev-c{color:var(--dim);border-color:var(--line);background:rgba(148,163,184,.05)}
+
+/* 价格历史曲线 */
+.hist{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(10,16,28,.5)}
+.hist-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;margin-bottom:6px}
+.hist-head b{font-size:12.5px;color:var(--txt)}
+.hist-head span{font-size:11px;color:var(--dim)}
+.hist-head .down{color:#7ee2c4}
+.hist-head .up{color:#fca5a5}
+.hist-head .flat{color:var(--dim)}
+.hist-svg{width:100%;height:34px;display:block;overflow:visible}
+.hist-foot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:4px}
+.hist-note{font-size:11.5px;color:var(--dim);padding:8px 10px;border:1px dashed var(--line);border-radius:9px}
+
+.report-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.report-row .link-btn{font-size:11px;color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+.report-row .link-btn:hover{color:var(--acc)}
+
+/* 价格实时核验徽标 */
+.live-price{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--dim);font-style:normal}
+.live-price.fresh,.live-price.updated{color:#7ee2c4;border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.07)}
+.live-price.checking{color:#d8b48a;border-color:rgba(251,191,36,.28)}
+.live-price.error{color:#fca5a5;border-color:rgba(248,113,113,.3)}
+.live-price.local{color:var(--dim)}

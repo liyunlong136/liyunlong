@@ -15,7 +15,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['超难推理与数学会明显弱于 Max', '长输出到最后容易变「综述体」'],
     bestFor: ['实时对话与客服', '批量长文档处理', '中等复杂度代码', '内容改写与摘要'],
     modes: ['深度思考', '非思考', '视觉输入', '工具调用', '结构化输出'],
-    api: 'DashScope / OpenAI 兼容', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-09', freeTier: '新用户百万级 token 额度'
+    api: 'DashScope / OpenAI 兼容', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-09', freeTier: '新用户百万级 token 额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'qwen3.8-turbo', regionAvailability: '国内直连可用',
   },
   {
     id: 'qwen3.8-vl', name: 'Qwen3.8-VL', vendor: '阿里云百炼', country: 'CN', tier: 3,
@@ -28,7 +29,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['纯文本推理不如同代 Turbo/Plus', '超长视频需要切片，256K 上下文会吃紧'],
     bestFor: ['票据与报表结构化', '截图转代码/转需求', '图表与研报解读', '教材与扫描件数字化'],
     modes: ['视觉输入', '视频理解', '文件解析', '工具调用'],
-    api: 'DashScope 多模态接口', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-09', freeTier: '新用户百万级 token 额度'
+    api: 'DashScope 多模态接口', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-09', freeTier: '新用户百万级 token 额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'qwen3.8-vl', regionAvailability: '国内直连可用',
   },
   {
     id: 'qwen3-coder-plus', name: 'Qwen3-Coder-Plus', vendor: '阿里云百炼', country: 'CN', tier: 4,
@@ -41,7 +43,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['中文写作与闲聊明显弱', '不支持图片输入，看设计稿要转文字'],
     bestFor: ['跨文件重构与迁移', 'Coding Agent 主脑', '代码审查与单测生成', '遗留系统阅读'],
     modes: ['深度思考', '工具调用', 'FIM 补全', '仓库级上下文'],
-    api: 'DashScope / OpenAI 兼容', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-08', freeTier: '新用户百万级 token 额度'
+    api: 'DashScope / OpenAI 兼容', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-08', freeTier: '新用户百万级 token 额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'qwen3-coder-plus', regionAvailability: '国内直连可用',
   },
   {
     id: 'qwen3-235b-a22b', name: 'Qwen3-235B-A22B', vendor: '阿里云百炼', country: 'CN', tier: 3,
@@ -54,7 +57,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['自托管需要多卡，部署门槛不低', '不支持视觉，长上下文略逊于闭源旗舰'],
     bestFor: ['私有化部署', '行业模型微调基座', '数据不出域的内网推理', '开源方案基准对比'],
     modes: ['私有化部署', '深度思考', '工具调用', '微调'],
-    api: '自托管 / vLLM / DashScope 开源版', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-04', freeTier: '权重免费'
+    api: '自托管 / vLLM / DashScope 开源版', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-04', freeTier: '权重免费',
+    license: 'Apache 2.0（部分尺寸另有协议）', params: '235B-A22B', status: 'active', apiModelId: 'qwen3-235b-a22b', regionAvailability: '自托管，无区域限制',
   },
   {
     id: 'qwen3-32b', name: 'Qwen3-32B', vendor: '阿里云百炼', country: 'CN', tier: 2,
@@ -67,7 +71,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['能力上限有限，复杂推理与长链路 Agent 吃力', '上下文 128K，长报告需分段'],
     bestFor: ['内网/边缘部署', '小型知识库问答', '微调实验', '教学与原型'],
     modes: ['私有化部署', '深度思考', '工具调用', '微调'],
-    api: '自托管 / vLLM / Ollama', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-04', freeTier: '权重免费'
+    api: '自托管 / vLLM / Ollama', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-04', freeTier: '权重免费',
+    license: 'Apache 2.0（部分尺寸另有协议）', params: '32B', status: 'active', apiModelId: 'qwen3-32b', regionAvailability: '自托管，无区域限制',
   },
   {
     id: 'deepseek-v4-lite', name: 'DeepSeek V4 Lite', vendor: '深度求索', country: 'CN', tier: 2,
@@ -80,7 +85,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['难题推理明显不如 V4 Pro，需要手动升级', '高峰期仍有排队'],
     bestFor: ['大批量初稿与摘要', '截图/表格转结构化', 'Agent 的廉价执行层', '日常问答'],
     modes: ['深度思考', '非思考', '视觉输入', 'JSON 输出', '工具调用'],
-    api: 'OpenAI / Anthropic 双兼容', url: 'https://api-docs.deepseek.com/quick_start/pricing', release: '2026-10', freeTier: '注册赠送额度'
+    api: 'OpenAI / Anthropic 双兼容', url: 'https://api-docs.deepseek.com/quick_start/pricing', release: '2026-10', freeTier: '注册赠送额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'deepseek-v4-lite', regionAvailability: '国内直连可用',
   },
   {
     id: 'deepseek-v3.2', name: 'DeepSeek V3.2', vendor: '深度求索', country: 'CN', tier: 3,
@@ -93,7 +99,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['不支持视觉', '上下文 128K，比 V4 家族短一截'],
     bestFor: ['私有化推理服务', '代码与数学任务', '微调基座', '成本敏感的批量任务'],
     modes: ['私有化部署', '深度思考', '工具调用', '微调'],
-    api: '自托管 / vLLM / SGLang', url: 'https://api-docs.deepseek.com/quick_start/pricing', release: '2026-03', freeTier: '权重免费'
+    api: '自托管 / vLLM / SGLang', url: 'https://api-docs.deepseek.com/quick_start/pricing', release: '2026-03', freeTier: '权重免费',
+    license: 'MIT / 模型使用协议', params: 'V3 系列', status: 'active', apiModelId: 'deepseek-v3.2', regionAvailability: '自托管，无区域限制',
   },
   {
     id: 'kimi-k3-turbo', name: 'Kimi K3 Turbo', vendor: '月之暗面', country: 'CN', tier: 4,
@@ -101,12 +108,13 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     ctx: 1048576, maxOut: 131072, speed: 7.8, open: false,
     modalities: ['text', 'image'],
     dims: { reasoning: 8.8, coding: 8.8, writing: 9.2, chinese: 9, longctx: 9.6, vision: 7.4, speed: 7.8, value: 9, agent: 8.8, math: 8.2 },
-    desc: 'K3 的速度版：1M 上下文和长文写作手感都保留，吐字速度提上来，价格砍到 Pro 的三分之一，是「长文档 + 要等用户」的折中解。',
+    desc: 'K3 的速度版：1M 上下文和长文写作手感都保留，吐字速度提上来，价格约为 Pro 的 1/3，是「长文档 + 要等用户」的折中解。',
     strengths: ['1M 上下文 + 131K 输出，长报告可一次成稿', '中文长文结构与观点密度在国产里靠前', '比 K3.1 Pro 便宜很多，长会话更划算'],
     weaknesses: ['极限推理让位给 Pro，难题要升级', '价格仍不算便宜，超长文成本会累积'],
     bestFor: ['长报告与白皮书', '整套资料综述', '长会话 Agent', '公众号/专栏写作'],
     modes: ['深度思考', '长文档', '联网搜索', '工具调用'],
-    api: 'OpenAI 兼容', url: 'https://platform.kimi.com/docs/pricing/chat', release: '2026-10', freeTier: '新用户赠送额度'
+    api: 'OpenAI 兼容', url: 'https://platform.kimi.com/docs/pricing/chat', release: '2026-10', freeTier: '新用户赠送额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'kimi-k3-turbo', regionAvailability: '国内直连可用',
   },
   {
     id: 'kimi-k2.5', name: 'Kimi K2.5', vendor: '月之暗面', country: 'CN', tier: 3,
@@ -119,7 +127,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['上下文 256K，比 K3 短', '被 K3 Turbo 全面压制，新项目建议直接上 K3'],
     bestFor: ['存量项目兼容', '图文混合分析', '日常 Agent', '中文内容创作'],
     modes: ['深度思考', '视觉输入', '联网搜索', '工具调用'],
-    api: 'OpenAI 兼容', url: 'https://platform.kimi.com/docs/pricing/chat', release: '2026-06', freeTier: '新用户赠送额度'
+    api: 'OpenAI 兼容', url: 'https://platform.kimi.com/docs/pricing/chat', release: '2026-06', freeTier: '新用户赠送额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'kimi-k2.5', regionAvailability: '国内直连可用',
   },
   {
     id: 'glm-5.3-air', name: 'GLM-5.3-Air', vendor: '智谱 AI', country: 'CN', tier: 3,
@@ -132,7 +141,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['极限推理与长程自主任务不如 GLM-5.3', '复杂重构容易半途简化需求'],
     bestFor: ['大批量 Agent 调用', '中等难度编码', '文档解析与摘要', '实时客服'],
     modes: ['深度思考', '视觉输入', '工具调用', 'Claude API 兼容'],
-    api: 'OpenAI / Claude 兼容', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-10', freeTier: '有免费额度'
+    api: 'OpenAI / Claude 兼容', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-10', freeTier: '有免费额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'glm-5.3-air', regionAvailability: '国内直连可用',
   },
   {
     id: 'glm-5v', name: 'GLM-5V', vendor: '智谱 AI', country: 'CN', tier: 4,
@@ -145,7 +155,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['纯文本推理弱于 GLM-5.3 同价位档', '速度偏慢，不适合高频实时'],
     bestFor: ['GUI 自动化 Agent', '设计稿转代码', '视频与长图理解', '多模态质检'],
     modes: ['视觉输入', '视频理解', '文件解析', '工具调用'],
-    api: 'OpenAI 兼容', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-09', freeTier: '有免费额度'
+    api: 'OpenAI 兼容', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-09', freeTier: '有免费额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'glm-5v', regionAvailability: '国内直连可用',
   },
   {
     id: 'glm-4.6v', name: 'GLM-4.6V', vendor: '智谱 AI', country: 'CN', tier: 3,
@@ -158,7 +169,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['上下文 128K，长文档要分段', '被 GLM-5V 拉开明显差距'],
     bestFor: ['存量视觉项目', '批量 OCR', '固定版式抽取', '图片打标'],
     modes: ['视觉输入', '文件解析', '结构化输出'],
-    api: 'OpenAI 兼容', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-05', freeTier: '有免费额度'
+    api: 'OpenAI 兼容', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-05', freeTier: '有免费额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'glm-4.6v', regionAvailability: '国内直连可用',
   },
   {
     id: 'glm-4.5-air', name: 'GLM-4.5-Air', vendor: '智谱 AI', country: 'CN', tier: 2,
@@ -171,7 +183,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['不支持视觉', '深度推理与长上下文都明显弱于闭源旗舰'],
     bestFor: ['私有化 Agent', '内网工具调用', '轻量代码助手', '微调基座'],
     modes: ['私有化部署', '工具调用', '深度思考', '微调'],
-    api: '自托管 / vLLM', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-02', freeTier: '权重免费'
+    api: '自托管 / vLLM', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing', release: '2026-02', freeTier: '权重免费',
+    license: '智谱自定义许可（商用需查官网）', params: '未公开', status: 'active', apiModelId: 'glm-4.5-air', regionAvailability: '自托管，无区域限制',
   },
   {
     id: 'doubao-seed-2.0-pro', name: '豆包 Seed 2.0 Pro', vendor: '字节跳动', country: 'CN', tier: 4,
@@ -184,7 +197,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['深度推理略逊于 DeepSeek/GLM 同级', '输出价偏高，长文成本要算'],
     bestFor: ['短视频与直播脚本', '电商详情页', 'C 端客服', '中文内容量产'],
     modes: ['深度思考', '视觉输入', '联网搜索', '工具调用', '结构化输出'],
-    api: '火山方舟 / OpenAI 兼容', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing', release: '2026-06', freeTier: '新用户赠送 tokens'
+    api: '火山方舟 / OpenAI 兼容', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing', release: '2026-06', freeTier: '新用户赠送 tokens',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'doubao-seed-2.0-pro', regionAvailability: '国内直连可用',
   },
   {
     id: 'doubao-seed-2.0-lite', name: '豆包 Seed 2.0 Lite', vendor: '字节跳动', country: 'CN', tier: 2,
@@ -197,7 +211,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['复杂任务答得浅，不能当主力', '长输出质量衰减明显'],
     bestFor: ['语音客服', '内容审核', '批量打标', '简单问答'],
     modes: ['语音输入', '视觉输入', '非思考'],
-    api: '火山方舟', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing', release: '2026-06', freeTier: '新用户赠送 tokens'
+    api: '火山方舟', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing', release: '2026-06', freeTier: '新用户赠送 tokens',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'doubao-seed-2.0-lite', regionAvailability: '国内直连可用',
   },
   {
     id: 'doubao-seed-2.0-turbo', name: '豆包 Seed 2.0 Turbo', vendor: '字节跳动', country: 'CN', tier: 3,
@@ -210,7 +225,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['上下文只有 256K', '难题推理一般，复杂任务需升级到 Pro'],
     bestFor: ['实时对话', '批量文案', '短视频脚本', '电商客服'],
     modes: ['深度思考', '视觉输入', '工具调用', '结构化输出'],
-    api: '火山方舟', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing', release: '2026-06', freeTier: '新用户赠送 tokens'
+    api: '火山方舟', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing', release: '2026-06', freeTier: '新用户赠送 tokens',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'doubao-seed-2.0-turbo', regionAvailability: '国内直连可用',
   },
   {
     id: 'hunyuan-turbos', name: '混元 Turbo S', vendor: '腾讯', country: 'CN', tier: 3,
@@ -223,7 +239,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['能力上限有限，复杂推理弱', '不支持图片输入'],
     bestFor: ['企微客服', '公众号初稿', '实时问答', '文本改写'],
     modes: ['非思考', '工具调用', '结构化输出'],
-    api: '腾讯云 TokenHub', url: 'https://cloud.tencent.com/document/product/1729/97731', release: '2026-07', freeTier: '100 万 tokens 免费额度'
+    api: '腾讯云 TokenHub', url: 'https://cloud.tencent.com/document/product/1729/97731', release: '2026-07', freeTier: '100 万 tokens 免费额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'hunyuan-turbos', regionAvailability: '国内直连可用',
   },
   {
     id: 'hunyuan-vision', name: '混元 Vision', vendor: '腾讯', country: 'CN', tier: 3,
@@ -236,7 +253,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['纯文本推理弱于同代 TurboS', '长视频需分段处理'],
     bestFor: ['内容审核与打标', '商品图理解', '视频内容摘要', '图文客服'],
     modes: ['视觉输入', '视频理解', '工具调用'],
-    api: '腾讯云 TokenHub', url: 'https://cloud.tencent.com/document/product/1729/97731', release: '2026-08', freeTier: '新用户免费额度'
+    api: '腾讯云 TokenHub', url: 'https://cloud.tencent.com/document/product/1729/97731', release: '2026-08', freeTier: '新用户免费额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'hunyuan-vision', regionAvailability: '国内直连可用',
   },
   {
     id: 'minimax-m2.5', name: 'MiniMax M2.5', vendor: 'MiniMax', country: 'CN', tier: 3,
@@ -249,7 +267,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['多模态弱，基本是纯文本', '中文写作不如通用旗舰自然'],
     bestFor: ['Coding Agent', '长会话助手', '批量自动化', '角色扮演'],
     modes: ['深度思考', '工具调用', '长上下文', '批量推理'],
-    api: 'OpenAI 兼容', url: 'https://platform.minimaxi.com', release: '2026-10', freeTier: '新用户额度'
+    api: 'OpenAI 兼容', url: 'https://platform.minimaxi.com', release: '2026-10', freeTier: '新用户额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'minimax-m2.5', regionAvailability: '国内直连可用',
   },
   {
     id: 'ernie-speed', name: '文心 Speed', vendor: '百度', country: 'CN', tier: 2,
@@ -262,7 +281,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['能力有限，不能承担主力生成', '上下文与输出都偏短'],
     bestFor: ['文本分类/打标', '信息抽取', '中文纠错', '高频轻量接口'],
     modes: ['非思考', 'JSON 输出', '流式低延迟'],
-    api: '千帆平台', url: 'https://cloud.baidu.com/product/wenxinworkshop', release: '2026-04', freeTier: '长期免费额度'
+    api: '千帆平台', url: 'https://cloud.baidu.com/product/wenxinworkshop', release: '2026-04', freeTier: '长期免费额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'ernie-speed', regionAvailability: '国内直连可用',
   },
   {
     id: 'step-2', name: 'Step-2', vendor: '阶跃星辰', country: 'CN', tier: 4,
@@ -275,7 +295,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['速度偏慢，不适合实时交互', '生态与工具链不如大厂成熟'],
     bestFor: ['长篇小说与剧本', '行业研究报告', '中文创意写作', '复杂逻辑推理'],
     modes: ['深度思考', '视觉输入', '工具调用', '长文生成'],
-    api: 'OpenAI 兼容', url: 'https://platform.stepfun.com', release: '2026-05', freeTier: '新用户额度'
+    api: 'OpenAI 兼容', url: 'https://platform.stepfun.com', release: '2026-05', freeTier: '新用户额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'step-2', regionAvailability: '国内直连可用',
   },
   {
     id: 'sensenova-5', name: 'SenseNova 5', vendor: '商汤', country: 'CN', tier: 3,
@@ -288,7 +309,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['通用推理与代码能力平平', '开发者生态相对小众'],
     bestFor: ['工业质检', '视频内容分析', '医疗影像辅助', '行业私有化'],
     modes: ['视觉输入', '视频理解', '工具调用', '私有化'],
-    api: 'SenseNova API', url: 'https://platform.sensenova.cn', release: '2026-07', freeTier: '企业试用额度'
+    api: 'SenseNova API', url: 'https://platform.sensenova.cn', release: '2026-07', freeTier: '企业试用额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'sensenova-5', regionAvailability: '国内直连可用',
   },
   {
     id: 'spark-4-ultra', name: '讯飞星火 4.0 Ultra', vendor: '科大讯飞', country: 'CN', tier: 4,
@@ -301,7 +323,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['代码与工程能力弱于同价位对手', '速度一般，长文生成慢'],
     bestFor: ['语音转写与同传', '教育问答与批改', '中文知识问答', '信创私有化'],
     modes: ['语音输入', '视觉输入', '联网搜索', '工具调用'],
-    api: '讯飞开放平台', url: 'https://xinghuo.xfyun.cn', release: '2026-08', freeTier: '新用户赠送额度'
+    api: '讯飞开放平台', url: 'https://xinghuo.xfyun.cn', release: '2026-08', freeTier: '新用户赠送额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'spark-4.0-ultra', regionAvailability: '国内直连可用',
   },
   {
     id: 'yi-lightning', name: 'Yi-Lightning', vendor: '零一万物', country: 'CN', tier: 2,
@@ -314,7 +337,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['上下文只有 32K，长文档吃力', '复杂推理与代码能力有限'],
     bestFor: ['轻量助手', '摘要与改写', '翻译初稿', '高频简单问答'],
     modes: ['非思考', '工具调用', '流式对话'],
-    api: 'OpenAI 兼容', url: 'https://platform.lingyiwanwu.com', release: '2026-03', freeTier: '新用户额度'
+    api: 'OpenAI 兼容', url: 'https://platform.lingyiwanwu.com', release: '2026-03', freeTier: '新用户额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'yi-lightning', regionAvailability: '国内直连可用',
   },
   {
     id: 'baichuan-4', name: '百川 4', vendor: '百川智能', country: 'CN', tier: 3,
@@ -327,7 +351,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['通用推理与代码能力中等', '生态与并发能力不如大厂'],
     bestFor: ['医疗健康问答', '法律文书初稿', '中文客服', '垂直知识库'],
     modes: ['深度思考', '视觉输入', '工具调用', '结构化输出'],
-    api: 'OpenAI 兼容', url: 'https://platform.baichuan-ai.com', release: '2026-06', freeTier: '新用户额度'
+    api: 'OpenAI 兼容', url: 'https://platform.baichuan-ai.com', release: '2026-06', freeTier: '新用户额度',
+    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'baichuan-4', regionAvailability: '国内直连可用',
   },
   {
     id: 'longcat-flash', name: 'LongCat Flash', vendor: '美团', country: 'CN', tier: 2,
@@ -340,7 +365,8 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['不支持视觉', '深度推理与长上下文一般'],
     bestFor: ['自建高并发服务', '私有化对话', '批量文本处理', 'Agent 执行层'],
     modes: ['私有化部署', '工具调用', '非思考'],
-    api: '自托管 / vLLM', url: 'https://longcat.chat', release: '2026-09', freeTier: '权重免费'
+    api: '自托管 / vLLM', url: 'https://longcat.chat', release: '2026-09', freeTier: '权重免费',
+    license: 'Apache 2.0 / 以仓库为准', params: '未公开', status: 'active', apiModelId: 'longcat-flash', regionAvailability: '自托管，无区域限制',
   },
   {
     id: 'mimo-7b', name: 'Xiaomi MiMo-7B', vendor: '小米', country: 'CN', tier: 1,
@@ -353,6 +379,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     weaknesses: ['上下文 32K，长文本能力弱', '知识面窄，事实类问题容易出错'],
     bestFor: ['端侧/离线部署', '教学与实验', '小型代码助手', '微调基座'],
     modes: ['私有化部署', '深度思考', '微调'],
-    api: '自托管 / vLLM / Ollama', url: 'https://github.com/XiaomiMiMo', release: '2026-05', freeTier: '权重免费'
-  },
+    api: '自托管 / vLLM / Ollama', url: 'https://github.com/XiaomiMiMo', release: '2026-05', freeTier: '权重免费',
+    license: 'Apache 2.0 / 以仓库为准', params: '未公开', status: 'active', apiModelId: 'mimo-7b', regionAvailability: '自托管，无区域限制',
+  }
 ]);

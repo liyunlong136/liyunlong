@@ -1,6 +1,6 @@
 /* 推荐引擎：任务拆解 + 约束打分 + 组合方案。纯前端，无依赖。 */
 (function () {
-  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []);
+  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []);
   var META = window.MP_META || { dims: {}, tierLabels: {} };
   var DIMS = Object.keys(META.dims);
 
@@ -168,8 +168,8 @@
       if (need.audio && !has(m.modalities, 'audio')) return { blocked: '不支持音频输入', blockedCode: 'audio' };
       if (need.video && !has(m.modalities, 'video')) return { blocked: '不支持视频输入', blockedCode: 'video' };
       // 零预算 = 不产生 API 账单。自托管开源权重没有 API 账单，
-      // 不该被当成"不满足预算"直接排除，而是降权 + 在前端标注需自备算力。
-      if (o.budget === 'free' && blend(m) > 0) return { blocked: '有 API 费用，不符合零预算', blockedCode: 'free' };
+    // 不能当作"不满足预算"排除，只能降权并标注需自备算力。
+    if (o.budget === 'free' && blend(m) > 0) return { blocked: '有 API 费用，不符合零预算', blockedCode: 'free' };
     }
 
     var s = base;
@@ -198,14 +198,16 @@
     if (o.time === 'urgent') { s += (m.speed - 6) * 2.4; if (m.speed <= 4) cautions.push('速度偏慢，赶时间不建议'); }
     else if (o.time === 'relaxed') { s += (m.tier - 3) * 1.4; }
 
-    if (o.lang === 'zh') s += (m.dims.chinese - 8) * 1.2;
+    // 中文能力：只在任务确实需要中文表达时才加权，不再对所有请求默认全量加权
+    if (o.lang === 'zh' && o.needChinese) s += (m.dims.chinese - 8) * 0.8;
+    // 地区：默认 any（不降权）。只有用户明确要求国内直连时，才给海外模型极小提示性扣分
     if (o.region === 'cn' && m.country !== 'CN') {
-      s -= 5;
+      s -= 1;
       cautions.push('海外服务，国内访问需合规通道');
     }
-    // "权重免费"是开源权重自托管，不是免费 API 额度，不能当成免费 API 加分
-    if (o.budget === 'free' && !m.open && /免费|试用/.test(m.freeTier || '')) s += 5;
-    if (m.country === 'CN' && o.region === 'cn') s += 2;
+    if (o.budget === 'free' && /免费/.test(m.freeTier || '')) s += 5;
+    // 国内直连偏好：只给小幅加权，不再用 +2 分把海外顶尖模型挤出前三
+    if (m.country === 'CN' && o.region === 'cn') s += 1;
 
     var EST_CAP = 60000;
     var rawInTok = need.ctx || 4000;
@@ -236,6 +238,8 @@
 
     var meta = window.MP_META || {};
     var audit = {
+      evidence: m.benchmark ? 'A' : (m.priceConf === 'official' || m.priceConf === 'ref' ? 'B' : 'C'),
+      sample: '当前 0 个公开评测样本；能力分为站内人工十维评估',
       matched: reasons.slice(0, 3),
       unverified: [
         '你的真实文件复杂度未验证',
@@ -244,8 +248,6 @@
       ],
       source: '自研十维 + 公开基准参考 + 人工校准',
       evaluatedAt: meta.dataDate || '',
-      evidence: m.benchmark ? 'A' : (m.priceConf === 'official' ? 'B' : 'C'),
-      sample: '当前 0 个公开评测样本；能力分为站内人工十维评估',
       caveat: '这是规则匹配分，不是成功率，也不是官方 benchmark'
     };
     return {
@@ -258,16 +260,19 @@
   function recommend(st, o, n, allowRelax) {
     o = o || {};
     var scored = [];
-    var conflicts = {};      // 每个约束原因排除的模型数（按步骤）
-    var blockedModels = {};  // 每个约束原因排除的模型 id 集合（用于跨步骤去重）
-    function noteBlocked(code, id) {
-      conflicts[code] = (conflicts[code] || 0) + 1;
-      blockedModels[code] = blockedModels[code] || {};
-      blockedModels[code][id] = 1;
-    }
+    var conflicts = {};
+    var regionDowngraded = 0;
+    var regionDowngraded = 0;
     MODELS.forEach(function (m) {
       var r = scoreModel(m, st, o);
-      if (r.blocked) { noteBlocked(r.blockedCode || 'other', m.id); return; }
+      if (r.blocked) {
+        var code = r.blockedCode || 'other';
+        conflicts[code] = (conflicts[code] || 0) + 1;
+        return;
+      }
+      // 统计因地区偏好被降权的模型数量，用于结果区说明
+      if (o.region === 'cn' && m.country !== 'CN') regionDowngraded++;
+      if (o.region === 'cn' && m.country !== 'CN') regionDowngraded++;
       scored.push({ model: m, score: r.score, reasons: r.reasons, cautions: r.cautions, cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
     });
     scored.sort(function (a, b) { return b.score - a.score; });
@@ -275,31 +280,29 @@
     if (!scored.length && !allowRelax) {
       var empty = [];
       empty.conflicts = conflicts;
-      empty.blocked = blockedModels;
       empty.relaxed = false;
+      empty.regionDowngraded = 0;
       return empty;
     }
 
     if (!scored.length && allowRelax) {
-      var stillBlocked = {};
-      function noteStill(code, id) { stillBlocked[code] = stillBlocked[code] || {}; stillBlocked[code][id] = 1; }
       MODELS.forEach(function (m) {
         var r = scoreModel(m, st, Object.assign({}, o, { relaxAll: true, local: false, requireCtx: 0, requireVision: false, requireAudio: false, requireVideo: false, budget: 'high' }));
         if (!r.blocked) scored.push({ model: m, score: r.score - 10, reasons: r.reasons, cautions: ['你已同意放宽硬性约束后推荐'].concat(r.cautions), cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
-        else noteStill(r.blockedCode || 'other', m.id);
       });
       scored.sort(function (a, b) { return b.score - a.score; });
-      var relaxedOut = scored.slice(0, n || 4);
-      relaxedOut.relaxed = true;
-      relaxedOut.conflicts = conflicts;
-      relaxedOut.blocked = stillBlocked;
-      return relaxedOut;
+      var outR = scored.slice(0, n || 4);
+      outR.relaxed = true;
+      outR.conflicts = conflicts;
+      outR.regionDowngraded = regionDowngraded;
+      return outR;
     }
 
     var out = scored.slice(0, n || 4);
-    out.conflicts = conflicts;
-    out.blocked = blockedModels;
+    out.conflicts = {};
     out.relaxed = false;
+    out.regionDowngraded = regionDowngraded;
+    out.regionDowngraded = regionDowngraded;
     return out;
   }
 
@@ -405,32 +408,21 @@
         save: recs.length ? pickRoute(recs, 'save', st, o) : null,
         fast: recs.length ? pickRoute(recs, 'fast', st, o) : null,
         conflicts: recs.conflicts || {},
-        blocked: recs.blocked || {},
+        regionDowngraded: recs.regionDowngraded || 0,
         relaxed: !!recs.relaxed
       };
     });
 
     var conflictMap = {};
-    var blockedUnion = {};
     var relaxed = false;
+    var regionDowngraded = 0;
     subs.forEach(function (s) {
       Object.keys(s.conflicts || {}).forEach(function (k) {
         conflictMap[k] = (conflictMap[k] || 0) + s.conflicts[k];
       });
-      Object.keys(s.blocked || {}).forEach(function (k) {
-        blockedUnion[k] = blockedUnion[k] || {};
-        Object.keys(s.blocked[k]).forEach(function (id) { blockedUnion[k][id] = 1; });
-      });
+      if (s.regionDowngraded) regionDowngraded = Math.max(regionDowngraded, s.regionDowngraded);
       if (s.relaxed) relaxed = true;
     });
-    /* 跨步骤去重：同一个模型在多个步骤被排除只计一次 */
-    var excluded = {};
-    var excludedAll = {};
-    Object.keys(blockedUnion).forEach(function (k) {
-      excluded[k] = Object.keys(blockedUnion[k]).length;
-      Object.keys(blockedUnion[k]).forEach(function (id) { excludedAll[id] = 1; });
-    });
-    var excludedTotal = Object.keys(excludedAll).length;
 
     var routes = {
       quality: { name: '质量优先', desc: '每一步都用当前最强，适合结果价值高、可反复返工的场景', picks: subs.map(function (s) { return s.best; }) },
@@ -446,7 +438,7 @@
       routes: routes, routeKey: routeKey, opts: o,
       totalCost: routes[routeKey].total, files: files,
       constraintConflicts: conflictMap, relaxed: relaxed,
-      excluded: excluded, excludedTotal: excludedTotal,
+      regionDowngraded: regionDowngraded,
       notes: buildNotes(subs, o, routeKey, files)
     };
   }

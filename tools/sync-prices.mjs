@@ -155,6 +155,20 @@ async function main() {
   if (apply) {
     await fs.writeFile(OUT_JSON, json, 'utf8');
     await fs.writeFile(OUT_JS, js, 'utf8');
+    // 价格历史：每次同步追加一条快照，供"价格是否在降"曲线使用
+    const HIST_FILE = path.join(ROOT, 'assets/js/data/price-history.json');
+    let hist = [];
+    try { hist = JSON.parse(await fs.readFile(HIST_FILE, 'utf8')); } catch (e) { hist = []; }
+    if (!Array.isArray(hist)) hist = [];
+    const day = (pr && pr.updatedAt ? pr.updatedAt : new Date().toISOString()).slice(0, 10);
+    if (!hist.length || hist[hist.length - 1].date !== day) {
+      hist.push({ date: day, at: pr && pr.updatedAt ? pr.updatedAt : new Date().toISOString(), entries: entries });
+      // 只保留最近 90 天
+      const cutoff = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+      hist = hist.filter(h => h.date >= cutoff);
+      await fs.writeFile(HIST_FILE, JSON.stringify(hist, null, 0), 'utf8');
+      console.log('price history: ' + hist.length + ' days');
+    }
     console.log('wrote ' + Object.keys(entries).length + ' prices -> ' + path.relative(ROOT, OUT_JS));
   } else {
     console.log(JSON.stringify(entries, null, 2));

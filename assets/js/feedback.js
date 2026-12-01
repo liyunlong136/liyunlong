@@ -2,8 +2,6 @@
 (function () {
   var FB = window.MP_FEEDBACK || {};
   var ONLINE = !!FB.endpoint;
-  var NETLIFY = !ONLINE && !!FB.netlify;
-  var CAN_SEND = ONLINE || NETLIFY;
   var HAS_CHANNEL = !!(FB.email || FB.github);
   var TYPES = [
     { k: '体验问题', i: '🧭' }, { k: '功能建议', i: '💡' },
@@ -125,8 +123,8 @@
       : '';
     $('fbDone').innerHTML = '<div class="fb-success"><b>' + esc(msg) + '</b>' +
       '<p>' + (sent
-        ? '站长会在 Netlify 后台看到这条反馈。'
-        : (CAN_SEND
+        ? '已经发送到反馈接口。'
+        : (ONLINE
           ? '发送失败，已保存草稿，可复制或重试。'
           : (HAS_CHANNEL
             ? '反馈已保存在本机，请点下方「发邮件」或「去 GitHub 提 issue」发送。'
@@ -139,38 +137,14 @@
     var entry = collect();
     if (!entry) return;
     save(entry);
-    if (!CAN_SEND) {
-      showDone(HAS_CHANNEL ? '反馈已保存，请选择发送方式' : '草稿已保存', entry, false);
-      return;
-    }
+    if (!ONLINE) { showDone(HAS_CHANNEL ? '反馈已保存，请选择发送方式' : '草稿已保存', entry, false); return; }
     var btn = $('fbSubmit');
     btn.disabled = true; btn.textContent = '发送中…';
-    var req;
-    if (ONLINE) {
-      req = fetch(FB.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry)
-      });
-    } else {
-      // Netlify Forms：静态表单在部署时已被 Netlify 识别，这里直接 POST 到站点根路径
-      var formName = FB.netlifyForm || 'feedback';
-      var body = new URLSearchParams();
-      body.set('form-name', formName);
-      body.set('type', entry.type);
-      body.set('rating', String(entry.rating || ''));
-      body.set('text', entry.text);
-      body.set('contact', entry.contact || '');
-      body.set('page', entry.page || '');
-      body.set('model', entry.model || '');
-      body.set('bot-field', '');
-      req = fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString()
-      });
-    }
-    req.then(function (r) {
+    fetch(FB.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry)
+    }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       showDone('已发送，谢谢', entry, true);
     }).catch(function () {
@@ -179,13 +153,9 @@
       btn.disabled = false; btn.textContent = '提交反馈';
     });
   }
-  function open(type) {
+  function open() {
     var d = $('feedbackDlg');
     if (!d) return;
-    if (type && TYPES.some(function (t) { return t.k === type; })) {
-      sel.type = type;
-      renderTypes();
-    }
     if (d.open) { $('fbText').focus(); return; }
     d.showModal();
     if (window.MPTrack) MPTrack.event('feedback_open', { page: pageLabel() });
@@ -212,25 +182,16 @@
       sel.rating = +b.getAttribute('data-fb-star'); renderStars();
     });
     document.querySelectorAll('#feedbackBtn, [data-open-feedback]').forEach(function (b) {
-      b.__fbBound = true;
-      b.addEventListener('click', function () { open(b.getAttribute('data-fb-type')); });
-    });
-    // 动态插入的纠错入口（例如模型详情里的“发现价格错误”）
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-open-feedback]');
-      if (b && !b.__fbBound) { e.preventDefault(); open(b.getAttribute('data-fb-type')); }
+      b.addEventListener('click', open);
     });
     $('fbClose').addEventListener('click', function () { $('feedbackDlg').close(); });
     $('feedbackDlg').addEventListener('click', function (e) { if (e.target === $('feedbackDlg')) $('feedbackDlg').close(); });
-    if (!CAN_SEND) {
+    if (!ONLINE) {
       $('fbSubmit').textContent = HAS_CHANNEL ? '保存并发送' : '保存草稿';
       var note = document.querySelector('.fb-note');
       if (note) note.textContent = HAS_CHANNEL
         ? '反馈会先保存在本机，再选择「发邮件」或「去 GitHub 提 issue」发送；不会假装已提交。'
         : '当前未接后端：反馈只保存在本机，可复制后发邮件。配置 endpoint 后才会真正提交。';
-    } else if (NETLIFY) {
-      var note2 = document.querySelector('.fb-note');
-      if (note2) note2.textContent = '反馈会提交到本站的 Netlify Forms 后台，站长可在 Netlify 后台查看；同时保留一份本机草稿。';
     }
     $('fbSubmit').addEventListener('click', submit);
     $('fbCopy').addEventListener('click', function () {
@@ -246,8 +207,7 @@
       if (e.target.closest('[data-fb-again]')) { reset(); $('fbText').focus(); }
     });
     try {
-      var qs = new URLSearchParams(location.search);
-      if (qs.get('feedback') === '1') setTimeout(function () { open(qs.get('type')); }, 300);
+      if (new URLSearchParams(location.search).get('feedback') === '1') setTimeout(open, 300);
     } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

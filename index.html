@@ -48,14 +48,9 @@
       <button class="tab active" data-view="pick">智能选型</button>
       <button class="tab" data-view="solutions">解决方案</button>
       <button class="tab" data-view="pk">PK 对比</button>
-      <div class="nav-more" id="navMore">
-        <button class="tab nav-more-btn" id="navMoreBtn" aria-haspopup="true" aria-expanded="false">资料库 <span aria-hidden="true">▾</span></button>
-        <div class="nav-more-menu" id="navMoreMenu">
-          <button class="tab" data-view="models">模型库</button>
-          <button class="tab" data-view="algos">算法库</button>
-          <button class="tab" data-view="prompts">提示词库</button>
-        </div>
-      </div>
+      <button class="tab" data-view="models">模型库</button>
+      <button class="tab" data-view="algos">算法库</button>
+      <button class="tab" data-view="prompts">提示词库</button>
       <button class="tab" data-view="about">关于</button>
     </nav>
   </div>
@@ -66,7 +61,7 @@
   <!-- ================= 选型 ================= -->
   <section class="view active" id="view-pick">
     <div class="hero">
-      <span class="kicker"><i></i> 免费 · 无登录 · 本次访问 <span id="visitTime">—</span></span>
+      <span class="kicker"><i></i> 免费 · 无登录 · 数据快照 <span id="dataDate">—</span></span>
       <h1>告诉我你要做什么，<br><span class="grad">帮你选模型、估费用、写好第一句提示词。</span></h1>
       <p class="hero-sub">不用懂 token，也不用背提示词。说清产出、时间和预算，拆解、选型、模式、第一句话都给你安排好。也可以直接上传<strong>截图、PDF、Word 或代码</strong>，从你的文件开始。</p>
       <div class="hero-stats">
@@ -88,12 +83,6 @@
         <textarea id="problemInput" placeholder="例如：我想做一个面向大学生的 AI 求职助手小程序，只有我一个人开发，两周内上线，预算很紧。&#10;&#10;写得越具体，拆解越准：说清「要什么产出、给谁看、什么时候要、卡在哪里」。" aria-label="描述你的问题"></textarea>
         <div class="err" id="formErr">再多写几个字吧：至少描述一下你要的产出和时间，或者上传一个文件。</div>
       </div>
-      <div class="actions actions-primary">
-        <button class="btn btn-primary" id="runBtn">生成选型方案</button>
-        <span class="hint-line" style="margin:0">Ctrl / Cmd + Enter 也可以；不填补充条件时按“正常 / 中等预算 / 够用”推荐</span>
-      </div>
-      <details class="optional-fold" id="optionalUpload">
-        <summary class="fold-summary">补充信息（可选）：上传文件、试试真实场景</summary>
       <div class="field">
         <span class="label">上传截图或文件<small>本地解析，不上传服务器 · 最多 3 个，单个 ≤ 15MB</small></span>
         <div class="drop" id="dropZone">
@@ -115,11 +104,10 @@
           <button class="btn btn-sm js-example" data-text="我想系统学习大模型原理，三个月后能自己微调一个 7B 模型，只有晚上和周末有时间">三个月入门并微调 7B</button>
         </div>
       </div>
-      </details>
     </div>
 
-    <details class="panel optional-fold" id="optionalConstraints">
-      <summary class="panel-head"><span class="step">2</span><h2>补充条件（可选）</h2><span class="hint">预算 / 时间 / 硬性需求，不填走默认</span></summary>
+    <div class="panel">
+      <div class="panel-head"><span class="step">2</span><h2>你的真实约束</h2><span class="hint">这些条件直接决定推荐结果</span></div>
       <div class="field">
         <span class="label">这件事有多急？<small>赶时间会优先推快模型</small></span>
         <div class="seg">
@@ -151,9 +139,17 @@
         <div class="checks">
           <label class="check"><input type="checkbox" value="vision"> 要看图 / 截图 / PDF</label>
           <label class="check"><input type="checkbox" value="audio"> 要处理语音 / 视频</label>
-          <label class="check"><input type="checkbox" value="longdoc"> 超长文档（20 万字以上，按 20 万 token 估算）</label>
+          <label class="check"><input type="checkbox" value="longdoc"> 超长文档（20 万字+）</label>
           <label class="check"><input type="checkbox" value="local"> 必须私有化 / 内网</label>
         </div>
+      </div>
+      <div class="field">
+        <span class="label">地区偏好<small>默认不按国籍排序</small></span>
+        <div class="seg">
+          <label class="seg-item"><input type="radio" name="regionPref" value="any" checked><span><b>不限</b><i>国内外一起排</i></span></label>
+          <label class="seg-item"><input type="radio" name="regionPref" value="cn"><span><b>国内直连优先</b><i>海外模型轻微降权</i></span></label>
+        </div>
+        <div class="hint-line">默认不会因为是海外模型就降权；只有勾选「国内直连优先」时才会轻微降权，并在结果里说明降了几个。</div>
       </div>
       <div class="field">
         <span class="label">领域<small>不确定就留「自动识别」</small></span>
@@ -161,7 +157,11 @@
           <option value="">自动识别（推荐）</option>
         </select>
       </div>
-    </details>
+      <div class="actions">
+        <button class="btn btn-primary" id="runBtn">生成选型方案</button>
+        <span class="hint-line" style="margin:0">Ctrl / Cmd + Enter 也可以</span>
+      </div>
+    </div>
 
     <section class="task-hall">
       <div class="th-head">
@@ -175,23 +175,22 @@
     <section class="top-models" id="topModels">
       <div class="th-head">
         <div><span class="kicker">顶尖模型</span><h2>国内外一线模型</h2>
-          <p>先看第一梯队，再进模型库按价格、上下文和证据等级筛。</p></div>
-        <button class="btn btn-ghost btn-sm" data-view="models">查看全部 125 个</button>
+          <p>先看第一梯队（L5 顶级档），再进模型库按价格、上下文、许可证和可用性筛。</p></div>
+        <button class="btn btn-ghost btn-sm" data-view="models">查看全部 <span id="topModelCount">0</span> 个</button>
       </div>
       <div class="top-grid" id="topModelList"></div>
     </section>
 
     <section class="rank-home" id="rankHome">
       <div class="rank-head">
-        <div><span class="kicker">场景匹配</span><h2>场景匹配榜</h2>
-          <p id="rankSub">按任务场景匹配度排序；不是官方能力排名，评分仅本机。</p></div>
+        <div><span class="kicker">排行榜</span><h2>总榜与分榜</h2>
+          <p id="rankSub">只按能力分排序；评分仅本机，不参与总榜。</p></div>
         <button class="btn btn-sm" id="rankMore">查看完整榜单</button>
       </div>
       <div class="filters" id="rankTabs"></div>
       <div class="rank-list" id="rankList"></div>
-      <p class="rank-method">口径：只按自研十维场景匹配分排序（人工设定，参考公开基准与实测）；没有公开统一评测样本，分数只用于同场景横向比较，不是官方 benchmark，也不代表真实成功率。模型详情里的评分只存本机，不参与榜单。</p>
+      <p class="rank-method">口径：总榜只按自研十维能力分排序（人工设定，参考公开基准与实测）；模型详情里的评分只存本机，不参与总榜。能力分不是官方 benchmark。</p>
       <div class="rank-note" id="rankNote"></div>
-      <div class="rank-ref">能力参考榜：接入公开评测样本后上线。当前不展示未经验证的“能力排名”。</div>
     </section>
 
     <section class="mission">
@@ -231,8 +230,8 @@
     <div class="panel calc-panel">
       <div class="panel-head"><span class="step">¥</span><h2>算一笔账：降级到底能省多少</h2><span class="hint">人民币 / 厘，按月估算</span></div>
       <div class="calc-controls">
-        <label>现在用<select id="calcA"></select></label>
-        <label>考虑换成<select id="calcB"></select></label>
+        <label class="combo-label">现在用<span class="combo" id="calcAcombo"><input type="text" class="combo-input" id="calcAsearch" placeholder="搜索模型名…" autocomplete="off" aria-label="搜索模型（现在用）"><select id="calcA" class="combo-select" aria-label="现在用的模型"></select></span></label>
+        <label class="combo-label">考虑换成<span class="combo" id="calcBcombo"><input type="text" class="combo-input" id="calcBsearch" placeholder="搜索模型名…" autocomplete="off" aria-label="搜索模型（考虑换成）"><select id="calcB" class="combo-select" aria-label="考虑换成的模型"></select></span></label>
         <label>每天调用<input id="calcCalls" type="number" min="1" value="10000"><span>次</span></label>
         <label>每次输入<input id="calcIn" type="number" min="0" value="1000"><span>tokens</span></label>
         <label>每次输出<input id="calcOut" type="number" min="0" value="300"><span>tokens</span></label>
@@ -256,7 +255,7 @@
     <div class="lib-head">
       <div>
         <h1>普通模式 vs 专家模式</h1>
-        <p>同一条问题，两种写法。左边原样问，右边结构化提示词；也可以固定模型只换提示词，或固定提示词只换模型。差在哪、差多少钱，一眼看到。</p>
+        <p>同一条问题：左边随便问 + L1/L2，右边结构化提示词 + L4/L5。差在哪、差多少钱，一眼看到。</p>
       </div>
     </div>
 
@@ -264,12 +263,10 @@
       <button class="on" data-pk-mode="prompt">同模型 · 比提示词</button>
       <button data-pk-mode="model">同提示词 · 比模型</button>
     </div>
-    <p class="pk-mode-hint" id="pkModeHint">同一模型，只换提示词：排除模型差异。</p>
 
     <div class="privacy-strip">
       <div><b>本地运行</b><span>选型、文件解析、成本估算；评分默认只存本机</span></div>
-      <div class="cloud"><b>第三方调用</b><span>PK 真跑不是本地功能：会把问题和提示词发送给你选择的模型厂商</span></div>
-      <div class="feedback"><b>反馈</b><span>反馈内容发送到站长邮箱 / Netlify Forms 后台，不进入模型厂商</span></div>
+      <div class="cloud"><b>云端运行</b><span>PK 真跑会把问题和提示词发给所选厂商；评分只存本机，不进入榜单</span></div>
     </div>
 
     <div class="panel pk-topic">
@@ -286,10 +283,10 @@
             <option value="openai">OpenAI</option>
           </select>
         </label>
-        <label>API Key（只存在本页内存）
+        <label>API Key（只存在本标签页）
           <input id="pkKey" type="password" placeholder="不填也能看结构对比" autocomplete="off">
         </label>
-        <span class="hint-line" style="margin:0">Key 不上传服务器，只存在当前页面内存；刷新或关闭页面即失效。</span>
+        <span class="hint-line" style="margin:0">Key 不会上传服务器；关闭标签页即失效。</span>
       </div>
       <div class="actions">
         <button class="btn btn-primary" id="pkRun">生成对比</button>
@@ -303,13 +300,13 @@
         <div class="pk-head"><span class="pk-tag plain">普通模式</span><span style="display:flex;gap:6px;align-items:center"><select id="pkModelA" aria-label="左侧模型"></select><button class="btn btn-sm" data-copy-pk="a">复制</button></span></div>
         <div class="pk-meta" id="pkMetaA">—</div>
         <textarea id="pkPromptA" class="pk-prompt" readonly aria-label="普通提示词"></textarea>
-        <div class="pk-output" id="pkOutA" aria-live="polite"><div class="empty">还没有生成</div></div>
+        <div class="pk-output" id="pkOutA"><div class="empty">还没有生成</div></div>
       </div>
       <div class="pk-col expert">
         <div class="pk-head"><span class="pk-tag expert">专家模式</span><span style="display:flex;gap:6px;align-items:center"><select id="pkModelB" aria-label="右侧模型"></select><button class="btn btn-sm" data-copy-pk="b">复制</button></span></div>
         <div class="pk-meta" id="pkMetaB">—</div>
         <textarea id="pkPromptB" class="pk-prompt" readonly aria-label="专家提示词"></textarea>
-        <div class="pk-output" id="pkOutB" aria-live="polite"><div class="empty">还没有生成</div></div>
+        <div class="pk-output" id="pkOutB"><div class="empty">还没有生成</div></div>
       </div>
     </div>
 
@@ -322,12 +319,13 @@
       <div>
         <h1>模型库 <span class="chip acc" id="modelCount">0</span></h1>
         <p>国内外主流大模型的能力画像、价格、上下文与适用场景。点卡片看详情和成本试算。</p>
-        <div class="sync-line" id="priceSync">价格快照加载中…</div>
-        <div class="price-legend">
-          <span><i class="lg official">官方价</i>厂商公开定价</span>
-          <span><i class="lg ref">折算价</i>按汇率 / 套餐折算</span>
-          <span><i class="lg est">推算价</i>同级估算，仅供横向比较</span>
-        </div>
+        <div class="sync-line" id="priceSync">价格核验中…</div>
+      <div class="price-legend">
+        <span><i class="lg official">官方价</i>厂商公开定价</span>
+        <span><i class="lg ref">折算价</i>按汇率 / 套餐折算</span>
+        <span><i class="lg est">推算价</i>同级估算，仅供横向比较</span>
+        <span><i class="lg selfhost">自托管</i>0 API 账单，但需自备 GPU</span>
+      </div>
       </div>
     </div>
     <div class="stats-strip" id="libStats"></div>
@@ -344,7 +342,6 @@
       <button class="fchip" data-tier="3">L3 主力</button>
       <button class="fchip" data-tier="4">L4 旗舰</button>
       <button class="fchip" data-tier="5">L5 顶级</button>
-      <button class="fchip" data-tier="top">L4+ 顶尖</button>
     </div>
     <div class="filters" id="libFlagFilters">
       <button class="fchip on" data-flag="all">全部</button>
@@ -361,6 +358,7 @@
         <option value="speed">按速度从快到慢</option>
       </select>
     </div>
+    <div id="libPager" class="lib-pager-wrap"></div>
     <div class="model-grid" id="modelGrid"></div>
   </section>
 
@@ -428,7 +426,7 @@
     <div class="lib-head">
       <div>
         <h1>关于模选</h1>
-        <p>一个带「科学榜单」的选型工具：它不盲目崇拜“最强”，而是用数据和场景告诉你，这一步该用谁、为什么。</p>
+        <p>一个不做「排行榜」的选型工具：它不告诉你谁最强，而是告诉你这一步该用谁、为什么。</p>
       </div>
     </div>
     <div class="mission-about">
@@ -482,13 +480,7 @@
         <h3>价格说明</h3>
         <p>价格核验于 <span id="priceDate">—</span>，单位为人民币 / 百万 tokens。海外模型按 1 美元 ≈ 7.1 元折算，未含渠道与税费；标注「推算」的条目是按同级产品估算，仅用于横向比较，下单前请以官网为准。各家阶梯计价、缓存命中、Batch 折扣差异很大，实际成本可能显著低于标价。</p>
         <h3>免费承诺</h3>
-        <p>本站无登录、无追踪、无广告、不卖课。数据分三类，边界如下：</p>
-        <ul class="privacy-list">
-          <li><b>本地</b>：选型、文件解析、成本估算、评分和历史记录在浏览器完成；文件内容不上传服务器。</li>
-          <li><b>第三方</b>：PK 真跑不是本地功能。只有你主动填写 Key 并确认后，问题与提示词才会发送给你选择的模型厂商；不填 Key 时只做结构与成本对比，不发送内容。</li>
-          <li><b>站长</b>：反馈内容会发送到站长邮箱或 Netlify Forms 后台，用于处理问题；不会进入模型厂商。</li>
-        </ul>
-        <p>评分只存本机，不参与全站总榜；目前没有公共评分。</p>
+        <p>本站无登录、无追踪、无广告、不卖课。选型、文件解析、成本估算都在浏览器本地完成；评分只存本机，不参与全站总榜。唯一会发送问题内容的是 PK 真跑：只有你主动填写 Key、确认后，问题与提示词才会发送给你选择的模型厂商；不填 Key 时只做结构与成本对比，不发送任何内容。</p>
       </div>
       <div>
         <div class="panel">
@@ -521,7 +513,7 @@
 <footer>
   <div class="wrap foot-inner">
     <div>模选 ModelPick · 数据快照 <span id="footDate">—</span> · 价格与能力以各平台官网为准</div>
-    <div>免费使用 · 选型/文件/评分默认本地 · PK 真跑会发往第三方 · <a href="methodology/">评测方法</a> · <button class="link-btn" data-open-feedback>反馈与建议</button></div>
+    <div>免费使用 · 选型/文件/评分默认本地 · PK 真跑会发往第三方 · <button class="link-btn" data-open-feedback>反馈与建议</button></div>
   </div>
   <div class="wrap foot-links">
     <span>分栏索引</span>
@@ -585,7 +577,7 @@
     <ul class="consent-list">
       <li>会发送：你的问题、左侧原文、右侧结构化提示词</li>
       <li>不会发送：上传的文件、浏览器本地记录</li>
-      <li>API Key 只存在当前页面内存，刷新或关闭页面即失效</li>
+      <li>API Key 只存在当前标签页的 sessionStorage</li>
     </ul>
     <label class="check"><input type="checkbox" id="pkConsentCheck"> 我已知晓并同意把上述内容发送给该厂商</label>
     <div class="actions">
@@ -597,27 +589,7 @@
 
 <button class="fb-fab" id="feedbackBtn" aria-label="反馈与建议"><span class="fb-fab-ico">✎</span><span>反馈</span></button>
 
-<form name="result-feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="result-feedback">
-    <input name="bot-field">
-    <input name="helpful">
-    <input name="reason">
-    <input name="model">
-    <input name="task">
-  </form>
-
-  <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="feedback">
-    <input name="bot-field">
-    <input name="type">
-    <input name="rating">
-    <textarea name="text"></textarea>
-    <input name="contact">
-    <input name="page">
-    <input name="model">
-  </form>
-
-  <dialog id="feedbackDlg" class="feedback-dlg">
+<dialog id="feedbackDlg" class="feedback-dlg">
   <div class="dlg-head">
     <div><h3>说说你的体验</h3><div class="m-sub">匿名也可以；留下联系方式更方便回复</div></div>
     <button class="dlg-close" id="fbClose" aria-label="关闭">×</button>
@@ -636,18 +608,21 @@
       <button class="btn" id="fbCopy">复制反馈内容</button>
       <span class="hint-line" style="margin:0">Ctrl / Cmd + Enter 提交</span>
     </div>
-    <div class="fb-note">提交后进入 Netlify Forms 后台；发送失败会保存本机草稿。公开进度可看 GitHub Issues。</div>
+    <div class="fb-note">默认只保存在本机：不注册、不上传。配置 endpoint 后可直传，见 README。</div>
     <div id="fbDone"></div>
   </div>
 </dialog>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/data/models.js"></script>
 <script src="assets/js/data/models-extra-cn.js"></script>
 <script src="assets/js/data/models-extra-global.js"></script>
 <script src="assets/js/data/models-extra-2.js"></script>
+<script src="assets/js/data/models-extra-global2.js"></script>
+<script src="assets/js/data/models-extra-global3.js"></script>
 <script src="assets/js/data/prices.js"></script>
+<script src="assets/js/data/price-history.js"></script>
 <script src="assets/js/data/solutions.js"></script>
 <script src="assets/js/data/task-hall.js"></script>
 <script src="assets/js/data/algorithms.js"></script>
@@ -664,7 +639,6 @@
 <script src="assets/js/rating.js"></script>
 <script src="assets/js/ranking.js"></script>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/price-live.js"></script>
 <script src="assets/js/recent.js"></script>
 </body>
 </html>

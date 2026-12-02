@@ -1002,3 +1002,13 @@ body[data-audience="dev"] .beginner-only{display:none!important}
 .live-price.checking{color:#d8b48a;border-color:rgba(251,191,36,.28)}
 .live-price.error{color:#fca5a5;border-color:rgba(248,113,113,.3)}
 .live-price.local{color:var(--dim)}
+
+/* 隐私三类数据边界 */
+.privacy-strip{grid-template-columns:repeat(3,1fr)}
+.privacy-strip>div.feedback{border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.05)}
+.privacy-strip>div.feedback b{color:#a5b4fc}
+@media(max-width:720px){.privacy-strip{grid-template-columns:1fr}}
+
+.privacy-list{margin:8px 0 10px;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.8}
+.privacy-list li{margin:5px 0}
+.privacy-list b{color:var(--txt)}

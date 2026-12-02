@@ -1,6 +1,13 @@
+# Netlify 静态站点配置
+# 纯静态：无构建命令，publish 指向仓库根目录
 [build]
   publish = "."
+  command = ""
 
+[build.environment]
+  NODE_VERSION = "20"
+
+# 安全响应头
 [[headers]]
   for = "/*"
   [headers.values]
@@ -9,3 +16,8 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301

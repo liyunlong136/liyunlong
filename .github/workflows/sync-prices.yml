@@ -1,24 +1,56 @@
+# 价格同步：抓取各平台公开定价页，更新 prices.js / prices.json
+# 注意：
+#   1) 只在专用分支上提交，不动 main，避免与 Netlify 的自动构建抢同一批文件
+#   2) 加 concurrency，禁止并发运行
 name: sync-prices
+
 on:
   schedule:
-    - cron: '0 1 * * *' # 每天 09:00（北京时间）
+    - cron: '0 1 * * *'   # 每天 09:00（北京时间）
   workflow_dispatch:
+
 permissions:
   contents: write
+
+# 同一时间只允许一个同步任务，避免互相覆盖
+concurrency:
+  group: sync-prices
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - name: Sync prices
         run: node tools/sync-prices.mjs --apply
-      - name: Commit if changed
+
+      - name: Commit to prices branch
         run: |
           git config user.name "modelpick-price-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add assets/js/data/prices.js assets/js/data/prices.json
-          git diff --cached --quiet || git commit -m "chore: sync model prices"
-          git push
+          git checkout -B prices-sync
+          git add assets/js/data/prices.js assets/js/data/prices.json assets/js/data/price-history.json
+          if git diff --cached --quiet; then
+            echo "价格无变化"
+            exit 0
+          fi
+          git commit -m "chore: sync model prices"
+          git push --force origin prices-sync
+
+      - name: Notify Netlify to rebuild
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -n "$NETLIFY_BUILD_HOOK" ]; then
+            curl -s -X POST "$NETLIFY_BUILD_HOOK" && echo "build hook triggered"
+          else
+            echo "未配置 NETLIFY_BUILD_HOOK，跳过"
+          fi

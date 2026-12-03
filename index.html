@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-audience="beginner">
+<a class="skip-link" href="#mainContent">跳到主要内容</a>
 
 <header class="site-head">
   <div class="wrap head-inner">
@@ -56,7 +57,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="mainContent" tabindex="-1">
 
   <!-- ================= 选型 ================= -->
   <section class="view active" id="view-pick">
@@ -138,7 +139,8 @@
         <span class="label">硬性需求<small>勾选后不满足的模型会被直接排除</small></span>
         <div class="checks">
           <label class="check"><input type="checkbox" value="vision"> 要看图 / 截图 / PDF</label>
-          <label class="check"><input type="checkbox" value="audio"> 要处理语音 / 视频</label>
+          <label class="check"><input type="checkbox" value="audio"> 要处理语音 / 音频</label>
+          <label class="check"><input type="checkbox" value="video"> 要理解视频</label>
           <label class="check"><input type="checkbox" value="longdoc"> 超长文档（20 万字+）</label>
           <label class="check"><input type="checkbox" value="local"> 必须私有化 / 内网</label>
         </div>
@@ -172,6 +174,8 @@
       <div class="task-grid" id="taskGrid"></div>
     </section>
 
+    <details class="home-more" id="homeMore">
+      <summary class="home-more-sum"><span>更多：顶尖模型 · 场景匹配榜 · 我们的目标</span></summary>
     <section class="top-models" id="topModels">
       <div class="th-head">
         <div><span class="kicker">顶尖模型</span><h2>国内外一线模型</h2>
@@ -205,6 +209,7 @@
         <div class="pillar"><b>03</b><h3>用起来</h3><p>每个任务配好模式与提示词，复制就能开始。</p></div>
       </div>
     </section>
+    </details>
 
     <div class="results" id="results" aria-live="polite" aria-busy="false"></div>
   </section>
@@ -345,6 +350,38 @@
       <button class="fchip" data-tier="5">L5 顶级</button>
     </div>
     <div class="filters" id="libFlagFilters">
+    <div class="filters lib-sub" id="libModalityFilters">
+      <span class="filters-label">输入输出</span>
+      <button class="fchip on" data-modality="all">不限</button>
+      <button class="fchip" data-modality="text">纯文本</button>
+      <button class="fchip" data-modality="image">看图</button>
+      <button class="fchip" data-modality="audio">语音</button>
+      <button class="fchip" data-modality="video">视频</button>
+      <button class="fchip" data-modality="file">文件</button>
+    </div>
+    <div class="filters lib-sub" id="libAbilityFilters">
+      <span class="filters-label">能力</span>
+      <button class="fchip on" data-ability="all">不限</button>
+      <button class="fchip" data-ability="tools">工具调用</button>
+      <button class="fchip" data-ability="json">JSON / 结构化</button>
+      <button class="fchip" data-ability="reasoning">深度思考</button>
+      <button class="fchip" data-ability="web">联网搜索</button>
+      <button class="fchip" data-ability="cache">提示缓存</button>
+    </div>
+    <div class="filters lib-sub" id="libLicenseFilters">
+      <span class="filters-label">许可</span>
+      <button class="fchip on" data-license="all">不限</button>
+      <button class="fchip" data-license="open">宽松可商用</button>
+      <button class="fchip" data-license="community">社区协议</button>
+      <button class="fchip" data-license="commercial">仅商业 API</button>
+    </div>
+    <div class="filters lib-sub" id="libStatusFilters">
+      <span class="filters-label">状态</span>
+      <button class="fchip on" data-status="all">不限</button>
+      <button class="fchip" data-status="active">在售</button>
+      <button class="fchip" data-status="preview">预览</button>
+      <button class="fchip" data-status="deprecated">已停止迭代</button>
+    </div>
       <button class="fchip on" data-flag="all">全部</button>
       <button class="fchip" data-flag="cn">国内直连</button>
       <button class="fchip" data-flag="private">可私有化</button>

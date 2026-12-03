@@ -17,7 +17,8 @@
     allowRelax: false,
     audience: (function () { try { return localStorage.getItem('mp_audience') || 'beginner'; } catch (e) { return 'beginner'; } })(),
     callsPerDay: (function () { try { return Math.max(1, Number(localStorage.getItem('mp_calls_per_day') || 20)); } catch (e) { return 20; } })(),
-    lib: { country: 'all', tier: 'all', flag: 'all', q: '', sort: 'power', page: 1 },
+    lib: { country: 'all', tier: 'all', flag: 'all', q: '', sort: 'power', page: 1,
+      modality: 'all', ability: 'all', license: 'all', status: 'all' },
     algo: { cat: '全部', q: '' },
     prompt: { cat: 'all', q: '', limit: 48 }
   };
@@ -270,7 +271,7 @@
     return {
       problem: problem, budget: budget, time: time, tokens: tokens,
       lang: 'zh', region: region, needChinese: needChinese, local: !!need.local,
-      requireVision: !!need.vision, requireAudio: !!need.audio,
+      requireVision: !!need.vision, requireAudio: !!need.audio, requireVideo: !!need.video,
       requireCtx: need.longdoc ? 200000 : 0,
       domainId: $('domainSelect').value || '',
       need: need, files: state.files.slice(),
@@ -352,6 +353,12 @@
     });
   }
 
+  function relaxedCodesText(codes) {
+    var names = { local: '私有化/内网', ctx: '上下文长度', vision: '图片输入', audio: '音频输入', video: '视频输入', free: '零预算' };
+    if (!codes || !codes.length) return '冲突的硬性要求';
+    return codes.map(function (c) { return names[c] || c; }).join('、');
+  }
+
   function hardConstraintHtml(conflicts) {
     var labels = {
       local: '必须私有化：闭源模型被排除',
@@ -359,18 +366,18 @@
       vision: '必须支持图片输入',
       audio: '必须支持音频输入',
       video: '必须支持视频输入',
-      free: '零预算：自托管/付费 API 被排除'
+      free: '零预算（不能有 API 账单）'
     };
     var list = Object.keys(conflicts).map(function (k) {
-      return '<li><b>' + esc(labels[k] || k) + '</b><span>' + conflicts[k] + ' 个模型因此被排除</span></li>';
+      return '<li><b>' + esc(labels[k] || k) + '</b><span>' + conflicts[k] + ' 个模型被这条要求排除</span></li>';
     }).join('');
     return '<div class="hard-empty">' +
       '<h3>暂无符合硬性条件的模型</h3>' +
-      '<p>系统没有自动放宽条件。你可以逐项取消，或明确同意放宽后重新搜索。</p>' +
+      '<p>系统没有自动放宽条件。下面每一条都单独卡住了结果，你可以逐项取消，或只放宽冲突的那几条。</p>' +
       '<ul class="conflict-list">' + list + '</ul>' +
       '<div class="actions">' +
-      '<button class="btn btn-primary" id="allowRelaxBtn">同意放宽全部硬约束并重新搜索</button>' +
-      '<span class="hint-line" style="margin:0">放宽后结果会标注“不满足原硬约束”，请自行复核。</span>' +
+      '<button class="btn btn-primary" id="allowRelaxBtn">只放宽上面冲突的这几条并重新搜索</button>' +
+      '<span class="hint-line" style="margin:0">其他硬性要求仍然生效，结果里会标明放宽了哪几条。</span>' +
       '</div></div>';
   }
 
@@ -379,6 +386,76 @@
       '<button class="' + (state.audience === 'beginner' ? 'on' : '') + '" data-audience="beginner">新手 · 只看费用</button>' +
       '<button class="' + (state.audience === 'dev' ? 'on' : '') + '" data-audience="dev">开发者 · 看 Token</button>' +
       '</div>';
+  }
+
+  // 结果分享：把问题与约束编码进 URL，对方打开可还原同一份方案
+  function shareUrlOf() {
+    var f = readForm();
+    if (!f) return '';
+    var payload = {
+      v: 1,
+      q: f.problem,
+      b: f.budget, t: f.time, k: f.tokens,
+      n: { local: !!f.local, vision: !!f.requireVision, audio: !!f.requireAudio, video: !!f.requireVideo, longdoc: f.requireCtx > 0 },
+      d: f.domainId,
+      c: state.callsPerDay, a: state.audience
+    };
+    var json = JSON.stringify(payload);
+    var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return location.origin + location.pathname + '?s=' + b64 + '#pick';
+  }
+
+  function applyShareState() {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('s') || ''; } catch (e) { }
+    if (!raw) return false;
+    var json = '';
+    try {
+      var s64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+      while (s64.length % 4) s64 += '=';
+      json = decodeURIComponent(escape(atob(s64)));
+    } catch (e) { return false; }
+    var p = null;
+    try { p = JSON.parse(json); } catch (e) { }
+    if (!p || !p.q || String(p.q).trim().length < 6) return false;
+    $('problemInput').value = p.q;
+    $('charCount').textContent = p.q.length + ' 字';
+    if (p.b) { var rb = document.querySelector('input[name=budget][value="' + p.b + '"]'); if (rb) rb.checked = true; }
+    if (p.t) { var rt = document.querySelector('input[name=time][value="' + p.t + '"]'); if (rt) rt.checked = true; }
+    if (p.k) { var rk = document.querySelector('input[name=tokens][value="' + p.k + '"]'); if (rk) rk.checked = true; }
+    if (p.n) {
+      document.querySelector('.check input[value="local"]').checked = !!p.n.local;
+      document.querySelector('.check input[value="vision"]').checked = !!p.n.vision;
+      document.querySelector('.check input[value="audio"]').checked = !!p.n.audio;
+      document.querySelector('.check input[value="video"]').checked = !!p.n.video;
+      document.querySelector('.check input[value="longdoc"]').checked = !!p.n.longdoc;
+    }
+    if (p.d && $('domainSelect')) $('domainSelect').value = p.d;
+    if (p.c) state.callsPerDay = Math.max(1, Number(p.c) || 20);
+    if (p.a === 'dev' || p.a === 'beginner') state.audience = p.a;
+    state.allowRelax = false;
+    setTimeout(function () { runPlan(false, true); }, 120);
+    return true;
+  }
+
+  // 导出配置：把当前约束存成本地 JSON，方便用户保存或换设备恢复
+  function exportConfig() {
+    var f = readForm();
+    if (!f) { toast('先填写问题再导出'); return; }
+    var payload = {
+      v: 1, exportedAt: new Date().toISOString(),
+      problem: f.problem, budget: f.budget, time: f.time, tokens: f.tokens,
+      need: f.need, domainId: f.domainId,
+      callsPerDay: state.callsPerDay, audience: state.audience
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '模选配置-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+    toast('配置已导出');
   }
 
   function conclusionHtml(plan) {
@@ -411,6 +488,8 @@
       '<ol class="next-steps">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
       '<div class="conclusion-actions">' +
       '<button class="btn btn-primary" id="copyFirstPrompt">复制第一句提示词</button>' +
+      '<button class="btn btn-ghost" id="sharePlanBtn">复制分享链接</button>' +
+      '<button class="btn btn-ghost" id="exportConfigBtn">导出配置</button>' +
       '<button class="btn btn-ghost" id="showAllSteps">展开完整拆解</button>' +
       '<label class="calls-input">每天 <input id="callsPerDay" type="number" min="1" value="' + state.callsPerDay + '"> 次</label>' +
       '</div></section>';
@@ -481,7 +560,7 @@
 
     var html = audienceTabsHtml() + conclusionHtml(plan) + resultFeedbackHtml(plan);
     if (plan.relaxed) {
-      html += '<div class="warn-banner">已按你的确认放宽硬约束：以下方案不再保证私有化 / 上下文 / 模态满足原条件。</div>';
+      html += '<div class="warn-banner">已按你的确认放宽：' + esc(relaxedCodesText(plan.relaxedCodes)) + '。其他硬性要求仍然生效，请自行复核。</div>';
     }
     if (plan.regionDowngraded) {
       html += '<div class="sync-note">已因「国内直连优先」轻微降权 ' + plan.regionDowngraded +
@@ -542,6 +621,14 @@
       var fp = plan.routes[state.route].picks[0];
       if (first && fp) copyText(window.MPPrompt.tailor(first.prompt, fp.model, plan, first));
     });
+    var shareBtn = $('sharePlanBtn');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var url = shareUrlOf();
+      if (!url) { toast('先生成一份方案再分享'); return; }
+      copyText(url, '分享链接已复制');
+    });
+    var expBtn = $('exportConfigBtn');
+    if (expBtn) expBtn.addEventListener('click', exportConfig);
     var showBtn = $('showAllSteps');
     if (showBtn) showBtn.addEventListener('click', function () {
       var d = $('resultDetails'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -988,8 +1075,40 @@
       if (state.lib.flag === 'cn' && m.country !== 'CN') return false;
       if (state.lib.flag === 'private' && !m.open) return false;
       if (state.lib.flag === 'filed' && m.country !== 'CN') return false;
+      if (state.lib.modality !== 'all') {
+        var want = state.lib.modality;
+        var has = want === 'text' ? true : (m.modalities || []).indexOf(want) >= 0;
+        if (!has) return false;
+      }
+      if (state.lib.ability !== 'all') {
+        var ms = (m.modes || []).join(' ');
+        var ab = state.lib.ability;
+        if (ab === 'tools' && ms.indexOf('工具调用') < 0 && ms.indexOf('函数调用') < 0 && ms.indexOf('MCP') < 0) return false;
+        if (ab === 'json' && ms.indexOf('JSON') < 0 && ms.indexOf('结构化输出') < 0) return false;
+        if (ab === 'cache' && ms.indexOf('提示缓存') < 0 && ms.indexOf('缓存') < 0) return false;
+        if (ab === 'reasoning' && ms.indexOf('思考') < 0) return false;
+        if (ab === 'web' && ms.indexOf('联网') < 0) return false;
+      }
+      if (state.lib.license !== 'all') {
+        var lic = m.license || '';
+        if (state.lib.license === 'open') {
+          // 宽松可商用：Apache / MIT / BSD 等明确可商用的许可
+          if (lic.indexOf('Apache') < 0 && lic.indexOf('MIT') < 0) return false;
+        }
+        if (state.lib.license === 'community') {
+          // 社区协议：Llama / Gemma / NVIDIA 等带附加条款
+          if (lic.indexOf('社区') < 0 && lic.indexOf('研究') < 0 && lic.indexOf('NVIDIA') < 0) return false;
+        }
+        if (state.lib.license === 'commercial') {
+          // 仅商业 API：闭源，按官方服务条款使用
+          if (lic.indexOf('商业') < 0 && lic.indexOf('服务条款') < 0) return false;
+        }
+      }
+      if (state.lib.status !== 'all' && (m.status || 'active') !== state.lib.status) return false;
       if (q) {
-        var hay = (m.name + ' ' + m.vendor + ' ' + m.desc + ' ' + (m.strengths || []).join(' ') + ' ' + (m.bestFor || []).join(' ')).toLowerCase();
+        var hay = (m.name + ' ' + m.vendor + ' ' + m.desc + ' ' + (m.strengths || []).join(' ') + ' ' +
+            (m.bestFor || []).join(' ') + ' ' + (m.license || '') + ' ' + (m.params || '') + ' ' + (m.status || '') + ' ' +
+            (m.modes || []).join(' ')).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -1736,6 +1855,22 @@
       document.querySelectorAll('#libFlagFilters .fchip').forEach(function (x) { x.classList.toggle('on', x === b); });
       renderLibrary();
     });
+    function bindChipGroup(elId, attr, stateKey) {
+      var el = $(elId);
+      if (!el) return;
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('[' + attr + ']');
+        if (!b) return;
+        state.lib[stateKey] = b.getAttribute(attr);
+        state.lib.page = 1;
+        el.querySelectorAll('.fchip').forEach(function (x) { x.classList.toggle('on', x === b); });
+        renderLibrary();
+      });
+    }
+    bindChipGroup('libModalityFilters', 'data-modality', 'modality');
+    bindChipGroup('libAbilityFilters', 'data-ability', 'ability');
+    bindChipGroup('libLicenseFilters', 'data-license', 'license');
+    bindChipGroup('libStatusFilters', 'data-status', 'status');
 
     $('algoNav').addEventListener('click', function (e) {
       var b = e.target.closest('[data-cat]'); if (!b) return;
@@ -1913,7 +2048,8 @@
       coding: '我的 Python 爬虫在 Windows 上跑十分钟就崩溃，日志只有一行 MemoryError，今天必须修好',
       learn: '我想系统学习大模型原理，三个月后能自己微调一个 7B 模型，只有晚上和周末有时间'
     };
-    var preset = qs.get('q') || demoMap[qs.get('demo')] || '';
+    var shared = qs.get('s') ? applyShareState() : false;
+    var preset = shared ? '' : (qs.get('q') || demoMap[qs.get('demo')] || '');
     if (preset) {
       $('problemInput').value = preset;
       $('charCount').textContent = preset.length + ' 字';

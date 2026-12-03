@@ -12,4 +12,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node tests/engine.test.mjs
+
+      - name: Engine tests
+        run: node tests/engine.test.mjs
+
+      - name: Build static pages
+        run: node tools/build-pages.mjs
+
+      - name: Refine sitemap lastmod
+        run: node tools/fix-lastmod.js
+
+      - name: Check sitemap is valid
+        run: |
+          node -e "
+            const fs=require('fs');
+            const s=fs.readFileSync('sitemap.xml','utf8');
+            const n=(s.match(/<loc>/g)||[]).length;
+            if(n<300) { console.error('sitemap 条目过少: '+n); process.exit(1); }
+            console.log('sitemap ok, '+n+' urls');
+          "

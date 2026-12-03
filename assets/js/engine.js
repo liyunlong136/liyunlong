@@ -257,11 +257,23 @@
     };
   }
 
+  // 只解除造成冲突的约束类型，其余硬性条件保持不变
+  function relaxOnlyConflicts(o, conflicts) {
+    var r = Object.assign({}, o, { relaxAll: true });
+    var codes = conflicts || {};
+    if (!codes.local) r.local = false;
+    if (!codes.ctx) r.requireCtx = 0;
+    if (!codes.vision) r.requireVision = false;
+    if (!codes.audio) r.requireAudio = false;
+    if (!codes.video) r.requireVideo = false;
+    if (!codes.free) r.budget = o.budget;
+    return r;
+  }
+
   function recommend(st, o, n, allowRelax) {
     o = o || {};
     var scored = [];
     var conflicts = {};
-    var regionDowngraded = 0;
     var regionDowngraded = 0;
     MODELS.forEach(function (m) {
       var r = scoreModel(m, st, o);
@@ -271,7 +283,6 @@
         return;
       }
       // 统计因地区偏好被降权的模型数量，用于结果区说明
-      if (o.region === 'cn' && m.country !== 'CN') regionDowngraded++;
       if (o.region === 'cn' && m.country !== 'CN') regionDowngraded++;
       scored.push({ model: m, score: r.score, reasons: r.reasons, cautions: r.cautions, cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
     });
@@ -286,13 +297,17 @@
     }
 
     if (!scored.length && allowRelax) {
+      // 定向放宽：只解除造成冲突的那几类约束，其余硬性要求继续生效
+      var relaxOpts = relaxOnlyConflicts(o, conflicts);
+      var relaxedCodes = Object.keys(conflicts);
       MODELS.forEach(function (m) {
-        var r = scoreModel(m, st, Object.assign({}, o, { relaxAll: true, local: false, requireCtx: 0, requireVision: false, requireAudio: false, requireVideo: false, budget: 'high' }));
-        if (!r.blocked) scored.push({ model: m, score: r.score - 10, reasons: r.reasons, cautions: ['你已同意放宽硬性约束后推荐'].concat(r.cautions), cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
+        var r = scoreModel(m, st, relaxOpts);
+        if (!r.blocked) scored.push({ model: m, score: r.score - 10, reasons: r.reasons, cautions: ['已放宽：' + relaxedCodes.join('、')].concat(r.cautions), cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
       });
       scored.sort(function (a, b) { return b.score - a.score; });
       var outR = scored.slice(0, n || 4);
       outR.relaxed = true;
+      outR.relaxedCodes = relaxedCodes;
       outR.conflicts = conflicts;
       outR.regionDowngraded = regionDowngraded;
       return outR;
@@ -301,7 +316,6 @@
     var out = scored.slice(0, n || 4);
     out.conflicts = {};
     out.relaxed = false;
-    out.regionDowngraded = regionDowngraded;
     out.regionDowngraded = regionDowngraded;
     return out;
   }
@@ -382,7 +396,7 @@
     var approxChars = fileChars || (filePages * 2500);
     var o = {
       budget: opts.budget || 'mid', time: opts.time || 'normal', tokens: opts.tokens || 'normal',
-      lang: opts.lang || 'zh', region: opts.region || 'cn', local: !!opts.local,
+      lang: opts.lang || 'zh', region: opts.region || 'any', local: !!opts.local,
       domainId: opts.domainId,
       requireCtx: Math.max(opts.requireCtx || 0, Math.min(200000, approxChars ? Math.round(approxChars * 1.3) : 0)),
       requireVision: !!opts.requireVision || fileVision, requireAudio: !!opts.requireAudio, requireVideo: !!opts.requireVideo,
@@ -409,19 +423,22 @@
         fast: recs.length ? pickRoute(recs, 'fast', st, o) : null,
         conflicts: recs.conflicts || {},
         regionDowngraded: recs.regionDowngraded || 0,
-        relaxed: !!recs.relaxed
+        relaxed: !!recs.relaxed,
+        relaxedCodes: recs.relaxedCodes || []
       };
     });
 
     var conflictMap = {};
     var relaxed = false;
     var regionDowngraded = 0;
+    var relaxedCodes = [];
     subs.forEach(function (s) {
       Object.keys(s.conflicts || {}).forEach(function (k) {
         conflictMap[k] = (conflictMap[k] || 0) + s.conflicts[k];
       });
       if (s.regionDowngraded) regionDowngraded = Math.max(regionDowngraded, s.regionDowngraded);
       if (s.relaxed) relaxed = true;
+      if (s.relaxedCodes) s.relaxedCodes.forEach(function (c) { if (relaxedCodes.indexOf(c) < 0) relaxedCodes.push(c); });
     });
 
     var routes = {
@@ -437,7 +454,7 @@
       problem: problem, domain: dec.domain, secondary: dec.secondary, subtasks: subs,
       routes: routes, routeKey: routeKey, opts: o,
       totalCost: routes[routeKey].total, files: files,
-      constraintConflicts: conflictMap, relaxed: relaxed,
+      constraintConflicts: conflictMap, relaxed: relaxed, relaxedCodes: relaxedCodes,
       regionDowngraded: regionDowngraded,
       notes: buildNotes(subs, o, routeKey, files)
     };

@@ -1012,3 +1012,22 @@ body[data-audience="dev"] .beginner-only{display:none!important}
 .privacy-list{margin:8px 0 10px;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.8}
 .privacy-list li{margin:5px 0}
 .privacy-list b{color:var(--txt)}
+
+/* 模型库二级筛选 */
+.filters.lib-sub{align-items:center;gap:6px;margin-top:8px}
+.filters-label{font-size:11px;color:var(--dim);margin-right:2px;flex:0 0 auto}
+.filters.lib-sub .fchip{font-size:11.5px;padding:4px 9px}
+
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--acc);color:#06211d;padding:10px 16px;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+main:focus{outline:none}
+
+/* 首页次要内容折叠 */
+.home-more{margin:16px 0 18px;border:1px solid var(--line);border-radius:14px;background:rgba(12,18,32,.4);overflow:hidden}
+.home-more-sum{cursor:pointer;list-style:none;padding:13px 18px;font-size:13px;color:var(--muted);user-select:none;display:flex;align-items:center;gap:8px}
+.home-more-sum::-webkit-details-marker{display:none}
+.home-more-sum::before{content:'＋';color:var(--acc);font-size:14px}
+.home-more[open] .home-more-sum::before{content:'－'}
+.home-more[open] .home-more-sum{border-bottom:1px solid var(--line);margin-bottom:14px}
+.home-more>section,.home-more>.panel{margin-left:16px;margin-right:16px}
+.home-more>section:last-child,.home-more>.panel:last-child{margin-bottom:16px}

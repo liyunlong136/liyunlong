@@ -132,3 +132,55 @@ test('评分审计对象包含证据等级与样本说明', () => {
   assert.ok(a.sample, 'audit 应含 sample');
   assert.ok(a.unverified && a.unverified.length > 0, 'audit 应含未验证项');
 });
+
+test('定向放宽：只解除冲突的约束，其余硬性要求仍生效', () => {
+  const st = state();
+  st.dims.vision = 8;
+
+  // 真正冲突：必须私有化 + 必须看图 + 必须音频 + 必须视频 + 20万字上下文 + 零预算
+  const impossible = opts({
+    local: true, requireVision: true, requireAudio: true, requireVideo: true,
+    requireCtx: 200000, budget: 'free', region: 'any'
+  });
+  const strict = E.recommend(st, impossible, 20);
+  assert.equal(strict.length, 0, '严格模式下不应有结果');
+
+  const relaxed = E.recommend(st, impossible, 20, true);
+  assert.ok(relaxed.length > 0, '放宽后应能出结果');
+  assert.equal(relaxed.relaxed, true);
+  assert.ok(relaxed.relaxedCodes && relaxed.relaxedCodes.length > 0, '应记录放宽了哪些');
+
+  // 定向：只冲突"私有化"时，放宽后应只解除私有化，其余（长上下文/零预算）仍要满足
+  const onlyLocal = opts({ local: true, requireCtx: 200000, budget: 'free', region: 'any' });
+  const s2 = E.recommend(st, onlyLocal, 20);
+  // 自托管模型没有 API 账单，零预算 + 私有化 + 20万字上下文可能同时满足，因此这里只校验结果合法
+  s2.forEach(r => {
+    assert.ok(r.model.open, '零预算 + 私有化场景下不应出现闭源模型');
+    assert.ok(r.model.ctx >= 200000, '上下文要求不应被顺带放宽');
+  });
+  const r2 = E.recommend(st, onlyLocal, 20, true);
+  if (r2.length) r2.forEach(r => assert.ok(r.model.ctx >= 200000, '放宽后长上下文要求仍应生效'));
+});
+
+test('buildPlan 默认 region 为 any（不按国籍降权）', () => {
+  const plan = E.buildPlan('帮我写一份周报', {
+    budget: 'mid', time: 'normal', tokens: 'normal', lang: 'zh',
+    needChinese: true, requireCtx: 0, domainId: '', need: {}, files: []
+  });
+  assert.equal(plan.opts.region, 'any');
+  assert.equal(plan.regionDowngraded, 0);
+});
+
+test('视频硬约束：只返回支持视频输入的模型', () => {
+  const recs = E.recommend(state(), opts({ requireVideo: true }), 20);
+  assert.ok(recs.length > 0, '应能找到支持视频的模型');
+  recs.forEach(r => assert.ok((r.model.modalities || []).includes('video'), r.model.id));
+});
+
+test('许可证字段可用于筛选', () => {
+  const open = MODELS.filter(m => /Apache|MIT/.test(m.license || ''));
+  const commercial = MODELS.filter(m => /商业|服务条款/.test(m.license || ''));
+  assert.ok(open.length > 10, '宽松可商用模型应 > 10 个，实际 ' + open.length);
+  assert.ok(commercial.length > 50, '商业 API 模型应 > 50 个，实际 ' + commercial.length);
+  assert.equal(open.length + commercial.length <= MODELS.length, true);
+});

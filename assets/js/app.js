@@ -2,7 +2,7 @@
 /* 界面逻辑：纯原生 JS，无构建、无依赖，可直接双击 index.html 打开。 */
 (function () {
   'use strict';
-  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []);
+  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []);
   var SOLUTIONS = window.MP_SOLUTIONS || [];
   var TASKS = window.MP_TASKS || [];
   var ALGOS = window.MP_ALGOS || [];
@@ -876,10 +876,83 @@
     if (!$('solutionGrid')) return;
     $('solutionGrid').innerHTML = SOLUTIONS.map(function (s) { return solutionCard(s); }).join('');
   }
+  /* ---- 场景约束词解析：把用户的自然语言描述转成结构化约束 ----
+     目的：让「你的描述」真正影响结果，而不是只靠关键词命中。
+     识别到的约束会用于「排除不满足的组合」，并在卡片上说明为什么给/不给。 */
+  var SOL_CONSTRAINTS = [
+    { key: 'local', label: '必须私有化', any: [/私有化/, /内网/, /数据不出/, /不出境/, /本地部署/, /自托管/, /等保/, /离线运行/] },
+    { key: 'vision', label: '需要看图', any: [/看图/, /图片/, /截图/, /拍照/, /图表/, /扫描件/, /票据/, /发票/, /图纸/, /视频/] },
+    { key: 'audio', label: '需要处理音频', any: [/音频/, /语音/, /录音/, /会议录音/, /配音/, /口语陪练/, /客服.*语音/] },
+    { key: 'video', label: '需要处理视频', any: [/视频/, /录屏/, /短片/, /直播/] },
+    { key: 'longctx', label: '需要长上下文', any: [/长文档/, /长文/, /整本书/, /几百页/, /50\s*页/, /100\s*页/, /ppt/, /论文/, /资料/] },
+    { key: 'code', label: '需要写代码', any: [/代码/, /编程/, /重构/, /bug/, /部署/, /仓库/, /接口/, /脚本/, /sql\b/i, /api/i, /前端/, /后端/] },
+    { key: 'math', label: '需要数学/推理', any: [/数学/, /推导/, /证明/, /算法/, /计算/, /统计/, /建模/] },
+    { key: 'writing', label: '需要写作', any: [/写作/, /文案/, /稿子/, /翻译/, /润色/, /小红书/, /公众号/, /标题/, /种草/] },
+    { key: 'agent', label: '需要自动化', any: [/agent/i, /自动化/, /工作流/, /工具调用/, /mcp/i, /定时任务/, /机器人/, /爬虫/] },
+    { key: 'support', label: '需要客服问答', any: [/客服/, /知识库/, /工单/, /售后/, /faq/i, /坐席/, /问答/] },
+    { key: 'ocr', label: '需要识别票据', any: [/ocr/i, /识别/, /录入/, /票据/, /表格抽取/] }
+  ];
+  var SOL_BUDGETS = [
+    { key: 'free', label: '零预算', any: [/零预算/, /免费/, /不花钱/, /没有预算/, /预算为0/, /一元不花/] },
+    { key: 'low', label: '预算很紧', any: [/预算很紧/, /预算越低/, /尽量便宜/, /省钱/, /低成本/, /便宜点/, /预算有限/, /预算不多/] },
+    { key: 'high', label: '不差钱', any: [/不差钱/, /预算不限/, /不在乎成本/, /只要最好/, /最强/, /质量优先/] }
+  ];
+  var SOL_SPEED = { label: '要快', any: [/要快/, /很快/, /马上/, /立刻/, /今天/, /急/, /实时/, /赶时间/, /等不了/] };
+  var SOL_VOLUME = { label: '高频调用', any: [/每天.*万次/, /10\s*万次/, /十万次/, /每天.*次/, /批量/, /高频/, /大量/, /很多条/] };
+
+  function parseSolConstraints(text) {
+    var q = String(text || '').toLowerCase();
+    var c = { flags: {}, budget: 'any', speed: false, volume: false, labels: [] };
+    SOL_CONSTRAINTS.forEach(function (rule) {
+      var hit = rule.any.some(function (re) { return re.test(q); });
+      if (hit) { c.flags[rule.key] = true; c.labels.push(rule.label); }
+    });
+    SOL_BUDGETS.forEach(function (b) {
+      if (b.any.some(function (re) { return re.test(q); })) { c.budget = b.key; c.labels.push(b.label); }
+    });
+    if (SOL_SPEED.any.some(function (re) { return re.test(q); })) { c.speed = true; c.labels.push(SOL_SPEED.label); }
+    if (SOL_VOLUME.any.some(function (re) { return re.test(q); })) { c.volume = true; c.labels.push(SOL_VOLUME.label); }
+    return c;
+  }
+
+  // 判断这套方案是否满足用户描述出来的约束；不满足就排除并说明原因
+  function solFitCheck(sol, c) {
+    var fit = sol.fit || {};
+    var bad = [], good = [];
+    /* ---- 硬冲突：用户明确要的，这套方案根本做不到 → 排除 ---- */
+    if (c.flags.local && !fit.local) bad.push('你要数据不出内网，这套组合走的是云端 API');
+    if (c.flags.ocr && fit.modality === 'text') bad.push('你要识别票据/表格，这套方案不处理图片');
+    if (c.flags.vision && fit.modality === 'text' && !c.flags.ocr) bad.push('你要看图/截图，这套组合只处理文字');
+    if (c.flags.audio && fit.modality === 'text') bad.push('你要处理语音，这套组合只处理文字');
+    if (c.flags.video && fit.modality !== 'video') bad.push('你要处理视频，这套组合没有视频环节');
+    if (c.flags.longctx && fit.ctx && fit.ctx < 30000 && !/longdoc|private/.test(sol.id)) {
+      bad.push('你要读长材料，这套方案按短文本设计');
+    }
+    if (c.budget === 'free' && fit.tier && Math.min.apply(null, fit.tier) > 2) {
+      bad.push('你要零预算，这套组合的成本模型不适合免费额度');
+    }
+    if (c.speed && /longdoc|agent/.test(sol.id)) bad.push('你要马上出结果，这套方案按长链路设计');
+    if (c.volume && !fit.highVolume && /longdoc|coding|agent/.test(sol.id)) {
+      bad.push('你是高频调用，这套方案按低频重任务设计');
+    }
+    /* ---- 偏好：不是冲突，但影响推荐顺序 ---- */
+    if (fit.local && c.flags.local) good.push('这套是私有化方案，数据不出内网');
+    if (c.budget === 'free' && /private|study/.test(sol.id)) good.push('这套能压到几乎零成本');
+    if (c.budget === 'low' && /longdoc|support|content/.test(sol.id)) good.push('这套就是为省成本设计的');
+    if (c.budget === 'high' && /coding|agent|data|longdoc/.test(sol.id)) good.push('你不差钱，这套可以放开用高质量模型');
+    if (c.volume && fit.highVolume) good.push('这套按高频调用设计');
+    (fit.need || []).forEach(function (d) {
+      if (c.flags[d]) good.push('正好命中你需要的' + (E.dimLabel(d) || d) + '能力');
+    });
+    return { ok: bad.length === 0, bad: bad, good: good };
+  }
+
   function matchSolutions(text) {
     var q = String(text || '').toLowerCase();
     if (q.length < 2) return [];
-    var scored = SOLUTIONS.map(function (s) {
+    var cons = parseSolConstraints(text);
+    var scored = [];
+    SOLUTIONS.forEach(function (s) {
       var hits = [], sc = 0;
       s.keywords.forEach(function (k) { if (q.indexOf(String(k).toLowerCase()) >= 0) { sc += 4; hits.push(k); } });
       if (s.keywords[0] && q.indexOf(String(s.keywords[0]).toLowerCase()) >= 0) sc += 8;
@@ -888,10 +961,32 @@
         if (name && q.indexOf(name.toLowerCase()) >= 0) { sc += 6; hits.push(name); }
       });
       if (q.indexOf(s.title.slice(0, 3)) >= 0) sc += 4;
-      return { sol: s, score: sc, hits: hits.slice(0, 5) };
-    }).filter(function (x) { return x.score >= 4; });
-    scored.sort(function (a, b) { return b.score - a.score; });
-    return scored.slice(0, 2);
+
+      // 约束命中加分：用户明确要的维度，正好是这套方案的主场
+      var fit = s.fit || {};
+      (fit.need || []).forEach(function (d) {
+        if (cons.flags[d]) { sc += 10; hits.push('需要' + (E.dimLabel(d) || d)); }
+      });
+      // 排除：约束不满足的方案不进候选
+      var chk = solFitCheck(s, cons);
+      if (!chk.ok) {
+        scored.push({ sol: s, score: sc, hits: hits.slice(0, 5), excluded: true, reasons: chk.bad, fit: chk, cons: cons });
+        return;
+      }
+      // 约束满足加分
+      chk.good.forEach(function () { sc += 4; });
+      scored.push({ sol: s, score: sc, hits: hits.slice(0, 5), excluded: false, reasons: chk.good, fit: chk, cons: cons });
+    });
+    var ok = scored.filter(function (x) { return !x.excluded && x.score >= 4; });
+    ok.sort(function (a, b) { return b.score - a.score; });
+    var out = ok.slice(0, 2);
+    // 一个都匹配不上时，退回「被排除但最接近」的方案，明确告诉用户为什么不合适
+    if (!out.length) {
+      var near = scored.filter(function (x) { return x.excluded && x.score >= 4; })
+        .sort(function (a, b) { return b.score - a.score; }).slice(0, 1);
+      out = near;
+    }
+    return out;
   }
   function renderSolutionMatch(text) {
     var box = $('solutionResults');
@@ -902,9 +997,12 @@
       return;
     }
     box.innerHTML = '<div class="match-results">' + res.map(function (r) {
-      return '<div class="sol-match"><div class="sol-match-head"><b>为什么给你这套</b>' +
-        r.hits.map(function (h) { return '<span class="m-tag">命中：' + esc(h) + '</span>'; }).join('') + '</div>' +
-        solutionCard(r.sol, true, true) + '</div>';
+      var head = '<div class="sol-match-head"><b>' + (r.excluded ? '这套不推荐，原因如下' : '为什么给你这套') + '</b>' +
+        r.hits.map(function (h) { return '<span class="m-tag">命中：' + esc(h) + '</span>'; }).join('') + '</div>';
+      var reasons = r.reasons && r.reasons.length
+        ? '<ul class="sol-fit-reasons' + (r.excluded ? ' bad' : '') + '">' +
+          r.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+      return '<div class="sol-match' + (r.excluded ? ' excluded' : '') + '">' + head + reasons + solutionCard(r.sol, !r.excluded, true) + '</div>';
     }).join('') + '</div>';
   }
 

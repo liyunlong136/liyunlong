@@ -17,6 +17,7 @@ vm.createContext(ctx);
   'assets/js/data/models-extra-2.js',
   'assets/js/data/models-extra-global2.js',
   'assets/js/data/models-extra-global3.js',
+  'assets/js/data/models-extra-global4.js',
   'assets/js/engine.js'
 ].forEach(f => {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
@@ -24,7 +25,8 @@ vm.createContext(ctx);
 
 const E = ctx.MPEngine;
 const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || [])
-  .concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || []);
+  .concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || [])
+  .concat(ctx.MP_MODELS_GLOBAL4 || []);
 
 function state() {
   return {

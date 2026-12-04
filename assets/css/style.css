@@ -626,6 +626,16 @@ details.p-explain summary:before{content:"?";display:inline-grid;place-items:cen
 .sol-match{margin-bottom:14px}
 .sol-match-head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:11.5px;color:var(--dim)}
 .sol-match-head b{color:var(--muted);font-weight:600}
+/* 方案匹配：说明「为什么给这套 / 为什么排除这套」 */
+.sol-fit-reasons{list-style:none;margin:0 0 10px;padding:9px 12px;border-radius:10px;
+  background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.22);font-size:11.5px;color:#9fe8dc;line-height:1.65}
+.sol-fit-reasons li{position:relative;padding-left:14px}
+.sol-fit-reasons li+li{margin-top:3px}
+.sol-fit-reasons li:before{content:'✓';position:absolute;left:0;top:0;color:var(--acc);font-size:10.5px}
+.sol-fit-reasons.bad{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.26);color:#f0b4b4}
+.sol-fit-reasons.bad li:before{content:'✕';color:#f87171}
+.sol-match.excluded .sol-card{opacity:.72;border-color:rgba(248,113,113,.3)}
+.sol-match.excluded .sol-match-head b{color:#f0b4b4}
 
 .calc-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .calc-controls label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--dim)}

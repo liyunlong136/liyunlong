@@ -1,10 +1,13 @@
-/* 场景解决方案：不是推荐一个模型，而是给一套能落地的组合与算账。 */
+/* 场景解决方案：不是推荐一个模型，而是给一套能落地的组合与算账。
+   fit 字段是声明式约束：matchSolutions 读它来判断「你的描述是否满足这套方案的前提」，
+   不满足就排除而不是硬推，避免「我说要私有化，它给我一套云端 API」。 */
 window.MP_SOLUTIONS = [
   {
     id: 'longdoc', title: '长文档解析：50 页 PDF 读懂并回答', icon: '▤',
-    keywords: ['长文档', 'PDF', '解析', '总结', '合同', '报告', '论文', '50页', '几百页', '整本书', '资料'],
+    keywords: ['长文档', 'PDF', '解析', '总结', '合同', '报告', '论文', '50页', '几百页', '整本书', '资料', '长文', '读一下'],
     pain: '材料太长，模型读不完；整篇塞进去又贵又容易漏细节。',
     level: 'L2–L3',
+    fit: { need: ['longctx'], notNeed: ['vision'], ctx: 50000, tier: [2, 3, 4, 5], budget: 'any', modality: 'text' },
     stack: [
       { role: '主模型', model: 'kimi-k3', note: '1M 上下文，先整篇读一遍再总结；适合一次性任务' },
       { role: '省钱替代', model: 'deepseek-flash', note: '10 万字以内足够，价格约为主模型的 1/5' },
@@ -18,9 +21,10 @@ window.MP_SOLUTIONS = [
   },
   {
     id: 'translate', title: '翻译与本地化：便宜且术语一致', icon: '文',
-    keywords: ['翻译', '中译英', '英译中', '本地化', '字幕', '术语', '多语言', '出海'],
+    keywords: ['翻译', '中译英', '英译中', '本地化', '字幕', '术语', '多语言', '出海', '译文'],
     pain: '整篇翻译贵、术语前后不一致，机翻味重。',
     level: 'L2–L3',
+    fit: { need: ['chinese'], notNeed: [], ctx: 20000, tier: [2, 3, 4, 5], budget: 'any', modality: 'text' },
     stack: [
       { role: '主模型', model: 'qwen3.8-max', note: '中文语感最好，适合对可读性要求高的稿子' },
       { role: '批量替代', model: 'deepseek-flash', note: '长文批量翻译便宜，适合初翻' },
@@ -34,9 +38,10 @@ window.MP_SOLUTIONS = [
   },
   {
     id: 'support', title: '客服与知识库：10 万次/天也能扛', icon: '☎',
-    keywords: ['客服', '问答', '知识库', '工单', '售后', 'FAQ', '机器人', '坐席'],
+    keywords: ['客服', '问答', '知识库', '工单', '售后', 'FAQ', '机器人', '坐席', '每天10万次'],
     pain: '用旗舰模型跑客服，账单扛不住；用太小又答不准。',
     level: 'L1–L2',
+    fit: { need: [], notNeed: [], ctx: 4000, tier: [1, 2, 3], budget: 'any', modality: 'text', highVolume: true },
     stack: [
       { role: '主模型', model: 'glm-5.3-flash', note: '中文口语自然，价格低，适合高频回复' },
       { role: '更省', model: 'doubao-seed-2.1-lite', note: '支持音频，语音客服可以省掉 ASR' },
@@ -50,9 +55,10 @@ window.MP_SOLUTIONS = [
   },
   {
     id: 'coding', title: '代码开发：日常 L3，关键 PR 再上 L5', icon: '⌘',
-    keywords: ['代码', '编程', '重构', 'bug', '迁移', '测试', '代码审查', 'PR', '仓库'],
+    keywords: ['代码', '编程', '写代码', '重构', 'bug', '迁移', '测试', '代码审查', 'PR', '仓库', '老项目', '上线', '部署', '脚本'],
     pain: '全程用旗舰写代码太贵，用便宜模型又怕改坏。',
     level: 'L3–L5',
+    fit: { need: ['coding'], notNeed: [], ctx: 30000, tier: [2, 3, 4, 5], budget: 'any', modality: 'text' },
     stack: [
       { role: '日常主力', model: 'glm-5.3', note: '代码与 Agent 强，价格只有 L5 的 1/4' },
       { role: '补全', model: 'qwen3.8-coder', note: 'IDE 里做补全和单测，按量便宜' },
@@ -66,9 +72,10 @@ window.MP_SOLUTIONS = [
   },
   {
     id: 'ocr', title: '发票/扫描件：先 OCR，再让模型算', icon: '▦',
-    keywords: ['发票', 'OCR', '扫描', '票据', '表格', '识别', '录入', 'Excel'],
+    keywords: ['发票', 'OCR', '扫描', '扫描件', '票据', '表格', '识别', '录入', 'Excel', '金额'],
     pain: '直接让通用模型看图，数字经常读错；人工录入又慢。',
     level: 'L2',
+    fit: { need: ['vision'], notNeed: [], ctx: 8000, tier: [1, 2, 3], budget: 'any', modality: 'image' },
     stack: [
       { role: 'OCR', model: 'glm-ocr', note: '专门的版面/表格识别，按页计价很便宜' },
       { role: '结构化', model: 'glm-5v-turbo', note: '把 OCR 结果转成字段和表格' },
@@ -84,6 +91,7 @@ window.MP_SOLUTIONS = [
     keywords: ['小红书', '公众号', '短视频', '文案', '脚本', '种草', '标题', '内容'],
     pain: '每天要出几十条，旗舰模型成本高；便宜模型写出来又像模板。',
     level: 'L2–L3',
+    fit: { need: ['writing', 'chinese'], notNeed: [], ctx: 4000, tier: [1, 2, 3, 4, 5], budget: 'any', modality: 'text', highVolume: true },
     stack: [
       { role: '批量初稿', model: 'deepseek-flash', note: '便宜、中文顺，适合一天几十条' },
       { role: '精修', model: 'doubao-seed-2.1-pro', note: '口语感和平台语感更好' },
@@ -100,6 +108,7 @@ window.MP_SOLUTIONS = [
     keywords: ['数据', 'Excel', '报表', '指标', '分析', 'SQL', '可视化', '统计'],
     pain: '模型直接「心算」数字经常错；让它写 SQL 又怕跑不动。',
     level: 'L3',
+    fit: { need: ['coding', 'math'], notNeed: [], ctx: 16000, tier: [2, 3, 4, 5], budget: 'any', modality: 'text' },
     stack: [
       { role: '主模型', model: 'deepseek-v4-pro', note: '推理强、价格低，适合写 SQL 和 Python' },
       { role: '执行', name: 'Python / SQL 沙箱', note: '让模型写代码、代码算数，模型只解释结果' },
@@ -112,9 +121,10 @@ window.MP_SOLUTIONS = [
   },
   {
     id: 'private', title: '私有化部署：数据不出内网', icon: '⬡',
-    keywords: ['私有化', '内网', '合规', '数据不出境', '本地部署', '开源', '等保', '金融'],
+    keywords: ['私有化', '内网', '合规', '数据不出境', '本地部署', '开源', '等保', '金融', '不出内网', '知识库'],
     pain: '数据不能出内网，但开源模型能力又怕不够用。',
     level: 'L2–L3',
+    fit: { need: [], notNeed: [], ctx: 8000, tier: [1, 2, 3, 4], budget: 'any', modality: 'text', local: true },
     stack: [
       { role: '主模型', model: 'llama-4.5-scout', note: '权重开放、上下文长，可私有化' },
       { role: '轻量', model: 'phi-5', note: '单卡可跑，适合分类/抽取等边缘任务' },
@@ -131,6 +141,7 @@ window.MP_SOLUTIONS = [
     keywords: ['学习', '考试', '备考', '辅导', '讲解', '错题', '数学', '英语'],
     pain: '学生预算有限，但需要长期、大量的讲解和练习。',
     level: 'L1–L3',
+    fit: { need: ['math'], notNeed: [], ctx: 4000, tier: [1, 2, 3, 4, 5], budget: 'any', modality: 'text', budgetFriendly: true },
     stack: [
       { role: '免费打底', model: 'glm-4.7-flash', note: '零成本，概念讲解和练习够用' },
       { role: '数学', model: 'spark-x1', note: '数学推理和批改更强' },
@@ -146,6 +157,7 @@ window.MP_SOLUTIONS = [
     keywords: ['Agent', '自动化', '工作流', 'MCP', '工具调用', '爬虫', '定时任务', '机器人'],
     pain: '一上来就做全自动，结果工具调不通、错误滚雪球。',
     level: 'L3',
+    fit: { need: ['agent'], notNeed: [], ctx: 12000, tier: [2, 3, 4, 5], budget: 'any', modality: 'text' },
     stack: [
       { role: '主模型', model: 'glm-5.3', note: '工具调用稳，长程任务不容易跑偏' },
       { role: '执行层', model: 'doubao-seed-evolving', note: '多步任务和工具编排' },

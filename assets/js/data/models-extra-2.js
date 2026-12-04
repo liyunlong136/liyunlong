@@ -121,18 +121,6 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'minimax-m3', regionAvailability: '国内直连可用',
   },
   {
-    id: 'ernie-5.0-thinking', name: '文心一言 5.0 Thinking', vendor: '百度', country: 'CN', tier: 4,
-    priceIn: 5, priceOut: 20, priceConf: 'est', priceNote: '按 5.0 推理档推算',
-    ctx: 256000, maxOut: 32768, speed: 6.4, open: false, modalities: ['text', 'image'],
-    dims: { reasoning: 8.8, coding: 7.8, writing: 8.6, chinese: 9.4, longctx: 8.4, vision: 8.0, speed: 6.4, value: 7.4, agent: 7.6, math: 8.4 },
-    desc: '文心的深度思考档，中文知识、公文和教育场景强，适合需要严谨中文表达的任务。',
-    strengths: ['中文知识密度', '公文规范', '图文理解'],
-    weaknesses: ['代码一般', '速度偏慢'],
-    bestFor: ['政务公文', '中文知识问答', '教育内容', '长文分析'],
-    modes: ['深度思考', '联网搜索', '视觉输入'], api: '千帆平台', url: 'https://cloud.baidu.com/product/wenxinworkshop', release: '2026-05', freeTier: '新用户额度',
-    license: '商业 API', params: '未公开', status: 'active', apiModelId: 'ernie-5.0-thinking', regionAvailability: '国内直连可用',
-  },
-  {
     id: 'spark-x1-mini', name: '讯飞星火 X1 Mini', vendor: '科大讯飞', country: 'CN', tier: 2,
     priceIn: 0.8, priceOut: 3.2, priceConf: 'est', priceNote: '按 X1 小尺寸推算',
     ctx: 128000, maxOut: 16384, speed: 7.8, open: false, modalities: ['text'],

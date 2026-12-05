@@ -81,14 +81,22 @@
 4. **已经选好模型**：在「智能选型」的结果页，每条推荐都有一条「给 XX 的专用话术」，会自动加上该模型该开的模式、输出长度和自检要求。
 5. **想一次跑完**：结果页的「复制整段话术」会给出一条总控提示，让模型按步骤停下来等你确认。
 
-## 价格每天同步
+## 价格每周同步
 
 纯静态站点不能直接跨域抓各家官网（CORS + 反爬），所以同步由一个小脚本完成，站点只读生成后的 `prices.js`：
 
-- **本地**：`node tools/sync-prices.mjs --apply`；Windows 可运行 `tools/install-daily-sync.ps1` 注册每天 09:00 的计划任务。
-- **部署**：仓库已带 `.github/workflows/sync-prices.yml`，每天 09:00（北京时间）抓取并自动提交；用户刷新页面即可看到新价。
-- **覆盖来源**：智谱开放平台、火山方舟、DeepSeek 官方、腾讯混元（当前 17 个模型；解析失败的来源会保留原值，并在「关于 → 价格每日同步」里标出失败）。
+- **一键脚本**：`pwsh -File tools/sync-and-package.ps1`（Windows PowerShell 5.1 / 7 均可）
+  跑完会抓价、写入 3 个文件、并把「该拖哪些文件到 Netlify」打印出来。
+- **底层命令**：`node tools/sync-prices.mjs --apply`；只检查不写文件用 `--check`。
+- **手动流程**：每周跑一次上面的一键脚本 → 把 `update-prices/` 里的 3 个文件拖到 Netlify 站点
+  （`assets/js/data/` 下的 `prices.js`、`prices.json`、`price-history.json`）。
+- **覆盖来源**：智谱开放平台、火山方舟、DeepSeek 官方、腾讯混元（当前 19 个模型）。
+  某个来源解析失败时保留它上次的价并打 `[warn]`；**全部失败则不写入任何文件**（exit 3），避免把空结果覆盖上去。
 - **在线检查**：通过 http 访问时，点「立即检查更新」会拉取最新的 `prices.json`；file:// 本地打开时该按钮会提示改用脚本。
+
+> 2026-12-05 说明：原方案是 GitHub Actions 每天自动跑并推到 `prices-sync` 分支，
+> 但站点部署用的是拖拽（文件直传），两条链路不相通——推了也不会上线，
+> 而且 `prices-sync` 分支从未成功创建过。故改为本地手动同步。
 
 ## 如果要接共享 API Key（防白嫖）
 
@@ -254,12 +262,13 @@ anon key 是公开的，但必须配合 RLS 使用；**绝对不要把 service_r
     ├─ tools/
     │  ├─ build-pages.mjs          # 生成 model/task/solution/prompt 静态页与 sitemap
     │  ├─ sync-prices.mjs          # 抓取官方定价
-    │  ├─ sync-prices.ps1          # Windows 包装脚本
-    │  └─ install-daily-sync.ps1   # 注册每天 09:00 的计划任务
+    │  ├─ sync-and-package.ps1     # 一键：抓价 + 打包待拖拽的 3 个文件
+    │  ├─ sync-prices.ps1          # Windows 包装脚本（仅抓价）
+    │  └─ install-daily-sync.ps1   # 注册每天 09:00 的计划任务（可选）
     ├─ server/
     │  ├─ worker.js                # Cloudflare 网关：Turnstile + 限流 + 白名单
     │  └─ wrangler.toml
-    ├─ .github/workflows/sync-prices.yml
+    ├─ .github/workflows/test.yml  # CI：测试 + 构建 + sitemap 校验
     └─ README.md
 
 ## 数据覆盖

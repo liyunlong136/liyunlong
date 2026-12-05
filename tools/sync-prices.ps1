@@ -1,4 +1,4 @@
-# 价格同步：抓取官方定价并写入 assets/js/data/prices.js
+﻿# 价格同步：抓取官方定价并写入 assets/js/data/prices.js
 # 用法：右键“使用 PowerShell 运行”，或在计划任务中调用
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

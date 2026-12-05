@@ -1,4 +1,4 @@
-# 注册 Windows 每日任务：每天 09:00 同步价格
+﻿# 注册 Windows 每日任务：每天 09:00 同步价格
 # 右键“使用 PowerShell 运行”（首次可能需要在当前用户范围内授权）
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

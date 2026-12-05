@@ -55,6 +55,22 @@ test('数据完整性：每个模型都有 5 个新字段', () => {
   assert.equal(bad.length, 0, '缺字段: ' + bad.map(m => m.id).join(','));
 });
 
+test('数据完整性：每个模型的 dims 必须满 10 维', () => {
+  // 缺维度会被 scoreModel 当成 0 分 → 短板惩罚误伤「其实很强」的模型
+  const DIMS10 = ['reasoning', 'coding', 'writing', 'chinese', 'longctx', 'vision', 'speed', 'value', 'agent', 'math'];
+  const bad = MODELS.filter(m => DIMS10.some(k => typeof (m.dims || {})[k] !== 'number'));
+  assert.equal(bad.length, 0, 'dims 缺维度: ' + bad.map(m => {
+    const miss = DIMS10.filter(k => typeof (m.dims || {})[k] !== 'number');
+    return m.id + '(' + miss.join('/') + ')';
+  }).join(', '));
+});
+
+test('数据一致性：声明支持图片的模型，dims.vision 不能是 0', () => {
+  // modalities 说能看图，能力分却是 0，属于自相矛盾
+  const bad = MODELS.filter(m => (m.modalities || []).includes('image') && !(m.dims || {}).vision);
+  assert.equal(bad.length, 0, '矛盾模型: ' + bad.map(m => m.id).join(','));
+});
+
 test('覆盖度：海外 >= 90、L5 覆盖 >= 8 家、非欧美 >= 4 个地区', () => {
   const overseas = MODELS.filter(m => m.country !== 'CN');
   assert.ok(overseas.length >= 90, '海外模型应 >= 90，实际 ' + overseas.length);

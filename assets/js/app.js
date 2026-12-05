@@ -1638,11 +1638,11 @@
         '<div><span>覆盖条目</span><b>' + n + ' 个模型</b></div>' +
         '<div><span>汇率</span><b>1 USD = ' + (pr.fx || 7.1) + ' CNY</b></div></div>' +
         srcRows +
-        '<p class="hint-line" style="margin-top:10px">静态站点不能直接跨域抓各家官网，所以同步由一个小脚本完成；部署到 GitHub 后由 Actions 每天自动提交，本地可用计划任务。</p>' +
-        '<code class="cmd">node tools/sync-prices.mjs --apply</code>' +
+        '<p class="hint-line" style="margin-top:10px">静态站点不能直接跨域抓各家官网，所以同步由一个小脚本完成，由站长每周手动跑一次，跑完把 3 个价格文件拖到 Netlify。</p>' +
+        '<code class="cmd">pwsh -File tools/sync-and-package.ps1</code>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-sm" id="aboutCheckPrice">立即检查更新</button>' +
-        '<a class="btn btn-sm" href="tools/install-daily-sync.ps1" target="_blank" rel="noopener">每日任务脚本</a></div>' +
-        '<div class="hint-line">同步只覆盖能稳定解析的官方来源；解析失败时保留原值，不猜测。</div>';
+        '<a class="btn btn-sm" href="tools/sync-and-package.ps1" target="_blank" rel="noopener">一键同步脚本</a></div>' +
+        '<div class="hint-line">同步只覆盖能稳定解析的官方来源；某个来源解析失败时保留它上次的价，全部失败则不写入任何文件。</div>';
     } else {
       $('aboutPriceSync').innerHTML = '<p class="hint-line">还没有同步数据。运行 <code>node tools/sync-prices.mjs --apply</code> 生成 prices.js。</p>';
     }

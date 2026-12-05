@@ -64,17 +64,38 @@ function parseZhipu(md, entries) {
 }
 
 function parseVolc(md, entries) {
-  var map = {
-    'doubao-seed-2.1-pro': 'doubao-seed-2.1-pro',
-    'doubao-seed-2.1-lite': 'doubao-seed-2.1-lite',
-    'doubao-seed-2.1-turbo': 'doubao-seed-2.1-turbo',
-    'doubao-seed-2.0-code': 'doubao-seed-2-code',
-    'kimi-k3.1-pro': 'kimi-k3.1-pro',
-    'glm-5.3-flash': 'glm-5.3-flash',
-    'glm-5.2': 'glm-5.2',
-    'doubao-seed-evolving': 'doubao-seed-evolving',
-    'doubao-seed-2.0-mini': 'doubao-seed-2.0-mini'
-  };
+  /* 2026-12-05：厂商页面改版
+     ① 模型名从全小写改成标题式（Doubao-Seed-2.1-pro / Kimi-K3.1-Pro / GLM-5.3-Flash）
+     ② 新增 GLM-5.4、Doubao-Seed-2.0-pro、Doubao-Seed-Character 等型号
+     ③ 新增「在线推理（低延迟）/（低优）/批量推理」小节，表格列数也跟着变了
+     做法：key 统一转小写比对，兼容两种写法；
+     价格取「该行第一个数字=输入价」与「最后一个数字=输出价」，不再写死列号。 */
+  var map = {};
+  var add = function (page, id) { map[page.toLowerCase()] = id; };
+  add('Doubao-Seed-Evolving', 'doubao-seed-evolving');
+  add('Doubao-Seed-2.1-pro', 'doubao-seed-2.1-pro');
+  add('Doubao-Seed-2.1-lite', 'doubao-seed-2.1-lite');
+  add('Doubao-Seed-2.1-turbo', 'doubao-seed-2.1-turbo');
+  add('Doubao-Seed-2.0-pro', 'doubao-seed-2.0-pro');
+  add('Doubao-Seed-2.0-code', 'doubao-seed-2-code');
+  add('Doubao-Seed-2.0-lite', 'doubao-seed-2.0-lite');
+  add('Doubao-Seed-2.0-mini', 'doubao-seed-2.0-mini');
+  add('Kimi-K3.1-Pro', 'kimi-k3.1-pro');
+  add('GLM-5.3-Flash', 'glm-5.3-flash');
+  add('GLM-5.2', 'glm-5.2');
+  // 兼容旧写法（页面若改回全小写也能匹配）
+  add('doubao-seed-evolving', 'doubao-seed-evolving');
+  add('doubao-seed-2.1-pro', 'doubao-seed-2.1-pro');
+  add('doubao-seed-2.1-lite', 'doubao-seed-2.1-lite');
+  add('doubao-seed-2.1-turbo', 'doubao-seed-2.1-turbo');
+  add('doubao-seed-2.0-pro', 'doubao-seed-2.0-pro');
+  add('doubao-seed-2.0-code', 'doubao-seed-2-code');
+  add('doubao-seed-2.0-lite', 'doubao-seed-2.0-lite');
+  add('doubao-seed-2.0-mini', 'doubao-seed-2.0-mini');
+  add('kimi-k3.1-pro', 'kimi-k3.1-pro');
+  add('glm-5.3-flash', 'glm-5.3-flash');
+  add('glm-5.2', 'glm-5.2');
+
   var lines = md.split(/\r?\n/), on = false, seen = {}, count = 0;
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].trim();
@@ -83,13 +104,17 @@ function parseVolc(md, entries) {
     if (!on || !line.startsWith('|')) continue;
     var cells = line.split('|').map(function (s) { return s.trim(); });
     var name = cells[1];
-    var id = map[name];
+    // 「^^」是分层定价的续行（同一模型不同输入长度档位），跳过
+    if (!name || name.indexOf('^^') >= 0) continue;
+    var id = map[name.toLowerCase()];
     if (!id || seen[id]) continue;
-    // |name|condition|in|audioIn|cacheStore|cacheHit|audioHit|out|
-    if (cells.length < 9) continue;
-    var pIn = num(cells[3]), pOut = num(cells[8]);
-    if (pIn == null || pOut == null) continue;
-    put(entries, id, pIn, pOut, 'volc', '每日同步：火山方舟在线推理价');
+    var nums = [];
+    for (var c = 2; c < cells.length - 1; c++) {
+      var v = num(cells[c]);
+      if (v != null) nums.push(v);
+    }
+    if (nums.length < 2) continue;
+    put(entries, id, nums[0], nums[nums.length - 1], 'volc', '每日同步：火山方舟在线推理价');
     seen[id] = 1; count++;
   }
   return count;
@@ -104,15 +129,21 @@ function parseHunyuan(html, entries) {
 }
 
 function parseDeepSeek(html, entries) {
+  /* 2026-12-05：页面结构变了
+     旧版：INPUT(CACHE MISS) 与 OUTPUT 两段紧挨着，可以一条正则匹配。
+     新版：中间插入了 INPUT(CACHE HIT) 一段，两段不再相邻 → 旧正则失效。
+     改法：分成两条正则分别抓「缓存未命中输入价」和「输出价」，
+     每段里第一个数是 Flash、第二个数是 Pro（均为空闲时段价）。 */
   var t = clean(html);
-  var re = /1M INPUT TOKENS \(CACHE MISS\) OFF-PEAK \$([\d.]+) \$([\d.]+) PEAK \$([\d.]+) \$([\d.]+) 1M OUTPUT TOKENS OFF-PEAK \$([\d.]+) \$([\d.]+) PEAK \$([\d.]+) \$([\d.]+)/i;
-  var m = t.match(re);
-  if (!m) return 0;
-  var flashIn = +m[1] * FX, flashOut = +m[5] * FX;
-  var proIn = +m[2] * FX, proOut = +m[6] * FX;
-  put(entries, 'deepseek-flash', flashIn, flashOut, 'deepseek', '每日同步：官方 USD 价 × 7.1（空闲时段）');
-  put(entries, 'deepseek-v4-pro', proIn, proOut, 'deepseek', '每日同步：官方 USD 价 × 7.1（空闲时段）');
-  return 2;
+  var miss = t.match(/1M INPUT TOKENS \(CACHE MISS\)\s*OFF-PEAK\s*\$([\d.]+)\s*\$([\d.]+)/i);
+  var out = t.match(/1M OUTPUT TOKENS\s*OFF-PEAK\s*\$([\d.]+)\s*\$([\d.]+)/i);
+  if (!miss || !out) return 0;
+  var n = 0;
+  put(entries, 'deepseek-flash', +miss[1] * FX, +out[1] * FX, 'deepseek', '每日同步：官方 USD 价 × 7.1（空闲时段）');
+  n++;
+  put(entries, 'deepseek-v4-pro', +miss[2] * FX, +out[2] * FX, 'deepseek', '每日同步：官方 USD 价 × 7.1（空闲时段）');
+  n++;
+  return n;
 }
 
 async function fetchText(url) {
@@ -152,6 +183,24 @@ async function main() {
   };
   var json = JSON.stringify(payload, null, 2);
   var js = '/* 自动生成：node tools/sync-prices.mjs --apply */\nwindow.MP_PRICES = ' + json + ';\n';
+  var okCount = report.filter(function (r) { return r.ok; }).length;
+  var failCount = report.length - okCount;
+  /* 防护：如果所有来源都解析失败（多半是厂商改版或网络问题），
+     绝不能写文件——否则会把「一个价格都抓不到」的结果覆盖上去，
+     线上价格直接归零。直接退出并让 CI 报错，比写坏数据好。 */
+  if (okCount === 0) {
+    console.error('[abort] 所有来源都解析失败（' + failCount + '/' + report.length + '），不写入文件，保留原价格');
+    report.forEach(function (r) {
+      console.error('  - ' + r.name + ': ' + (r.error || ('parsed=0（页面结构可能已改版）')));
+    });
+    process.exitCode = 3;
+    return;
+  }
+  if (failCount > 0) {
+    console.warn('[warn] ' + failCount + ' 个来源未解析到价格：' +
+      report.filter(function (r) { return !r.ok; }).map(function (r) { return r.name; }).join('、') +
+      '（其余来源已更新，这几个保留上次的价格）');
+  }
   if (apply) {
     await fs.writeFile(OUT_JSON, json, 'utf8');
     await fs.writeFile(OUT_JS, js, 'utf8');
@@ -160,9 +209,9 @@ async function main() {
     let hist = [];
     try { hist = JSON.parse(await fs.readFile(HIST_FILE, 'utf8')); } catch (e) { hist = []; }
     if (!Array.isArray(hist)) hist = [];
-    const day = (pr && pr.updatedAt ? pr.updatedAt : new Date().toISOString()).slice(0, 10);
+    const day = payload.updatedAt.slice(0, 10);
     if (!hist.length || hist[hist.length - 1].date !== day) {
-      hist.push({ date: day, at: pr && pr.updatedAt ? pr.updatedAt : new Date().toISOString(), entries: entries });
+      hist.push({ date: day, at: payload.updatedAt, entries: entries });
       // 只保留最近 90 天
       const cutoff = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
       hist = hist.filter(h => h.date >= cutoff);

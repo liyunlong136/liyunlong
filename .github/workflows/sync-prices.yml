@@ -32,6 +32,22 @@ jobs:
       - name: Sync prices
         run: node tools/sync-prices.mjs --apply
 
+      # 全部来源都解析失败时脚本会 exit 3（不写文件），这里直接报错让 CI 红，
+      # 避免「价格同步悄悄坏掉」——那正是 2026-12 之前的情况。
+      - name: Verify price sync actually parsed something
+        run: |
+          node -e "
+            const fs=require('fs');
+            const p=JSON.parse(fs.readFileSync('assets/js/data/prices.json','utf8'));
+            const srcs=p.sources||[];
+            const ok=srcs.filter(s=>s.ok);
+            console.log('来源: '+srcs.map(s=>s.name+'='+(s.ok?('ok '+s.count):'FAIL')).join(', '));
+            if(!ok.length){ console.error('没有任何来源解析成功'); process.exit(1); }
+            if(ok.length<srcs.length){
+              console.warn('部分来源失败（脚本已保留其旧价格）: '+srcs.filter(s=>!s.ok).map(s=>s.name).join(', '));
+            }
+          "
+
       - name: Commit to prices branch
         run: |
           git config user.name "modelpick-price-bot"

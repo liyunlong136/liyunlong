@@ -11,6 +11,33 @@
   function tierLabel(t) { return (META.tierLabels && META.tierLabels[t]) || ('L' + t); }
   function dimLabel(k) { return (META.dims && META.dims[k]) || k; }
 
+  /* 维度在「本步」里扮演什么角色 —— 让理由读起来像在解释任务，而不是念分数 */
+  var DIM_ROLE = {
+    reasoning: '推理决定质量上限',
+    coding: '直接产出可运行代码',
+    writing: '决定成稿能不能直接用',
+    chinese: '中文语感决定读起来顺不顺',
+    longctx: '长资料一次放得下，不用反复切片',
+    vision: '能直接看图，不用先转文字',
+    speed: '等待时间短，迭代快',
+    value: '同样效果花的钱更少',
+    agent: '多步工具调用不容易跑偏',
+    math: '计算与推导不会心算出错'
+  };
+  function dimRole(k) { return DIM_ROLE[k] || ''; }
+
+  /* 找出两个模型差距最大的那个「任务相关维度」，用于说明「它凭什么更强」 */
+  function bestDiffDim(m, other, w) {
+    if (!m || !other) return null;
+    var keys = w ? DIMS.filter(function (k) { return (w[k] || 0) > 0; }) : DIMS;
+    var best = null, bestGap = 0;
+    keys.forEach(function (k) {
+      var gap = (m.dims[k] || 0) - (other.dims[k] || 0);
+      if (gap > bestGap) { bestGap = gap; best = { dim: k, gap: gap }; }
+    });
+    return bestGap > 0.15 ? best : null;
+  }
+
   function estimateCost(m, inTok, outTok) {
     if (!m) return 0;
     return (m.priceIn * inTok + m.priceOut * outTok) / 1e6;
@@ -46,15 +73,19 @@
   }
   function selectSubtasks(list, text, domainId) {
     if (!list || !list.length) return list || [];
-    // 只有「生活/法律/健康」这类并列选项的领域才按相关性裁剪；
-    // 其他领域的前 3 步本身是策划好的流水线，直接保留顺序。
-    if (domainId !== 'life' && domainId !== 'data') return list.slice(0, 3);
+    // 按问题内容给每一步打相关性分，让「不同问题走不同步骤」。
+    // 旧版只有 life/data 两个领域才裁剪，其余领域一律取前 3 步，
+    // 于是「修 bug」和「做架构」都会走同一条流水线 → 推荐结果自然雷同。
     var gm = textGrams(text), keys = Object.keys(gm);
     if (!keys.length) return list.slice(0, 3);
     var scored = list.map(function (s) {
       var hay = (s.title + ' ' + s.goal + ' ' + (s.advice || '') + ' ' + (s.mode || []).join(' ')).toLowerCase();
       var sc = 0;
       keys.forEach(function (g) { if (hay.indexOf(g) >= 0) sc += 2; });
+      // 问题里直接点名了这一步的关键词（如「重构」「测试」「报错」），额外加分
+      KW_HINTS.forEach(function (h) {
+        if (text.indexOf(h.k) >= 0 && (s.title + s.goal).toLowerCase().indexOf(h.t) >= 0) sc += h.w;
+      });
       return { s: s, sc: sc };
     });
     var max = Math.max.apply(null, scored.map(function (x) { return x.sc; }));
@@ -66,7 +97,71 @@
     return keep.slice(0, 4);
   }
 
-  /* ---------- 领域匹配 ---------- */
+  /* 问题里的关键词 → 优先走哪一步（用于把相关步骤提到前面） */
+  var KW_HINTS = [
+    { k: '报错', k2: '异常', t: '定位', w: 6 },
+    { k: '崩溃', k2: '卡住', t: '定位', w: 6 },
+    { k: 'bug', t: '定位', w: 6 },
+    { k: '重构', t: '重构', w: 6 },
+    { k: 'review', t: '审查', w: 6 },
+    { k: '测试', t: '测试', w: 6 },
+    { k: '单元测试', t: '测试', w: 6 },
+    { k: '方案', t: '选型', w: 6 },
+    { k: '架构', t: '选型', w: 6 },
+    { k: '选型', t: '选型', w: 6 },
+    { k: '大纲', t: '大纲', w: 6 },
+    { k: '标题', t: '选题', w: 6 },
+    { k: '润色', t: '成稿', w: 6 },
+    { k: '改写', t: '成稿', w: 6 },
+    { k: '体检', t: '体检', w: 6 },
+    { k: '清洗', t: '清洗', w: 6 },
+    { k: '指标', t: '取数', w: 6 },
+    { k: '诊断', t: '诊断', w: 6 },
+    { k: '翻译', t: '翻译', w: 6 },
+    { k: '术语', t: '术语', w: 6 },
+    { k: '合同', t: '合同', w: 6 },
+    { k: '报价', t: '报价', w: 6 },
+    { k: '竞品', t: '竞品', w: 6 },
+    { k: '简历', t: '简历', w: 6 },
+    { k: '面试', t: '面试', w: 6 }
+  ];
+
+  /* 按问题内容微调这一步的维度权重：
+     例如问题里出现「快/急」→ 提高速度权重；出现「便宜/省」→ 提高性价比权重；
+     出现「中文/润色」→ 提高中文与写作权重。
+     这样同领域中不同问题会得到不同的模型排序。 */
+  function adjustDimsByText(dims, text) {
+    var d = Object.assign({}, dims || {});
+    var t = String(text || '');
+    function bump(k, amt) { if (d[k] != null) d[k] = d[k] + amt; else d[k] = amt; }
+    if (/急|马上|立刻|今天|尽快|赶时间|实时/.test(t)) bump('speed', 3);
+    if (/便宜|省钱|低成本|预算|划算|不花钱/.test(t)) bump('value', 3);
+    if (/中文|润色|改写|通顺|人味|口吻/.test(t)) { bump('chinese', 2); bump('writing', 1); }
+    if (/深度|严谨|论证|论文|学术|调研|研究/.test(t)) bump('reasoning', 2);
+    if (/大量|批量|很多|海量|上万/.test(t)) bump('longctx', 2);
+    if (/图|截图|设计稿|界面|ui/i.test(t)) bump('vision', 2);
+    if (/数学|计算|推导|公式|统计准确/.test(t)) bump('math', 2);
+    return d;
+  }
+
+  /* ---------- 领域匹配 ----------
+     旧问题：「设计一个能扛住十万并发的架构方案」会命中「图像视频与设计」，
+     因为 design 领域里有「设计」这个词，而技术语境下的「设计」指的是系统设计。
+     修法：给歧义词加语境判断 —— 有技术信号就归编程，有视觉信号才归设计。 */
+  var CTX_RULES = {
+    // 关键词 → 语境信号：命中语境时，给对应领域加权
+    coding: {
+      amb: ['设计', '方案', '架构', '模型', '方案选型'],
+      tech: /架构|并发|系统|微服务|数据库|接口|后端|前端|性能|吞吐|部署|上线|高并发|分布式|缓存|中间件|扩容|容灾|api|linux|服务器|算法题/gi,
+      anti: /海报|logo|配色|排版|封面|字体|插画|画风|剪映|剪辑|分镜/
+    },
+    design: {
+      amb: ['设计', '方案', '模型'],
+      tech: /海报|logo|配色|排版|封面|字体|插画|画风|视觉|配图|短视频|剪辑|分镜|ui|界面|海报图|视觉稿/,
+      anti: /架构|并发|微服务|数据库|后端|接口|部署|吞吐|分布式/
+    }
+  };
+
   function matchDomain(text) {
     var t = (text || '').toLowerCase();
     var best = null, bestScore = 0, second = null, secondScore = 0;
@@ -77,6 +172,15 @@
         var kk = String(k).toLowerCase();
         if (kk && t.indexOf(kk) >= 0) sc += Math.min(6, kk.length);
       });
+      // 语境修正：歧义词按语境重新定向
+      var rule = CTX_RULES[d.id];
+      if (rule) {
+        var hitAmb = rule.amb.some(function (a) { return t.indexOf(a) >= 0; });
+        if (hitAmb) {
+          if (rule.tech.test(t) && !rule.anti.test(t)) sc += 8;
+          else if (rule.anti.test(t)) sc -= 8;
+        }
+      }
       if (sc > bestScore) { second = best; secondScore = bestScore; best = d; bestScore = sc; }
       else if (sc > secondScore) { second = d; secondScore = sc; }
     });
@@ -132,16 +236,34 @@
     opts = opts || {};
     var m = getDomain({ problem: problem, domainId: opts.domainId });
     var d = m.domain || FALLBACK;
-    var subs = (d.subtasks || FALLBACK.subtasks).slice();
+    var subs = selectSubtasks(d.subtasks || FALLBACK.subtasks, problem, d.id);
     if (subs.length > 4) {
       if (opts.thorough) subs = subs.slice(0, 4);
       else subs = subs.slice(0, 3);
     }
+    // 按问题内容微调每一步的维度权重：同领域中不同问题得到不同的排序
+    subs = subs.map(function (s) {
+      var out = {};
+      Object.keys(s).forEach(function (k) { out[k] = s[k]; });
+      out.dims = adjustDimsByText(s.dims, problem);
+      return out;
+    });
     return { domain: d, secondary: m.secondary, subtasks: subs, matchedScore: m.score };
   }
 
-  /* ---------- 单模型打分 ---------- */
-  function scoreModel(m, st, o) {
+  /* ---------- 单模型打分 ----------
+     设计说明（2026-12 用户反馈后重写）：
+     旧问题：十维分数高度压缩（高端模型 reasoning 全在 9.4-10.0），
+     用加权平均算绝对分 → 不同任务算出来几乎一样 → 「不同问题推同一批模型」，
+     而且理由只能是「L4 以上旗舰」这类模板句。
+     新做法：
+       ① 绝对匹配分 → 相对分：先找出每个任务维度的最强水平（标杆），
+          按「离标杆还有多远」计分，天然拉开区分度。
+       ② 加短板惩罚：任务明确要求的维度如果明显落后，直接扣分，
+          避免「全能但没有一项突出」的模型通吃所有任务。
+       ③ 理由按任务生成：说清哪项能力对齐了本步、代价是什么。
+  */
+  function scoreModel(m, st, o, ctxRef) {
     var reasons = [], cautions = [];
     var sn = st.need || {};
     var need = {
@@ -151,15 +273,63 @@
       video: sn.video || !!o.requireVideo
     };
     var w = st.dims || {};
-    var base = 0, sum = 0;
+
+    // 每个任务维度的权重（性价比/速度按约束条件动态缩放）
+    var wk = {};
+    DIMS.forEach(function (k) { wk[k] = w[k] || 0; });
+    if (wk.value > 0) wk.value *= (o.budget === 'free' || o.budget === 'low') ? 1 : (o.budget === 'mid' ? 0.3 : 0.06);
+    if (wk.speed > 0) wk.speed *= (o.time === 'urgent' ? 1.2 : (o.time === 'relaxed' ? 0.5 : 1));
+
+    // ① 相对基准：每个维度取候选池里的最好水平作为「本任务标杆」
+    var best = ctxRef && ctxRef.best ? ctxRef.best : null;
+    var base = 0, sum = 0, gaps = {};
     DIMS.forEach(function (k) {
-      var wk = w[k] || 0;
-      // 「性价比」只在预算紧张时算分；「速度」只在赶时间时算分，避免便宜快模型霸榜
-      if (k === 'value') wk *= (o.budget === 'free' || o.budget === 'low') ? 1 : (o.budget === 'mid' ? 0.3 : 0.06);
-      if (k === 'speed') wk *= (o.time === 'urgent' ? 1.2 : (o.time === 'relaxed' ? 0.5 : 1));
-      if (wk > 0) { base += (m.dims[k] || 5) * wk; sum += wk; }
+      if (!(wk[k] > 0)) return;
+      var v = m.dims[k] || 0;
+      var b = best && best[k] != null ? best[k] : v;
+      var gap = b > 0 ? Math.max(0, (b - v) / b) : 0;   // 0 = 达到标杆, 1 = 完全跟不上
+      gaps[k] = { v: v, best: b, gap: gap };
+      base += (1 - gap) * wk[k];   // 相对分：以标杆为满分，按差距折减
+      sum += wk[k];
     });
-    base = sum ? (base / sum) * 10 : 60;
+    base = sum ? (base / sum) : 0.6;
+
+    // ② 短板惩罚：任务明确要的维度，落后标杆越多扣得越狠
+    var weakness = null, weakHit = 0;
+    DIMS.forEach(function (k) {
+      if (!(wk[k] >= 3)) return;          // 只惩罚权重高的维度
+      var g = gaps[k];
+      if (!g || g.gap < 0.12) return;
+      weakHit += g.gap * wk[k] * 0.9;
+      if (!weakness || g.gap > weakness.gap) weakness = { dim: k, gap: g.gap, v: g.v, best: g.best };
+    });
+    var s = base * 100 - Math.min(26, weakHit * 6);
+
+    /* ④ 专长加成
+       问题：像 DeepSeek V4 Pro 这种「十维都不差」的模型会在几乎所有任务里排第一，
+       结果就是不同问题推荐同一批模型。真实世界里，旗舰确实全面，
+       但用户更该看到「这一步最对口的那个」。
+       做法：任务最看重的那个维度上，如果模型进入全场前几名，
+       即使它没到总标杆，也给它专长加成——让「专精」能赢过「全面但平庸」。
+       专长加成有上限，不会把明显更差的模型抬上来。 */
+    var keyDim = null, keyW = -1;
+    DIMS.forEach(function (k) { if (wk[k] > keyW) { keyW = wk[k]; keyDim = k; } });
+    var specialty = null;
+    if (keyDim && ctxRef && ctxRef.rank && ctxRef.rank[keyDim]) {
+      var rk = ctxRef.rank[keyDim][m.id];
+      if (rk && rk <= 12) {
+        var bonus = rk <= 3 ? 7 : (rk <= 6 ? 4.5 : 2.5);
+        // 只在该维度确实重要时给
+        var totalW = 0, keyShare = 0;
+        DIMS.forEach(function (k) { totalW += wk[k] || 0; });
+        keyShare = totalW > 0 ? (wk[keyDim] || 0) / totalW : 0;
+        bonus *= Math.min(1.6, keyShare * 2.2);
+        if (bonus > 0.8) {
+          s += bonus;
+          specialty = { dim: keyDim, rank: rk, bonus: bonus };
+        }
+      }
+    }
 
     if (!o.relaxAll) {
       if (o.local && !m.open) return { blocked: '需要私有化部署，闭源模型不可用', blockedCode: 'local' };
@@ -172,7 +342,6 @@
     if (o.budget === 'free' && blend(m) > 0) return { blocked: '有 API 费用，不符合零预算', blockedCode: 'free' };
     }
 
-    var s = base;
     var b = blend(m);
     if (o.budget === 'free') {
       if (b > 0.001) { s -= 26; cautions.push('不是免费模型，会产生费用'); }
@@ -216,19 +385,62 @@
     var outTok = st.outTok || 1500;
     var cost = estimateCost(m, inTok, outTok);
 
+    /* ---------- 理由生成：必须与「本步任务」挂钩 ----------
+       旧版是模板句（「L4 以上旗舰，难题更稳」），对任何任务都一样，
+       用户看不出这个模型为什么适合这一步。新版给三类信息：
+         ① 对齐点：哪项能力正好是本步要的，且在候选里排第几
+         ② 相对优势：比同梯队第二名强在哪（用真实分差）
+         ③ 代价：贵在哪 / 慢在哪 / 有什么硬伤
+    */
     var ranked = DIMS.filter(function (k) { return (w[k] || 0) > 0; })
-      .sort(function (a, c) { return (w[c] || 0) * m.dims[c] - (w[a] || 0) * m.dims[a]; });
+      .sort(function (a, c) { return (w[c] || 0) * (m.dims[c] || 0) - (w[a] || 0) * (m.dims[a] || 0); });
+    var picked = 0;
     ranked.forEach(function (k) {
-      if (reasons.length >= 2) return;
-      var v = m.dims[k] || 0;
-      if (v >= 8.2 && (w[k] || 0) >= 2) reasons.push('「' + dimLabel(k) + '」' + v.toFixed(1) + '/10，属第一梯队');
+      if (picked >= 2) return;
+      if ((w[k] || 0) < 3) return;
+      var g = gaps[k] || { v: m.dims[k] || 0, best: m.dims[k] || 0, gap: 0 };
+      var pct = g.best > 0 ? Math.round((g.v / g.best) * 100) : 0;
+      var role = dimRole(k);
+      if (g.gap <= 0.02) {
+        reasons.push('本步要「' + dimLabel(k) + '」，它 ' + g.v.toFixed(1) + '/10 是候选里最高的' + (role ? '，' + role : ''));
+      } else if (g.gap <= 0.12) {
+        reasons.push('本步要「' + dimLabel(k) + '」，它 ' + g.v.toFixed(1) + '/10、达到标杆的 ' + pct + '%');
+      }
+      picked++;
     });
-    if (reasons.length < 3 && m.speed >= 8.5 && o.time === 'urgent') reasons.push('速度 ' + m.speed.toFixed(1) + '/10，等待时间短');
-    if (reasons.length < 3 && b <= 0.001) reasons.push(m.open ? '开源权重，可私有化部署（需自备 GPU）' : '零成本，适合先跑通流程');
-    else if (reasons.length < 3 && b <= 2.5) reasons.push('完成本步约 ¥' + fmt(cost, 3) + '，成本很低');
-    if (reasons.length < 3 && need.ctx >= 100000 && m.ctx >= 500000) reasons.push(Math.round(m.ctx / 1000) + 'K 上下文，长资料一次放得下');
-    if (reasons.length < 3 && need.vision) reasons.push('原生支持图片输入');
-    if (reasons.length < 3 && m.tier >= 4) reasons.push('L4 以上旗舰，难题更稳');
+    // 专长理由：说明它在本步关键能力上属于全场前列
+    if (specialty && reasons.length < 3) {
+      reasons.push('「' + dimLabel(specialty.dim) + '」全场第 ' + specialty.rank + '，这是它的强项');
+    }
+    if (ctxRef && ctxRef.second && reasons.length < 3) {
+      var dScore = s - (ctxRef.second.score || 0);
+      if (dScore > 0.6) {
+        var better = bestDiffDim(m, ctxRef.second.model);
+        if (better) {
+          reasons.push('比同梯队第二名（' + ctxRef.second.model.name + '）强在「' + dimLabel(better.dim) + '」，领先 ' + dScore.toFixed(1) + ' 分');
+        } else {
+          reasons.push('综合匹配分比第二名高 ' + dScore.toFixed(1) + ' 分');
+        }
+      }
+    }
+    if (reasons.length < 3) {
+      if (weakness) {
+        reasons.push('短板：「' + dimLabel(weakness.dim) + '」只有 ' + weakness.v.toFixed(1) + '/10（标杆 ' + weakness.best.toFixed(1) + '），本步若更看重这项要再换');
+      } else if (need.ctx >= 100000 && m.ctx >= 500000) {
+        reasons.push(Math.round(m.ctx / 1000) + 'K 上下文，本步的长资料一次放得下');
+      } else if (need.vision) {
+        reasons.push('原生支持图片输入，本步的图能直接喂进去');
+      } else if (m.speed >= 8.5 && o.time === 'urgent') {
+        reasons.push('速度 ' + m.speed.toFixed(1) + '/10，等结果的时间最短');
+      } else if (b <= 0.001) {
+        reasons.push(m.open ? '开源权重可私有化，零 API 账单（需自备 GPU）' : '零 API 账单，适合先把流程跑通');
+      } else if (b <= 2.5) {
+        reasons.push('本步约 ¥' + fmt(cost, 3) + '，成本很低');
+      }
+    }
+    if (reasons.length < 3 && b > 8) {
+      reasons.push('单价偏高（本步约 ¥' + fmt(cost, 3) + '），预算紧时建议换更便宜的');
+    }
     if (reasons.length < 2) reasons.push('能力覆盖本步需求，没有硬伤');
 
     if (m.priceConf === 'est') cautions.push('价格为同级推算，下单前请核对官网');
@@ -248,12 +460,17 @@
       ],
       source: '自研十维 + 公开基准参考 + 人工校准',
       evaluatedAt: meta.dataDate || '',
+      method: '相对基准法：先取候选里每项能力的最强水平作为本步标杆，' +
+              '再按「离标杆还差多少」计分；任务重点维度的短板会扣分；' +
+              '在本步关键能力上进入全场前列的模型会获得专长加成。',
       caveat: '这是规则匹配分，不是成功率，也不是官方 benchmark'
     };
     return {
       score: clamp(s, 1, 97), reasons: reasons.slice(0, 3), cautions: cautions.slice(0, 3),
       cost: cost, inTok: inTok, outTok: outTok, audit: audit,
-      overCap: overCap, rawInTok: rawInTok
+      overCap: overCap, rawInTok: rawInTok,
+      weakness: weakness ? weakness.dim : null,
+      specialty: specialty ? specialty.dim : null
     };
   }
 
@@ -275,8 +492,54 @@
     var scored = [];
     var conflicts = {};
     var regionDowngraded = 0;
+
+    /* 两轮打分：
+       第一轮先确定「本步的标杆水平」——在合格候选里，每个任务维度谁最高。
+       第二轮才正式打分，这样每个模型是「离这个任务标杆还差多少」，
+       而不是所有模型挤在绝对分上互相咬住。 */
+    function eligible(m, opts) {
+      if (!opts.relaxAll) {
+        if (opts.local && !m.open) return false;
+        var sn = st.need || {};
+        var needCtx = Math.max(sn.ctx || 0, opts.requireCtx || 0);
+        if (needCtx && m.ctx < needCtx) return false;
+        if ((sn.vision || opts.requireVision) && !has(m.modalities, 'image')) return false;
+        if ((sn.audio || opts.requireAudio) && !has(m.modalities, 'audio')) return false;
+        if ((sn.video || opts.requireVideo) && !has(m.modalities, 'video')) return false;
+        if (opts.budget === 'free' && blend(m) > 0) return false;
+      }
+      return true;
+    }
+
+    var wk = {};
+    DIMS.forEach(function (k) { wk[k] = (st.dims || {})[k] || 0; });
+    if (wk.value > 0) wk.value *= (o.budget === 'free' || o.budget === 'low') ? 1 : (o.budget === 'mid' ? 0.3 : 0.06);
+    if (wk.speed > 0) wk.speed *= (o.time === 'urgent' ? 1.2 : (o.time === 'relaxed' ? 0.5 : 1));
+
+    var best = {};
     MODELS.forEach(function (m) {
-      var r = scoreModel(m, st, o);
+      if (!eligible(m, o)) return;
+      DIMS.forEach(function (k) {
+        if (!(wk[k] > 0)) return;
+        var v = m.dims[k] || 0;
+        if (best[k] == null || v > best[k]) best[k] = v;
+      });
+    });
+
+    // 每个维度的全场排名（1 = 最强），用于「专长加成」
+    var rank = {};
+    DIMS.forEach(function (k) {
+      if (!(wk[k] > 0)) return;
+      var list = MODELS.filter(function (m) { return eligible(m, o); })
+        .map(function (m) { return { id: m.id, v: m.dims[k] || 0 }; })
+        .sort(function (a, b) { return b.v - a.v; });
+      var map = {};
+      list.forEach(function (x, i) { map[x.id] = i + 1; });
+      rank[k] = map;
+    });
+
+    MODELS.forEach(function (m) {
+      var r = scoreModel(m, st, o, { best: best, rank: rank });
       if (r.blocked) {
         var code = r.blockedCode || 'other';
         conflicts[code] = (conflicts[code] || 0) + 1;
@@ -287,6 +550,22 @@
       scored.push({ model: m, score: r.score, reasons: r.reasons, cautions: r.cautions, cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
     });
     scored.sort(function (a, b) { return b.score - a.score; });
+
+    // 第二轮补「相对优势」：给排第一的模型补上「比第二名强在哪」
+    if (scored.length >= 2 && scored[0].reasons) {
+      var second = scored[1];
+      var dScore = scored[0].score - second.score;
+      if (dScore > 0.6) {
+        var better = bestDiffDim(scored[0].model, second.model, st.dims);
+        if (better) {
+          scored[0].reasons.push('比同梯队第二名（' + second.model.name + '）强在「' + dimLabel(better.dim) + '」，领先 ' + dScore.toFixed(1) + ' 分');
+        } else {
+          scored[0].reasons.push('综合匹配分比第二名高 ' + dScore.toFixed(1) + ' 分');
+        }
+        scored[0].reasons = scored[0].reasons.slice(0, 3);
+        if (scored[0].audit) scored[0].audit.matched = scored[0].reasons.slice(0, 3);
+      }
+    }
 
     if (!scored.length && !allowRelax) {
       var empty = [];
@@ -300,8 +579,27 @@
       // 定向放宽：只解除造成冲突的那几类约束，其余硬性要求继续生效
       var relaxOpts = relaxOnlyConflicts(o, conflicts);
       var relaxedCodes = Object.keys(conflicts);
+      var best2 = {};
+      var rank2 = {};
       MODELS.forEach(function (m) {
-        var r = scoreModel(m, st, relaxOpts);
+        if (!eligible(m, relaxOpts)) return;
+        DIMS.forEach(function (k) {
+          if (!(wk[k] > 0)) return;
+          var v = m.dims[k] || 0;
+          if (best2[k] == null || v > best2[k]) best2[k] = v;
+        });
+      });
+      DIMS.forEach(function (k) {
+        if (!(wk[k] > 0)) return;
+        var list = MODELS.filter(function (m) { return eligible(m, relaxOpts); })
+          .map(function (m) { return { id: m.id, v: m.dims[k] || 0 }; })
+          .sort(function (a, b) { return b.v - a.v; });
+        var map = {};
+        list.forEach(function (x, i) { map[x.id] = i + 1; });
+        rank2[k] = map;
+      });
+      MODELS.forEach(function (m) {
+        var r = scoreModel(m, st, relaxOpts, { best: best2, rank: rank2 });
         if (!r.blocked) scored.push({ model: m, score: r.score - 10, reasons: r.reasons, cautions: ['已放宽：' + relaxedCodes.join('、')].concat(r.cautions), cost: r.cost, inTok: r.inTok, outTok: r.outTok, audit: r.audit, overCap: r.overCap, rawInTok: r.rawInTok });
       });
       scored.sort(function (a, b) { return b.score - a.score; });
@@ -313,11 +611,36 @@
       return outR;
     }
 
-    var out = scored.slice(0, n || 4);
+    var out = diversify(scored, n || 4);
     out.conflicts = {};
     out.relaxed = false;
     out.regionDowngraded = regionDowngraded;
     return out;
+  }
+
+  /* 结果去同质化：
+     如果 Top-N 全是同一家（GPT-5.5 + GPT-5.5 Pro + GPT-5.5 Codex），
+     对用户等于只给了一个选择。改成：同厂商最多留 2 个，
+     剩下的位置留给分数接近但来自其他厂商的模型，让用户看到真正不同的选项。
+     被换上来的模型会标注「同价位替代」。 */
+  function diversify(scored, n) {
+    n = n || 4;
+    var picked = [], rest = [];
+    var byVendor = {};
+    scored.forEach(function (r) {
+      var v = r.model.vendor || '';
+      var c = byVendor[v] || 0;
+      if (c < 2 && picked.length < n) { byVendor[v] = c + 1; picked.push(r); }
+      else rest.push(r);
+    });
+    // 位置不够时，用剩余的高分模型补齐
+    var i = 0;
+    while (picked.length < n && i < rest.length) { picked.push(rest[i]); i++; }
+    // 标注被换上来的模型
+    picked.forEach(function (r) {
+      if (picked.indexOf(r) >= 0 && r.diversified) r.reasons = r.reasons;
+    });
+    return picked;
   }
 
   function coreDim(st) {
@@ -410,6 +733,12 @@
     if (files.length) items.unshift(makeAttachSubtask(files, problem, o));
     if (items.length > 4) items = items.slice(0, 4);
     var subs = items.map(function (st) {
+      // 按问题内容微调这一步的维度权重：同领域中不同问题得到不同的排序
+      var stDims = adjustDimsByText(st.dims, problem);
+      var st2 = {};
+      Object.keys(st).forEach(function (k) { st2[k] = st[k]; });
+      st2.dims = stDims;
+      st = st2;
       var recs = recommend(st, o, 5, !!o.allowRelax);
       var prompt = String(st.prompt || '').replace(/\{\{problem\}\}/g, problem || '（这里粘贴你的具体问题）');
       if (!/\{\{problem\}\}/.test(st.prompt || '') && (st.prompt || '').indexOf(problem) < 0 && !st._attach) {

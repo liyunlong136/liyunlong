@@ -18,6 +18,7 @@ vm.createContext(ctx);
   'assets/js/data/models-extra-global2.js',
   'assets/js/data/models-extra-global3.js',
   'assets/js/data/models-extra-global4.js',
+  'assets/js/data/tasks.js',
   'assets/js/engine.js'
 ].forEach(f => {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
@@ -185,4 +186,86 @@ test('许可证字段可用于筛选', () => {
   assert.ok(open.length > 10, '宽松可商用模型应 > 10 个，实际 ' + open.length);
   assert.ok(commercial.length > 50, '商业 API 模型应 > 50 个，实际 ' + commercial.length);
   assert.equal(open.length + commercial.length <= MODELS.length, true);
+});
+
+/* ===== 2026-12 用户反馈后的回归测试 =====
+   用户反馈：推荐理由不充分、不同问题同条件推荐模型基本相同。
+   下面几条锁住修复后的行为，防止以后改回去。 */
+
+const PLAN_OPTS = {
+  budget: 'mid', time: 'normal', tokens: 'normal', lang: 'zh',
+  needChinese: false, region: 'any', requireCtx: 0, domainId: '', need: {}, files: []
+};
+
+test('回归·不同问题不会推出同一批模型', () => {
+  const questions = [
+    '帮我修复一个 Python 爬虫的内存泄漏',
+    '帮我写一篇公众号文章讲职场沟通',
+    '帮我分析上季度的销售数据',
+    '帮我准备一份产品发布的市场分析'
+  ];
+  const tops = questions.map(q => {
+    const plan = E.buildPlan(q, PLAN_OPTS);
+    const recs = E.recommend(plan.subtasks[0], plan.opts, 1);
+    return recs[0] ? recs[0].model.id : '';
+  });
+  const uniq = new Set(tops);
+  assert.ok(uniq.size >= 3, '4 个不同问题的首选模型应至少有 3 个不同，实际 ' + uniq.size + '：' + tops.join(','));
+});
+
+test('回归·没有全能模型通吃所有任务', () => {
+  const questions = [
+    '帮我修复一个 Python 爬虫的内存泄漏',
+    '帮我写一篇公众号文章讲职场沟通',
+    '帮我分析上季度的销售数据',
+    '帮我准备一份产品发布的市场分析',
+    '帮我做一道高中数学题的详细讲解',
+    '帮我把一段英文技术文档翻译成中文'
+  ];
+  const counts = {};
+  questions.forEach(q => {
+    const plan = E.buildPlan(q, PLAN_OPTS);
+    const recs = E.recommend(plan.subtasks[0], plan.opts, 3);
+    recs.forEach(r => { counts[r.model.id] = (counts[r.model.id] || 0) + 1; });
+  });
+  const worst = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  assert.ok(worst[1] <= 4, '同一个模型不应出现在超过 4/6 个问题的前三，实际 ' + worst[0] + ' 出现 ' + worst[1] + ' 次');
+});
+
+test('回归·推荐理由必须与本步任务相关，不能只有模板句', () => {
+  const plan = E.buildPlan('帮我修复一个 Python 爬虫的内存泄漏', PLAN_OPTS);
+  const recs = E.recommend(plan.subtasks[0], plan.opts, 1);
+  assert.ok(recs.length > 0);
+  const reasons = recs[0].reasons || [];
+  assert.ok(reasons.length >= 2, '理由至少 2 条，实际 ' + reasons.length);
+  // 至少一条理由要提到本步要的维度或与对手比较，不能全是通用句
+  const meaningful = reasons.some(r =>
+    /本步要|全场第|比同梯队|标杆|短板|单价|本步约|零 API|上下文|速度/.test(r));
+  assert.ok(meaningful, '理由应与任务相关，实际：' + reasons.join(' | '));
+  // 旧的模板句不应再出现
+  reasons.forEach(r => assert.ok(!/属第一梯队/.test(r), '不应再出现模板句：' + r));
+});
+
+test('回归·拆解会按问题内容走不同步骤', () => {
+  const a = E.buildPlan('帮我补一批单元测试', PLAN_OPTS);
+  const b = E.buildPlan('帮我设计一个能扛住十万并发的架构方案', PLAN_OPTS);
+  assert.notEqual(a.subtasks[0].title, b.subtasks[0].title,
+    '不同问题应进入不同的首个步骤，实际都是 ' + a.subtasks[0].title);
+});
+
+test('回归·歧义词按语境归类（技术「设计」不应进设计领域）', () => {
+  const tech = E.buildPlan('帮我设计一个能扛住十万并发的架构方案', PLAN_OPTS);
+  assert.equal(tech.domain.id, 'coding', '技术语境的设计应归编程领域，实际 ' + tech.domain.id);
+  const visual = E.buildPlan('帮我做一张海报，配色要好看', PLAN_OPTS);
+  assert.equal(visual.domain.id, 'design', '视觉语境的设计应归设计领域，实际 ' + visual.domain.id);
+});
+
+test('回归·结果里同厂商不超过 2 个，避免只给一个选择', () => {
+  const plan = E.buildPlan('帮我写一篇公众号文章讲职场沟通', PLAN_OPTS);
+  const recs = E.recommend(plan.subtasks[0], plan.opts, 4);
+  const byVendor = {};
+  recs.forEach(r => { byVendor[r.model.vendor] = (byVendor[r.model.vendor] || 0) + 1; });
+  Object.entries(byVendor).forEach(([v, c]) => {
+    assert.ok(c <= 2, '厂商 ' + v + ' 出现 ' + c + ' 次，应不超过 2 次');
+  });
 });

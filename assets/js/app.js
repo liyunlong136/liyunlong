@@ -334,6 +334,7 @@
     };
     $('scoreBody').innerHTML =
       '<p><b>匹配依据</b></p>' + list(a.matched) +
+      (a.method ? '<p><b>怎么算的</b></p><p class="muted">' + esc(a.method) + '</p>' : '') +
       '<p><b>还没有验证</b></p>' + list(a.unverified) +
       '<p><b>数据来源</b></p><p class="muted">' + esc(a.source || '自研十维') + ' · 评估日 ' + esc(a.evaluatedAt || '—') + '</p>' +
       '<div class="dlg-note">' + esc(a.caveat || '这是规则匹配分，不是成功率，也不是官方 benchmark。') + '</div>';

@@ -18,10 +18,12 @@ const ctx = load([
   'data/models.js', 'data/models-extra-cn.js', 'data/models-extra-global.js', 'data/models-extra-2.js',
   'data/models-extra-global2.js', 'data/models-extra-global3.js', 'data/models-extra-global4.js',
   'data/prices.js', 'data/price-history.js', 'data/task-hall.js', 'data/solutions.js', 'data/tasks.js',
+  'data/algorithms.js',
   'data/prompts-extra.js', 'data/prompts-pack-1.js', 'data/prompts-pack-2.js',
   'data/prompts-pack-3.js', 'data/prompts-pack-4.js', 'data/prompts-pack-5.js'
 ]);
 const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || []).concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || []).concat(ctx.MP_MODELS_GLOBAL4 || []);
+const ALGOS = ctx.MP_ALGOS || [];
 const PRICES = (ctx.MP_PRICES && ctx.MP_PRICES.entries) || {};
 MODELS.forEach(m => {
   const p = PRICES[m.id];
@@ -453,7 +455,11 @@ PAIR_LIST.forEach(comparePage);
 compareIndex();
 
 // main index canonical / OG / JSON-LD is handled separately.
-var urls = [SITE + '/', SITE + '/model/', SITE + '/task/', SITE + '/solution/', SITE + '/prompt/', SITE + '/compare/'];
+// URL 形式统一用 /xxx/index.html（与实际生成的文件一一对应）。
+// 之前这里写的是 /model/ 这种带尾斜杠的简写，
+// 而 fix-lastmod.js 从磁盘收集时产出的是 /model/index.html，
+// 两个脚本对同一页给出两种 URL —— sitemap 里就出现了重复条目。
+var urls = [SITE + '/index.html', SITE + '/model/index.html', SITE + '/task/index.html', SITE + '/solution/index.html', SITE + '/prompt/index.html', SITE + '/compare/index.html'];
 MODELS.forEach(m => urls.push(SITE + '/model/' + m.id + '.html'));
 TASKS.forEach(t => urls.push(SITE + '/task/' + t.id + '.html'));
 SOLUTIONS.forEach(s => urls.push(SITE + '/solution/' + s.id + '.html'));
@@ -467,4 +473,29 @@ write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\
 var notFound = '<h1>404</h1><p class="lead">这个页面不存在，或者已经被移动。</p><p class="cta"><a class="btn" href="index.html">回到选型首页 →</a></p><p class="muted">你可以从 <a href="model/index.html">模型库</a>、<a href="task/index.html">任务大厅</a>、<a href="prompt/index.html">提示词库</a> 重新找。</p>';
 write('404.html', layout({ title: '页面不存在', desc: '页面不存在', path: '/404.html', rel: '', body: notFound }));
 
-console.log(JSON.stringify({ models: MODELS.length, tasks: TASKS.length, solutions: SOLUTIONS.length, prompts: PROMPTS.length, promptCats: promptCats.length, urls: urls.length }, null, 2));
+/* 首页数字同步：把真实规模写回 index.html。
+   起因：首页首屏的四个数字（模型/算法/提示词/厂商）以前是手写死值，
+   加了模型后忘了改，出现「页面写 125 个模型、库里其实 186 个」的自相矛盾；
+   OG 描述也是手写的，容易和实际对不上。
+   这里在每次构建时按真实数据改写，以后加模型只需跑构建，数字自动跟上。 */
+function syncHomeStats() {
+  const p = path.join(ROOT, 'index.html');
+  if (!fs.existsSync(p)) return { changed: false };
+  let html = fs.readFileSync(p, 'utf8');
+  const before = html;
+  const vendors = new Set(MODELS.map(m => m.vendor)).size;
+  const l5 = MODELS.filter(m => m.tier === 5).length;
+  // 首屏四个数字：初值只是 JS 未跑时的占位，必须与真实数据一致
+  html = html.replace(/(<b id="heroModels">)\d+(<em>)/, '$1' + MODELS.length + '$2');
+  html = html.replace(/(<b id="heroAlgos">)\d+(<em>)/, '$1' + ALGOS.length + '$2');
+  html = html.replace(/(<b id="heroTasks">)\d+(<em>)/, '$1' + PROMPTS.length + '$2');
+  html = html.replace(/(<b id="heroVendors">)\d+(<em>)/, '$1' + vendors + '$2');
+  // OG / Twitter 描述里的模型数
+  html = html.replace(/(\property="og:description" content="[^"]*?)(\d+) 个模型/, '$1' + MODELS.length + ' 个模型');
+  html = html.replace(/(\name="twitter:description" content="[^"]*?)(\d+) 个模型/, '$1' + MODELS.length + ' 个模型');
+  if (html !== before) { fs.writeFileSync(p, html, 'utf8'); return { changed: true, models: MODELS.length, vendors: vendors, l5: l5 }; }
+  return { changed: false, models: MODELS.length, vendors: vendors, l5: l5 };
+}
+const homeStats = syncHomeStats();
+
+console.log(JSON.stringify({ models: MODELS.length, tasks: TASKS.length, solutions: SOLUTIONS.length, prompts: PROMPTS.length, promptCats: promptCats.length, urls: urls.length, homeStatsSynced: homeStats.changed }, null, 2));

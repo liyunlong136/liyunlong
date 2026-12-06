@@ -15,3 +15,19 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # CSP：站点是纯前端，所有资源都在自己域名下；
+    # connect-src 留出 Supabase（评分聚合，未配置时不发起请求也不受影响）。
+    # 'unsafe-inline' 保留给 index.html 里的内联 JSON-LD 与少量 style 属性——
+    # 去掉会直接导致页面报错，比留着风险更实际。
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+# 静态页不缓存，HTML 每次回源校验；静态资源可以长缓存
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

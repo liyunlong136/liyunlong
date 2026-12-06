@@ -815,7 +815,16 @@
     return pre + '¥' + num(m.priceIn) + '/' + num(m.priceOut);
   }
   function priceConfLabel(m) {
-    return m.priceConf === 'official' ? '官方价' : (m.priceConf === 'ref' ? '折算价' : '推算价');
+    // 「推算价」单独用更明确的措辞：56% 的模型都是推算价，
+    // 标签写得太轻会让用户误以为可以直接拿去做预算。
+    if (m.priceConf === 'official') return '官方价';
+    if (m.priceConf === 'ref') return '折算价';
+    return '推算价·非官方';
+  }
+  function priceConfClass(m) {
+    if (m.priceConf === 'official') return 'pc pc-ok';
+    if (m.priceConf === 'ref') return 'pc pc-ref';
+    return 'pc pc-est';
   }
   function priceConfTitle(m) {
     if (m.priceConf === 'official') return '厂商官网/公开定价页，已核验';
@@ -1348,7 +1357,7 @@
         '</div>' +
         '<div class="m-tags">' + (m.bestFor || []).slice(0, 4).map(function (t) { return '<span class="m-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
         '<div class="m-dims">' + bars + '</div>' +
-        '<div class="m-foot"><span>上下文 <b>' + ctxLabel(m.ctx) + '</b></span><span>价格 <b>' + priceShort(m) + '</b><i class="pc">' + priceConfLabel(m) + '</i></span></div>' +
+        '<div class="m-foot"><span>上下文 <b>' + ctxLabel(m.ctx) + '</b></span><span>价格 <b>' + priceShort(m) + '</b><i class="' + priceConfClass(m) + '">' + priceConfLabel(m) + '</i></span></div>' +
         '<div class="price-meta">' + evidenceBadge(m) + ' ' + priceConfLabel(m) + ' · 来源：' + esc(priceSourceLabel(m)) +
         ' · 更新：' + esc(priceUpdatedLabel(m)) + '</div>' +
         '</article>';
@@ -1661,10 +1670,27 @@
       var srcRows = (pr.sources || []).map(function (s) {
         return '<div class="kv"><div><span>' + esc(s.name) + '</span><b>' + (s.ok ? (s.count + ' 条') : '抓取失败') + '</b></div></div>';
       }).join('');
+      // 价格口径分布：把「多少条是官方价、多少条是折算价、多少条是推算价」摊开给用户看，
+      // 避免只写「覆盖 19 个模型」让人误以为全站价格都是官方核验过的。
+      var confCount = { official: 0, ref: 0, est: 0 };
+      MODELS.forEach(function (m) { if (confCount[m.priceConf] != null) confCount[m.priceConf]++; });
+      var confMeta = [
+        { k: 'official', label: '官方价', tip: '厂商官网或公开定价页，可直接用于预算' },
+        { k: 'ref', label: '折算价', tip: '按汇率或套餐折算，下单前以官方账单为准' },
+        { k: 'est', label: '推算价', tip: '同级产品估算，不是厂商报价，只适合横向比较' }
+      ];
+      var confRows = '<div class="kv" style="margin-top:10px">' + confMeta.map(function (c) {
+        var cnt = confCount[c.k] || 0;
+        var pct = MODELS.length ? Math.round(cnt / MODELS.length * 100) : 0;
+        return '<div><span title="' + esc(c.tip) + '">' + c.label + '</span><b>' + cnt + ' 个（' + pct + '%）</b></div>';
+      }).join('') + '</div>' +
+        '<div class="hint-line" style="margin-top:6px">共 ' + MODELS.length + ' 个模型：其中 ' + (confCount.est || 0) +
+        ' 个的价格是按同级产品推算的，<b>不能直接当预算</b>，只用于同价位横向比较；下单前请回厂商官网核对。</div>';
       $('aboutPriceSync').innerHTML =
         '<div class="kv"><div><span>价格核验时间</span><b>' + esc(priceVerifiedLabel()) + '</b></div>' +
-        '<div><span>覆盖条目</span><b>' + n + ' 个模型</b></div>' +
+        '<div><span>实时同步覆盖</span><b>' + n + ' / ' + MODELS.length + ' 个模型（' + Math.round(n / MODELS.length * 100) + '%）</b></div>' +
         '<div><span>汇率</span><b>1 USD = ' + (pr.fx || 7.1) + ' CNY</b></div></div>' +
+        confRows +
         srcRows +
         '<p class="hint-line" style="margin-top:10px">静态站点不能直接跨域抓各家官网，所以同步由一个小脚本完成，由站长每周手动跑一次，跑完把 3 个价格文件拖到 Netlify。</p>' +
         '<code class="cmd">pwsh -File tools/sync-and-package.ps1</code>' +

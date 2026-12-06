@@ -66,10 +66,12 @@
       <h1>告诉我你要做什么，<br><span class="grad">帮你选模型、估费用、写好第一句提示词。</span></h1>
       <p class="hero-sub">不用懂 token，也不用背提示词。说清产出、时间和预算，拆解、选型、模式、第一句话都给你安排好。也可以直接上传<strong>截图、PDF、Word 或代码</strong>，从你的文件开始。</p>
       <div class="hero-stats">
-        <div class="stat"><b id="heroModels">125<em>个</em></b><span>国内外模型</span></div>
+        <!-- 数字由 app.js 按真实数据渲染；这里的初值只是 JS 未加载时的占位，
+             保持与真实数据一致，避免出现「页面写 125 个模型、库里其实 186 个」这种打架。 -->
+        <div class="stat"><b id="heroModels">186<em>个</em></b><span>国内外模型</span></div>
         <div class="stat"><b id="heroAlgos">65<em>条</em></b><span>算法与训练要点</span></div>
         <div class="stat"><b id="heroTasks">506<em>套</em></b><span>任务拆解与提示词</span></div>
-        <div class="stat"><b id="heroVendors">27<em>家</em></b><span>覆盖厂商</span></div>
+        <div class="stat"><b id="heroVendors">33<em>家</em></b><span>覆盖厂商</span></div>
       </div>
     </div>
 
@@ -193,7 +195,7 @@
       </div>
       <div class="filters" id="rankTabs"></div>
       <div class="rank-list" id="rankList"></div>
-      <p class="rank-method">口径：总榜只按自研十维能力分排序（人工设定，参考公开基准与实测）；模型详情里的评分只存本机，不参与总榜。能力分不是官方 benchmark。</p>
+      <p class="rank-method">口径：总榜只按自研十维能力分排序（人工设定，参考公开基准与实测）；模型详情里的评分只是你自己的本机备注，本站未开启共享评分，不会公开、也不会进任何榜单。能力分不是官方 benchmark。</p>
       <div class="rank-note" id="rankNote"></div>
     </section>
 
@@ -218,7 +220,7 @@
   <section class="view" id="view-solutions">
     <div class="hero solution-hero">
       <span class="kicker"><i></i> 场景驱动 · 直接给组合</span>
-      <h1>别问「哪个模型强」，<br><span class="grad">问「这件事怎么组合最划算」。</span></h1>
+      <h2>别问「哪个模型强」，<br><span class="grad">问「这件事怎么组合最划算」。</span></h2>
       <p class="hero-sub">输入你的场景，比如「50 页 PDF 翻译成中文，最便宜」，会直接给你<strong>主模型 + 省钱替代 + 配套工具</strong>的组合，并把账算到每月。不是模型列表，是能落地的方案。</p>
     </div>
 
@@ -259,7 +261,7 @@
   <section class="view" id="view-pk">
     <div class="lib-head">
       <div>
-        <h1>普通模式 vs 专家模式</h1>
+        <h2>普通模式 vs 专家模式</h2>
         <p>同一条问题：左边随便问 + L1/L2，右边结构化提示词 + L4/L5。差在哪、差多少钱，一眼看到。</p>
       </div>
     </div>
@@ -323,7 +325,7 @@
   <section class="view" id="view-models">
     <div class="lib-head">
       <div>
-        <h1>模型库 <span class="chip acc" id="modelCount">0</span></h1>
+        <h2>模型库 <span class="chip acc" id="modelCount">0</span></h2>
         <p>国内外主流大模型的能力画像、价格、上下文与适用场景。点卡片看详情和成本试算。</p>
         <div class="sync-line" id="priceSync">价格核验中…</div>
       <div class="price-legend">
@@ -404,7 +406,7 @@
   <section class="view" id="view-algos">
     <div class="lib-head">
       <div>
-        <h1>算法库 <span class="chip acc" id="algoCount">0</span></h1>
+        <h2>算法库 <span class="chip acc" id="algoCount">0</span></h2>
         <p>从 Transformer 到 GRPO，从 LoRA 到投机解码：每个算法讲清「怎么做、最容易踩什么坑、什么时候用」。</p>
       </div>
     </div>
@@ -421,7 +423,7 @@
   <section class="view" id="view-prompts">
     <div class="lib-head">
       <div>
-        <h1>提示词库 <span class="chip acc" id="promptCount">0</span></h1>
+        <h2>提示词库 <span class="chip acc" id="promptCount">0</span></h2>
         <p>按任务拆好的模板 + 按场景写的专题：角色、输入、约束、输出格式都写死了，复制就能用。每条都能展开看「为什么这样写」。</p>
       </div>
     </div>
@@ -463,7 +465,7 @@
   <section class="view" id="view-about">
     <div class="lib-head">
       <div>
-        <h1>关于模选</h1>
+        <h2>关于模选</h2>
         <p>一个不做「排行榜」的选型工具：它不告诉你谁最强，而是告诉你这一步该用谁、为什么。</p>
       </div>
     </div>

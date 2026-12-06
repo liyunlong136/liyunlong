@@ -55,9 +55,14 @@
   }
   function mount(el, modelId) {
     if (!el || !modelId) return;
+    // 共享评分（Supabase）没配置时，明确说明这是「仅本机的个人笔记」，
+    // 而不是看起来像一个全站评分功能 —— 避免用户误以为评分会公开或进榜单。
+    var shared = cfgOk();
     el.innerHTML =
       '<div class="rate-card" data-model="' + modelId + '">' +
-      '<div class="rate-top"><div class="rate-title">我的评分 <small>仅本机</small></div><div class="rate-avg">仅本机</div></div>' +
+      '<div class="rate-top"><div class="rate-title">' + (shared ? '我的评分' : '我的备注') +
+      ' <small>' + (shared ? '仅本机' : '仅本机 · 不公开') + '</small></div>' +
+      '<div class="rate-avg">' + (shared ? '仅本机' : '未开启共享评分') + '</div></div>' +
       '<div class="rate-stars" role="radiogroup" aria-label="模型评分">' + starsHtml() + '</div>' +
       '<div class="rate-thanks" hidden>感谢您的评价！</div>' +
       '<div class="rate-status"></div>' +
@@ -108,7 +113,7 @@
         .catch(function () { avgEl.textContent = '评分暂不可用'; });
     }
     function loadMine() {
-      if (!cfgOk()) { setStatus('我的评分只保存在本机，不参与全站总榜。'); return; }
+      if (!cfgOk()) { setStatus('你的评分只保存在本机，用于自己对比时参考；本站不开启共享评分。'); return; }
       fetch(base() + '?model_id=eq.' + encodeURIComponent(modelId) + '&user_fingerprint=eq.' + encodeURIComponent(fingerprint()) + '&select=score&limit=1', { headers: headers() })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (rows) {
@@ -122,7 +127,7 @@
       try { window.dispatchEvent(new CustomEvent('mp:rated', { detail: { model_id: modelId, score: score } })); } catch (e) { }
       if (window.MPTrack) MPTrack.event('rate', { model: modelId, score: score, sent: cfgOk() });
       if (!cfgOk()) {
-        setStatus('已记录在本地（未配置 Supabase）。');
+        setStatus('已记录在本地（本站未开启共享评分，不会公开也不会进任何榜单）。');
         return;
       }
       if (sending) return;

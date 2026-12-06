@@ -43,11 +43,12 @@ collect(path.join(ROOT, 'task'), '/task/');
 collect(path.join(ROOT, 'solution'), '/solution/');
 collect(path.join(ROOT, 'prompt'), '/prompt/');
 collect(path.join(ROOT, 'compare'), '/compare/');
-['index.html', 'model/index.html', 'task/index.html', 'solution/index.html', 'prompt/index.html', 'compare/index.html']
-  .forEach(f => {
-    const full = path.join(ROOT, f);
-    if (fs.existsSync(full)) pages.push({ loc: SITE + '/' + f, file: full });
-  });
+// 根 index.html 单独收集（其余 index.html 已被上面的 collect 收走，
+// 之前又单独 add 一次，导致 model/index.html 等 5 个页面在 sitemap 里各出现两遍）
+{
+  const full = path.join(ROOT, 'index.html');
+  if (fs.existsSync(full)) pages.push({ loc: SITE + '/index.html', file: full });
+}
 
 let changed = 0;
 const entries = pages.map(p => {

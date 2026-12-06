@@ -66,7 +66,7 @@ ul{margin:0;padding-left:1.15em}
 }
 .kicker i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.hero h1{font-size:clamp(30px,4.4vw,50px);letter-spacing:-1.2px;margin:16px 0 12px;font-weight:900}
+.hero h1,.hero h2{font-size:clamp(30px,4.4vw,50px);letter-spacing:-1.2px;margin:16px 0 12px;font-weight:900}
 .grad{background:linear-gradient(120deg,#5eead4 0%,#7dd3fc 45%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{color:var(--muted);max-width:760px;font-size:16px}
 .hero-stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px}
@@ -254,7 +254,7 @@ details.prompt-details[open] summary:before{transform:rotate(90deg)}
 .dist-legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px}
 @media (max-width:640px){.stats-strip{grid-template-columns:1fr 1fr}}
 .lib-head{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
-.lib-head h1{font-size:28px;letter-spacing:-.6px}
+.lib-head h1,.lib-head h2{font-size:28px;letter-spacing:-.6px}
 .lib-head p{color:var(--muted);font-size:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
 .fchip{
@@ -387,7 +387,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fon
   .head-inner{height:56px;gap:10px}
   .brand small{display:none}
   .head-cta{display:none}
-  .hero h1{letter-spacing:-.4px}
+  .hero h1,.hero h2{letter-spacing:-.4px}
   .hero-stats{gap:18px}
   .stat b{font-size:21px}
   .panel{padding:16px}
@@ -599,7 +599,7 @@ details.p-explain summary:before{content:"?";display:inline-grid;place-items:cen
 
 
 /* 解决方案 / 算账 */
-.solution-hero h1{font-size:clamp(27px,4vw,44px)}
+.solution-hero h1,.solution-hero h2{font-size:clamp(27px,4vw,44px)}
 .solver textarea{min-height:92px}
 .solution-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
 .sol-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(20,28,46,.75),rgba(10,16,28,.75));padding:16px;transition:.2s}
@@ -845,6 +845,10 @@ details.p-explain summary:before{content:"?";display:inline-grid;place-items:cen
 
 
 .m-foot .pc{font-style:normal;font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:1px 4px;margin-left:5px}
+/* 价格口径三档用颜色区分：官方价=中性、折算价=弱提示、推算价=明确警示 */
+.m-foot .pc-ok{color:#9fe8dc;border-color:rgba(94,234,212,.35);background:rgba(94,234,212,.08)}
+.m-foot .pc-ref{color:#d8c08a;border-color:rgba(216,192,138,.35);background:rgba(216,192,138,.08)}
+.m-foot .pc-est{color:#f0b48a;border-color:rgba(240,180,138,.45);background:rgba(240,180,138,.1)}
 
 
 /* 最近方案 */
@@ -887,7 +891,7 @@ details.p-explain summary:before{content:"?";display:inline-grid;place-items:cen
 #view-pick.active>.rank-home{order:5}
 #view-pick.active>.mission{order:6}
 #view-pick .hero{padding:16px 0 10px}
-#view-pick .hero h1{font-size:clamp(28px,3.8vw,42px);line-height:1.16}
+#view-pick .hero h1,#view-pick .hero h2{font-size:clamp(28px,3.8vw,42px);line-height:1.16}
 #view-pick .hero-stats{margin-top:10px;gap:8px}
 #view-pick .panel{margin-top:10px}
 

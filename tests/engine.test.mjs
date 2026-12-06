@@ -285,3 +285,37 @@ test('回归·结果里同厂商不超过 2 个，避免只给一个选择', () 
     assert.ok(c <= 2, '厂商 ' + v + ' 出现 ' + c + ' 次，应不超过 2 次');
   });
 });
+
+/* ===== 2026-12-06 一致性回归 =====
+   起因：首页写「125 个模型」、OG 写「186 个」、库里其实 186 个 —— 三处打架。
+   现在首页数字由构建脚本按真实数据改写，这条测试守住「改数据后数字不会失配」。 */
+
+test('回归·首页首屏数字与真实数据一致', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const vendors = new Set(MODELS.map(m => m.vendor)).size;
+  const num = (id) => {
+    const m = html.match(new RegExp('id="' + id + '">(\\d+)'));
+    return m ? +m[1] : null;
+  };
+  assert.equal(num('heroModels'), MODELS.length, '首页模型数应为 ' + MODELS.length);
+  assert.equal(num('heroVendors'), vendors, '首页厂商数应为 ' + vendors);
+  // OG 描述里的模型数也要一致
+  const og = html.match(/og:description" content="[^"]*?(\d+) 个模型/);
+  assert.ok(og, 'OG 描述里应含模型数');
+  assert.equal(+og[1], MODELS.length, 'OG 描述模型数应为 ' + MODELS.length);
+});
+
+test('回归·首页只有 1 个 h1（其余视图标题降级为 h2）', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const h1s = html.match(/<h1[\s>]/g) || [];
+  assert.equal(h1s.length, 1, '首页应有且只有 1 个 h1，实际 ' + h1s.length);
+});
+
+test('回归·sitemap 无重复 URL', () => {
+  const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const uniq = new Set(locs);
+  assert.equal(locs.length, uniq.size, 'sitemap 有重复 URL：' +
+    [...locs].filter((v, i) => locs.indexOf(v) !== i).join(', '));
+  assert.ok(locs.length >= 340, 'sitemap 条目过少：' + locs.length);
+});

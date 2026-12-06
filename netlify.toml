@@ -1,5 +1,11 @@
 [build]
+  # 显式声明构建命令：Netlify 看到 package.json 就会去跑 npm run build，
+  # 而本项目没有 build 脚本 → 报 "Build script not found" 直接失败。
+  # 本项目是纯静态站，0 依赖，只需生成静态页 + 精修 sitemap lastmod。
+  command = "node tools/build-pages.mjs && node tools/fix-lastmod.js"
   publish = "."
+  # 本地/私有化部署可能没有 node 环境时，可注释掉上面两行直接发布（静态页已随仓库提交）
+  # command = ""
 
 [[headers]]
   for = "/*"

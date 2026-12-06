@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node tools/build-pages.mjs && node tools/fix-lastmod.js",
     "test": "node tests/engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

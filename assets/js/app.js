@@ -538,6 +538,12 @@
   function renderResults() {
     var plan = state.plan;
     if (!plan) return;
+    // 记住用户是否展开了完整拆解：改「每天调用次数」或切路线都会重渲染整个结果区，
+    // 不记住的话用户刚展开的内容会被立刻折叠掉，看起来像「点了没反应」。
+    var wasOpen = (function () {
+      var d = $('resultDetails');
+      return !!(d && d.open);
+    })();
     var conflicts = plan.constraintConflicts || {};
     if (Object.keys(conflicts).length && !plan.relaxed) {
       $('results').innerHTML = hardConstraintHtml(conflicts);
@@ -586,6 +592,13 @@
       '<button class="btn btn-ghost" id="printPlanBtn">打印 / 存 PDF</button>' +
       '<span class="hint-line" style="margin:0">价格为公开价快照，实际以下单页为准</span></div></details>';
     $('results').innerHTML = html;
+    // 恢复用户之前的展开状态（按钮文案也跟着走，避免出现「已展开但按钮还写着展开」）
+    if (wasOpen) {
+      var d2 = $('resultDetails');
+      if (d2) { d2.open = true; d2.setAttribute('open', ''); }
+      var sb2 = $('showAllSteps');
+      if (sb2) { sb2.textContent = '已展开完整拆解'; sb2.disabled = true; }
+    }
 
     bindScoreHelp($('results'));
     $('dlgBody').addEventListener('click', function (e) {
@@ -632,7 +645,22 @@
     if (expBtn) expBtn.addEventListener('click', exportConfig);
     var showBtn = $('showAllSteps');
     if (showBtn) showBtn.addEventListener('click', function () {
-      var d = $('resultDetails'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      var d = $('resultDetails');
+      if (!d) { toast('没有可展开的拆解'); return; }
+      d.open = true;
+      // 用 setAttribute 兜底：个别浏览器对 details.open 的赋值时机敏感
+      d.setAttribute('open', '');
+      showBtn.textContent = '已展开完整拆解';
+      showBtn.disabled = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    // 用户直接点 summary 展开时，同步按钮文案
+    var detEl = $('resultDetails');
+    if (detEl) detEl.addEventListener('toggle', function () {
+      var b = $('showAllSteps');
+      if (!b) return;
+      if (this.open) { b.textContent = '已展开完整拆解'; b.disabled = true; }
+      else { b.textContent = '展开完整拆解'; b.disabled = false; }
     });
     var calls = $('callsPerDay');
     if (calls) calls.addEventListener('change', function () {

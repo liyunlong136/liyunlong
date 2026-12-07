@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="模选 ModelPick">
 <meta property="og:title" content="模选 ModelPick · 选对模型，比用最强模型更重要">
-<meta property="og:description" content="按时间、预算、token 为每一步挑一个具体模型。214 个模型、506 条提示词，免费无登录。">
+<meta property="og:description" content="按时间、预算、token 为每一步挑一个具体模型。227 个模型、506 条提示词，免费无登录。">
 <meta property="og:url" content="https://myaskmate.com/">
 <meta property="og:image" content="https://myaskmate.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -68,10 +68,10 @@
       <div class="hero-stats">
         <!-- 数字由 app.js 按真实数据渲染；这里的初值只是 JS 未加载时的占位，
              保持与真实数据一致，避免出现「页面写 125 个模型、库里其实 186 个」这种打架。 -->
-        <div class="stat"><b id="heroModels">214<em>个</em></b><span>国内外模型</span></div>
+        <div class="stat"><b id="heroModels">227<em>个</em></b><span>国内外模型</span></div>
         <div class="stat"><b id="heroAlgos">65<em>条</em></b><span>算法与训练要点</span></div>
         <div class="stat"><b id="heroTasks">506<em>套</em></b><span>任务拆解与提示词</span></div>
-        <div class="stat"><b id="heroVendors">33<em>家</em></b><span>覆盖厂商</span></div>
+        <div class="stat"><b id="heroVendors">37<em>家</em></b><span>覆盖厂商</span></div>
       </div>
     </div>
 
@@ -566,7 +566,7 @@
   </div>
   <div class="wrap foot-links">
     <span>分栏索引</span>
-    <a href="model/index.html">全部模型（125）</a>
+    <a href="model/index.html">全部模型（<span id="footModels">227</span>）</a>
     <a href="task/index.html">任务大厅</a>
     <a href="solution/index.html">场景方案</a>
     <a href="prompt/index.html">提示词库</a>
@@ -672,6 +672,7 @@
 <script src="assets/js/data/models-extra-global3.js"></script>
 <script src="assets/js/data/models-extra-global4.js"></script>
 <script src="assets/js/data/models-extra-global5.js"></script>
+<script src="assets/js/data/models-extra-global6.js"></script>
 <script src="assets/js/data/prices.js"></script>
 <script src="assets/js/data/price-history.js"></script>
 <script src="assets/js/data/solutions.js"></script>

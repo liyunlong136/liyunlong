@@ -2,7 +2,7 @@
 /* 界面逻辑：纯原生 JS，无构建、无依赖，可直接双击 index.html 打开。 */
 (function () {
   'use strict';
-  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []).concat(window.MP_MODELS_GLOBAL5 || []);
+  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []).concat(window.MP_MODELS_GLOBAL5 || []).concat(window.MP_MODELS_GLOBAL6 || []);
   var SOLUTIONS = window.MP_SOLUTIONS || [];
   var TASKS = window.MP_TASKS || [];
   var ALGOS = window.MP_ALGOS || [];
@@ -2169,6 +2169,8 @@
     $('heroVendors').innerHTML = Object.keys(vendors).length + '<em>家</em>';
     $('footDate').textContent = snapshotLabel();
     if ($('dataDate')) $('dataDate').textContent = snapshotLabel();
+    // 页脚分栏索引里的「全部模型（N）」：静态初值容易忘改，这里用真实数量回填
+    if ($('footModels')) $('footModels').textContent = MODELS.length;
     if ($('priceDate')) $('priceDate').textContent = priceVerifiedLabel();
     var pd = (window.MP_PRICES && MP_PRICES.updatedAt)
       ? new Date(MP_PRICES.updatedAt).toISOString().slice(0, 10)

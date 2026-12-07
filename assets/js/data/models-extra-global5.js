@@ -170,7 +170,7 @@ window.MP_MODELS_GLOBAL5 = (window.MP_MODELS_GLOBAL5 || []).concat([
     api: 'Anthropic Messages', url: 'https://www.anthropic.com/pricing', release: '2026-09', freeTier: 'Claude 免费档有限'
   },
   {
-    id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', vendor: 'Anthropic', country: 'US', tier: 5,
+    id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', vendor: 'Anthropic', country: 'US', tier: 4,
     priceIn: 0.71, priceOut: 3.55, priceConf: 'ref',
     priceNote: '按 $0.10 / $0.50 每百万 token 折算，来源为聚合定价页，以 Anthropic 官网为准',
     ctx: 1000000, maxOut: 128000, speed: 8.6, open: false,

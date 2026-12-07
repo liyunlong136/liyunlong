@@ -16,13 +16,13 @@ function load(files) {
 }
 const ctx = load([
   'data/models.js', 'data/models-extra-cn.js', 'data/models-extra-global.js', 'data/models-extra-2.js',
-  'data/models-extra-global2.js', 'data/models-extra-global3.js', 'data/models-extra-global4.js', 'data/models-extra-global5.js',
+  'data/models-extra-global2.js', 'data/models-extra-global3.js', 'data/models-extra-global4.js', 'data/models-extra-global5.js', 'data/models-extra-global6.js',
   'data/prices.js', 'data/price-history.js', 'data/task-hall.js', 'data/solutions.js', 'data/tasks.js',
   'data/algorithms.js',
   'data/prompts-extra.js', 'data/prompts-pack-1.js', 'data/prompts-pack-2.js',
   'data/prompts-pack-3.js', 'data/prompts-pack-4.js', 'data/prompts-pack-5.js'
 ]);
-const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || []).concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || []).concat(ctx.MP_MODELS_GLOBAL4 || []).concat(ctx.MP_MODELS_GLOBAL5 || []);
+const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || []).concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || []).concat(ctx.MP_MODELS_GLOBAL4 || []).concat(ctx.MP_MODELS_GLOBAL5 || []).concat(ctx.MP_MODELS_GLOBAL6 || []);
 const ALGOS = ctx.MP_ALGOS || [];
 const PRICES = (ctx.MP_PRICES && ctx.MP_PRICES.entries) || {};
 MODELS.forEach(m => {
@@ -489,6 +489,8 @@ function syncHomeStats() {
   html = html.replace(/(<b id="heroModels">)\d+(<em>)/, '$1' + MODELS.length + '$2');
   html = html.replace(/(<b id="heroAlgos">)\d+(<em>)/, '$1' + ALGOS.length + '$2');
   html = html.replace(/(<b id="heroTasks">)\d+(<em>)/, '$1' + PROMPTS.length + '$2');
+  // 页脚分栏索引里的「全部模型（N）」—— 同样容易漏改，一并同步
+  html = html.replace(/(<span id="footModels">)[^<]*(<\/span>)/, '$1' + MODELS.length + '$2');
   html = html.replace(/(<b id="heroVendors">)\d+(<em>)/, '$1' + vendors + '$2');
   // OG / Twitter 描述里的模型数
   html = html.replace(/(\property="og:description" content="[^"]*?)(\d+) 个模型/, '$1' + MODELS.length + ' 个模型');

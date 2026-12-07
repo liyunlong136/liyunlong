@@ -1,6 +1,6 @@
 /* 推荐引擎：任务拆解 + 约束打分 + 组合方案。纯前端，无依赖。 */
 (function () {
-  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []).concat(window.MP_MODELS_GLOBAL5 || []);
+  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []).concat(window.MP_MODELS_GLOBAL5 || []).concat(window.MP_MODELS_GLOBAL6 || []);
   var META = window.MP_META || { dims: {}, tierLabels: {} };
   var DIMS = Object.keys(META.dims);
 

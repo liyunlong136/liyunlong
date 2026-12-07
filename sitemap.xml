@@ -2,14 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://myaskmate.com/model/baichuan-4.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-3.7-sonnet.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-fable-5.1.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-fable-5.2.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-fable-5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-haiku-4.5.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-haiku-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-haiku-5.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-mythos-5.1.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-mythos-5.2.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-mythos-5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-opus-4.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-opus-4.6.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-opus-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-opus-5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-sonnet-4.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-sonnet-4.6.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/claude-sonnet-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/claude-sonnet-5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/codestral-2.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/command-a-2025.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -53,6 +61,11 @@
   <url><loc>https://myaskmate.com/model/gemini-3.5-pro.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gemini-3.5-thinking.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gemini-3.5-ultra.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gemini-3.8-flash.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gemini-4-argon.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gemini-4-carbon.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gemini-4-hydrogen.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gemini-4-neon.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gemma-3-27b.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gemma-3-9b.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gemma-4.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -81,10 +94,20 @@
   <url><loc>https://myaskmate.com/model/gpt-5.5-pro.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gpt-5.5-ultra.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gpt-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-5.6-cyber.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/gpt-5.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-6-luna.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-6-sol.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-6.1-sol.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-6.1-terra.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-6.2-astra.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/gpt-6.2-sol.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/granite-4.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/grok-4-heavy.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/grok-4.1-fast.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/grok-4.3.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/grok-4.6.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/grok-4.7.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/grok-4.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/grok-5-mini.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/grok-5-thinking.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -107,7 +130,7 @@
   <url><loc>https://myaskmate.com/model/kimi-k3-mini.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/kimi-k3-turbo.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/kimi-k3.1-pro-thinking.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://myaskmate.com/model/kimi-k3.1-pro.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://myaskmate.com/model/kimi-k3.1-pro.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/kimi-k3.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/llama-3.1-405b.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/llama-3.3-70b.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -135,6 +158,11 @@
   <url><loc>https://myaskmate.com/model/mistral-medium-3.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/mistral-nemo.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/mistral-small-3.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/muse-ember.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/muse-glimmer-30b.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/muse-spark-1.3.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/muse-spark.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/model/muse-wonder.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/nemotron-4-340b.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/nemotron-5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/model/nova-2-lite.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -191,7 +219,7 @@
   <url><loc>https://myaskmate.com/task/competitor.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/excel.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/finance.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/task/index.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://myaskmate.com/task/index.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/task/interview.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/invoice.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/support.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -202,7 +230,7 @@
   <url><loc>https://myaskmate.com/solution/coding.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://myaskmate.com/solution/content.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/solution/data.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/solution/index.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://myaskmate.com/solution/index.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/solution/longdoc.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/solution/ocr.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/solution/private.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -299,10 +327,10 @@
   <url><loc>https://myaskmate.com/prompt/cat-88.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/prompt/cat-89.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/prompt/cat-90.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/prompt/index.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/claude-fable-5-vs-gemini-3.5-pro.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://myaskmate.com/prompt/index.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/claude-fable-5-vs-gemini-3.5-pro.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/compare/claude-haiku-4.5-vs-gemini-3.5-flash-8b.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/claude-opus-4.6-vs-gpt-5.5.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/claude-opus-4.6-vs-gpt-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/compare/claude-sonnet-4.6-vs-gpt-5.1.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/compare/command-r-plus-vs-llama-3.3-70b.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/deepseek-flash-vs-glm-5.3-flash.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -321,11 +349,11 @@
   <url><loc>https://myaskmate.com/compare/glm-4.5-air-vs-qwen3-14b.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/glm-5v-vs-qwen3.8-vl.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/glm-ocr-vs-qwen3.8-vl.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/gpt-5.5-codex-vs-claude-opus-4.6.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/gpt-5.5-codex-vs-deepseek-v4-pro.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/gpt-5.5-vs-claude-fable-5.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/gpt-5.5-vs-gemini-3.5-pro.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/grok-5-vs-gpt-5.5.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/gpt-5.5-codex-vs-claude-opus-4.6.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/gpt-5.5-codex-vs-deepseek-v4-pro.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/gpt-5.5-vs-claude-fable-5.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/gpt-5.5-vs-gemini-3.5-pro.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/grok-5-vs-gpt-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/compare/hunyuan-turbos-vs-glm-5.3-flash.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/index.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/compare/jamba-2-vs-llama-4.5-maverick.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -337,9 +365,9 @@
   <url><loc>https://myaskmate.com/compare/mistral-small-3-vs-phi-4.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/nemotron-4-340b-vs-llama-3.3-70b.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/nova-pro-vs-gpt-5.1.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/o5-pro-vs-gpt-5.5-pro.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/o5-vs-claude-opus-4.6.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/compare/o5-vs-gpt-5.5.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/o5-pro-vs-gpt-5.5-pro.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/o5-vs-claude-opus-4.6.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/compare/o5-vs-gpt-5.5.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://myaskmate.com/compare/qwen3-235b-a22b-vs-deepseek-v3.2.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/qwen3-32b-vs-llama-4.5-maverick-17b.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/compare/qwen3-8b-vs-phi-4-mini.html</loc><lastmod>2026-12-03</lastmod></url>

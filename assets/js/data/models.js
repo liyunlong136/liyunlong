@@ -308,7 +308,7 @@ window.MP_MODELS = [
 
   /* ---------------- 海外 ---------------- */
   {
-    id: 'gpt-5.5', name: 'GPT-5.5', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'gpt-5.5', name: 'GPT-5.5', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 35.5, priceOut: 213, priceConf: 'ref', priceNote: '官方 $5 / $30 每百万；长上下文（>272K）$11 / $49.5；按 ¥7.1/$ 折算',
     ctx: 400000, maxOut: 128000, speed: 4.8, open: false,
     modalities: ['text', 'image', 'audio'],
@@ -322,7 +322,7 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-5.5', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'claude-opus-4.6', name: 'Claude Opus 4.6', vendor: 'Anthropic', country: 'US', tier: 5,
+    id: 'claude-opus-4.6', name: 'Claude Opus 4.6', vendor: 'Anthropic', country: 'US', tier: 4,
     priceIn: 35, priceOut: 177, priceConf: 'ref', priceNote: '按 $5 / $25 折算；1M 上下文为 beta',
     ctx: 1000000, maxOut: 128000, speed: 4.2, open: false,
     modalities: ['text', 'image'],
@@ -336,7 +336,7 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'claude-opus-4-6', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'claude-fable-5', name: 'Claude Fable 5', vendor: 'Anthropic', country: 'US', tier: 5,
+    id: 'claude-fable-5', name: 'Claude Fable 5', vendor: 'Anthropic', country: 'US', tier: 4,
     priceIn: 71, priceOut: 355, priceConf: 'est', priceNote: '按 $10 / $50 推算，以 Anthropic 官网为准',
     ctx: 1000000, maxOut: 128000, speed: 3.2, open: false,
     modalities: ['text', 'image'],
@@ -350,8 +350,8 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'claude-fable-5', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'claude-mythos-5', name: 'Claude Mythos 5', vendor: 'Anthropic', country: 'US', tier: 5,
-    priceIn: 106, priceOut: 532, priceConf: 'est', priceNote: '按 $15 / $75 推算，以 Anthropic 官网为准',
+    id: 'claude-mythos-5', name: 'Claude Mythos 5', vendor: 'Anthropic', country: 'US', tier: 4,
+    priceIn: 71, priceOut: 355, priceConf: 'ref', priceNote: '按 $10 / $50 折算，来源为聚合定价页，以 Anthropic 官网为准',
     ctx: 1000000, maxOut: 128000, speed: 2.8, open: false,
     modalities: ['text', 'image'],
     dims: { reasoning: 10, coding: 9.6, writing: 9.4, chinese: 8.0, longctx: 9.0, vision: 8.6, speed: 2.8, value: 1.5, agent: 9.5, math: 10 },
@@ -392,7 +392,7 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'claude-haiku-4-5', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'gemini-3.5-pro', name: 'Gemini 3.5 Pro', vendor: 'Google', country: 'US', tier: 5,
+    id: 'gemini-3.5-pro', name: 'Gemini 3.5 Pro', vendor: 'Google', country: 'US', tier: 4,
     priceIn: 14, priceOut: 85, priceConf: 'est', priceNote: '按 $2 / $12 推算，以 Google 官网为准',
     ctx: 1000000, maxOut: 65536, speed: 7.8, open: false,
     modalities: ['text', 'image', 'audio', 'video'],

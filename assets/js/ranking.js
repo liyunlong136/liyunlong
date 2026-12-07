@@ -9,7 +9,8 @@
     .concat(window.MP_MODELS_EXTRA || [])
     .concat(window.MP_MODELS_GLOBAL2 || [])
     .concat(window.MP_MODELS_GLOBAL3 || [])
-    .concat(window.MP_MODELS_GLOBAL4 || []);
+    .concat(window.MP_MODELS_GLOBAL4 || [])
+    .concat(window.MP_MODELS_GLOBAL5 || []);
   var E = window.MPEngine;
   var CFG = window.MP_SUPABASE || {};
   var state = { dim: 'all', ratings: {}, votes: 0, source: 'none', loading: false };

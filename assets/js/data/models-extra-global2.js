@@ -172,7 +172,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'Gemini API', url: 'https://ai.google.dev/gemini-api/docs/pricing', release: '2025-06', freeTier: 'API 有免费额度'
   },
   {
-    id: 'gemini-3.5-ultra', name: 'Gemini 3.5 Ultra', vendor: 'Google', country: 'US', tier: 5,
+    id: 'gemini-3.5-ultra', name: 'Gemini 3.5 Ultra', vendor: 'Google', country: 'US', tier: 4,
     priceIn: 42.6, priceOut: 340.8, priceConf: 'est', priceNote: '按 $6 / $48 推算；Google 家族最高档',
     ctx: 1048576, maxOut: 65536, speed: 5, open: false,
     modalities: ['text', 'image', 'audio', 'video'],
@@ -187,7 +187,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'Gemini API', url: 'https://ai.google.dev/gemini-api/docs/pricing', release: '2026-10', freeTier: '无免费额度'
   },
   {
-    id: 'gemini-3.5-thinking', name: 'Gemini 3.5 Thinking', vendor: 'Google', country: 'US', tier: 5,
+    id: 'gemini-3.5-thinking', name: 'Gemini 3.5 Thinking', vendor: 'Google', country: 'US', tier: 4,
     priceIn: 28.4, priceOut: 227, priceConf: 'est', priceNote: '按 $4 / $32 推算；Gemini 3.5 的推理变体',
     ctx: 1048576, maxOut: 65536, speed: 5.6, open: false,
     modalities: ['text', 'image', 'audio', 'video'],
@@ -232,8 +232,8 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'Anthropic Messages / Bedrock / Vertex', url: 'https://www.anthropic.com/pricing', release: '2025-02', freeTier: '无免费额度'
   },
   {
-    id: 'claude-sonnet-5', name: 'Claude Sonnet 5', vendor: 'Anthropic', country: 'US', tier: 5,
-    priceIn: 22.6, priceOut: 113, priceConf: 'est', priceNote: '按 $3 / $16 推算；Anthropic 当前主力档',
+    id: 'claude-sonnet-5', name: 'Claude Sonnet 5', vendor: 'Anthropic', country: 'US', tier: 4,
+    priceIn: 14.2, priceOut: 71, priceConf: 'ref', priceNote: '按 $2 / $10 折算，来源为聚合定价页，以 Anthropic 官网为准',
     ctx: 400000, maxOut: 128000, speed: 6.8, open: false,
     modalities: ['text', 'image', 'file'],
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'claude-sonnet-5',

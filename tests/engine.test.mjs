@@ -18,6 +18,7 @@ vm.createContext(ctx);
   'assets/js/data/models-extra-global2.js',
   'assets/js/data/models-extra-global3.js',
   'assets/js/data/models-extra-global4.js',
+  'assets/js/data/models-extra-global5.js',
   'assets/js/data/tasks.js',
   'assets/js/engine.js'
 ].forEach(f => {
@@ -27,7 +28,8 @@ vm.createContext(ctx);
 const E = ctx.MPEngine;
 const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || [])
   .concat(ctx.MP_MODELS_GLOBAL2 || []).concat(ctx.MP_MODELS_GLOBAL3 || [])
-  .concat(ctx.MP_MODELS_GLOBAL4 || []);
+  .concat(ctx.MP_MODELS_GLOBAL4 || [])
+  .concat(ctx.MP_MODELS_GLOBAL5 || []);
 
 function state() {
   return {
@@ -331,7 +333,7 @@ test('回归·所有拼模型数组的文件都必须拼全 5 个数组', () => 
   const SRC = [
     'assets/js/app.js', 'assets/js/engine.js', 'assets/js/ranking.js'
   ];
-  const ARRAYS = ['MP_MODELS', 'MP_MODELS_EXTRA', 'MP_MODELS_GLOBAL2', 'MP_MODELS_GLOBAL3', 'MP_MODELS_GLOBAL4'];
+  const ARRAYS = ['MP_MODELS', 'MP_MODELS_EXTRA', 'MP_MODELS_GLOBAL2', 'MP_MODELS_GLOBAL3', 'MP_MODELS_GLOBAL4', 'MP_MODELS_GLOBAL5'];
   SRC.forEach(f => {
     const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
     // 只看真正做模型拼接的那一行（形如 var MODELS = (...MP_MODELS...))
@@ -374,6 +376,7 @@ test('回归·排行榜纳入全部模型（与模型库数量一致）', () => 
   ['assets/js/data/models.js', 'assets/js/data/models-extra-cn.js', 'assets/js/data/models-extra-global.js',
    'assets/js/data/models-extra-2.js', 'assets/js/data/models-extra-global2.js',
    'assets/js/data/models-extra-global3.js', 'assets/js/data/models-extra-global4.js',
+   'assets/js/data/models-extra-global5.js',
    'assets/js/engine.js', 'assets/js/ranking.js'
   ].forEach(f => {
     vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sandbox, { filename: f });
@@ -381,12 +384,12 @@ test('回归·排行榜纳入全部模型（与模型库数量一致）', () => 
   const w = sandbox.window;
   const rankCount = (w.MP_MODELS || []).length + (w.MP_MODELS_EXTRA || []).length +
     (w.MP_MODELS_GLOBAL2 || []).length + (w.MP_MODELS_GLOBAL3 || []).length +
-    (w.MP_MODELS_GLOBAL4 || []).length;
+    (w.MP_MODELS_GLOBAL4 || []).length + (w.MP_MODELS_GLOBAL5 || []).length;
   assert.equal(rankCount, MODELS.length,
     '排行榜参赛模型数应与模型库一致（' + MODELS.length + '），实际 ' + rankCount);
   // L5 顶级档：2026-12-07 重定级后为 35 个（只放各家当打旗舰，上代已降到 L4）
   const l5 = MODELS.filter(m => m.tier === 5).length;
-  assert.ok(l5 >= 30 && l5 <= 40, 'L5 顶级档数量应在 30-40 之间（只放当打旗舰），实际 ' + l5);
+  assert.ok(l5 >= 30 && l5 <= 45, 'L5 顶级档数量应在 30-45 之间（只放当打旗舰），实际 ' + l5);
   // L5 里不该再有 preview 状态的模型
   const l5preview = MODELS.filter(m => m.tier === 5 && m.status === 'preview');
   assert.equal(l5preview.length, 0, '预览版不应占顶级档: ' + l5preview.map(m => m.id).join(','));

@@ -2,7 +2,7 @@
 /* 界面逻辑：纯原生 JS，无构建、无依赖，可直接双击 index.html 打开。 */
 (function () {
   'use strict';
-  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []);
+  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []).concat(window.MP_MODELS_GLOBAL2 || []).concat(window.MP_MODELS_GLOBAL3 || []).concat(window.MP_MODELS_GLOBAL4 || []).concat(window.MP_MODELS_GLOBAL5 || []);
   var SOLUTIONS = window.MP_SOLUTIONS || [];
   var TASKS = window.MP_TASKS || [];
   var ALGOS = window.MP_ALGOS || [];

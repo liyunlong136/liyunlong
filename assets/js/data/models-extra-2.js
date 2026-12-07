@@ -133,7 +133,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'spark-x1-mini', regionAvailability: '国内直连可用',
   },
   {
-    id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 106, priceOut: 426, priceConf: 'est', priceNote: '按 $15 / $60 推算；以 OpenAI 官网为准',
     ctx: 1000000, maxOut: 128000, speed: 3.8, open: false, modalities: ['text', 'image'],
     dims: { reasoning: 10, coding: 9.9, writing: 9.4, chinese: 8.4, longctx: 9.8, vision: 9.2, speed: 3.8, value: 3.0, agent: 10, math: 10 },
@@ -145,7 +145,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-5.5-pro', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'gpt-5.5-codex', name: 'GPT-5.5 Codex', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'gpt-5.5-codex', name: 'GPT-5.5 Codex', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 35.5, priceOut: 213, priceConf: 'est', priceNote: '按 GPT-5.5 同价推算，代码专用',
     ctx: 1000000, maxOut: 128000, speed: 4.5, open: false, modalities: ['text', 'image'],
     dims: { reasoning: 9.6, coding: 10, writing: 8.6, chinese: 8.0, longctx: 9.4, vision: 8.8, speed: 4.5, value: 3.5, agent: 9.8, math: 9.4 },
@@ -157,7 +157,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-5.5-codex', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'o5-pro', name: 'o5 Pro', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'o5-pro', name: 'o5 Pro', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 71, priceOut: 284, priceConf: 'est', priceNote: '按 $10 / $40 推算',
     ctx: 400000, maxOut: 128000, speed: 3.2, open: false, modalities: ['text', 'image'],
     dims: { reasoning: 9.9, coding: 9.4, writing: 9.0, chinese: 8.0, longctx: 9.4, vision: 8.8, speed: 3.2, value: 3.2, agent: 9.6, math: 10 },

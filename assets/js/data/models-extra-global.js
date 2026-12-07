@@ -17,7 +17,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-5.5-nano', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'o5', name: 'o5', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'o5', name: 'o5', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 14, priceOut: 74, priceConf: 'est', priceNote: '按 $2 / $10 推算；推理 token 另计，实际账单常高于标价',
     ctx: 400000, maxOut: 128000, speed: 4.2, open: false,
     modalities: ['text', 'image', 'file'],

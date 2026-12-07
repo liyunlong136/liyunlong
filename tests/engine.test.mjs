@@ -319,3 +319,72 @@ test('回归·sitemap 无重复 URL', () => {
     [...locs].filter((v, i) => locs.indexOf(v) !== i).join(', '));
   assert.ok(locs.length >= 340, 'sitemap 条目过少：' + locs.length);
 });
+
+/* ===== 2026-12-07 排行榜漏模型回归 =====
+   起因：ranking.js 只拼了 MP_MODELS + MP_MODELS_EXTRA（124 个），
+   漏掉 GLOBAL2 / GLOBAL3 / GLOBAL4（62 个，其中 28 个是 L5 顶级档），
+   导致首页总榜和分榜是在残缺池子里排的 —— GPT-5、o3/o4、Gemini 3.5 Ultra、
+   Claude Sonnet 5、Grok 4、Mistral Large 4 等旗舰连参赛资格都没有。
+   这条测试扫所有会拼模型数组的源码文件，防止再出现「某个文件漏拼一个数组」。 */
+
+test('回归·所有拼模型数组的文件都必须拼全 5 个数组', () => {
+  const SRC = [
+    'assets/js/app.js', 'assets/js/engine.js', 'assets/js/ranking.js'
+  ];
+  const ARRAYS = ['MP_MODELS', 'MP_MODELS_EXTRA', 'MP_MODELS_GLOBAL2', 'MP_MODELS_GLOBAL3', 'MP_MODELS_GLOBAL4'];
+  SRC.forEach(f => {
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    // 只看真正做模型拼接的那一行（形如 var MODELS = (...MP_MODELS...))
+    const lines = src.split(/\r?\n/).filter(l => /var\s+MODELS\s*=/.test(l) || /\.concat\(window\.MP_MODELS/.test(l));
+    assert.ok(lines.length > 0, f + ' 里找不到模型数组拼接');
+    const joined = lines.join('\n');
+    ARRAYS.forEach(a => {
+      assert.ok(joined.includes(a), f + ' 的模型数组漏拼了 ' + a);
+    });
+  });
+});
+
+test('回归·排行榜纳入全部模型（与模型库数量一致）', () => {
+  // 直接在 ranking.js 的沙箱里加载一遍，统计它自己认为有多少模型
+  // ranking.js 里会摸 document（取元素、绑事件），给个最小 DOM stub 即可
+  const noop = function () { return noop; };
+  const fakeEl = {
+    innerHTML: '', textContent: '', value: '', className: '', hidden: false,
+    style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    querySelector: () => null, querySelectorAll: () => [],
+    addEventListener: noop, removeEventListener: noop, appendChild: noop, remove: noop, setAttribute: noop, getAttribute: () => null
+  };
+  const sandbox = {
+    window: {},
+    console,
+    document: {
+      getElementById: () => fakeEl,
+      querySelector: () => fakeEl,
+      querySelectorAll: () => [],
+      createElement: () => fakeEl,
+      addEventListener: noop, body: fakeEl
+    },
+    localStorage: { getItem: () => null, setItem: noop },
+    fetch: () => Promise.reject(new Error('offline')),
+    setTimeout, clearTimeout
+  };
+  sandbox.globalThis = sandbox.window;
+  sandbox.window.document = sandbox.document;
+  vm.createContext(sandbox);
+  ['assets/js/data/models.js', 'assets/js/data/models-extra-cn.js', 'assets/js/data/models-extra-global.js',
+   'assets/js/data/models-extra-2.js', 'assets/js/data/models-extra-global2.js',
+   'assets/js/data/models-extra-global3.js', 'assets/js/data/models-extra-global4.js',
+   'assets/js/engine.js', 'assets/js/ranking.js'
+  ].forEach(f => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sandbox, { filename: f });
+  });
+  const w = sandbox.window;
+  const rankCount = (w.MP_MODELS || []).length + (w.MP_MODELS_EXTRA || []).length +
+    (w.MP_MODELS_GLOBAL2 || []).length + (w.MP_MODELS_GLOBAL3 || []).length +
+    (w.MP_MODELS_GLOBAL4 || []).length;
+  assert.equal(rankCount, MODELS.length,
+    '排行榜参赛模型数应与模型库一致（' + MODELS.length + '），实际 ' + rankCount);
+  // L5 旗舰必须全部参赛
+  const l5 = MODELS.filter(m => m.tier === 5).length;
+  assert.ok(l5 >= 40, 'L5 顶级档数量异常：' + l5);
+});

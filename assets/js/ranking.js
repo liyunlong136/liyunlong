@@ -1,6 +1,15 @@
 /* 首页排行榜：总榜 + 分榜；只按能力分排序。评分仅本机，不参与总榜。 */
 (function () {
-  var MODELS = (window.MP_MODELS || []).concat(window.MP_MODELS_EXTRA || []);
+  /* 这里必须拼全 5 个数组，和 app.js / engine.js 完全一致。
+     之前只拼了 MP_MODELS + MP_MODELS_EXTRA（124 个），
+     漏掉 GLOBAL2 / GLOBAL3 / GLOBAL4（62 个），其中 28 个是 L5 顶级档 ——
+     结果首页总榜和分榜是在残缺池子里排的，GPT-5、o3/o4、Gemini 3.5 Ultra、
+     Claude Sonnet 5、Grok 4、Mistral Large 4 等旗舰连参赛资格都没有。 */
+  var MODELS = (window.MP_MODELS || [])
+    .concat(window.MP_MODELS_EXTRA || [])
+    .concat(window.MP_MODELS_GLOBAL2 || [])
+    .concat(window.MP_MODELS_GLOBAL3 || [])
+    .concat(window.MP_MODELS_GLOBAL4 || []);
   var E = window.MPEngine;
   var CFG = window.MP_SUPABASE || {};
   var state = { dim: 'all', ratings: {}, votes: 0, source: 'none', loading: false };

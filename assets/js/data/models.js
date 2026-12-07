@@ -1,8 +1,9 @@
-/* 模型库数据 —— 价格为「元 / 百万 tokens」，快照 2026-11-05。
+/* 模型库数据 —— 价格为「元 / 百万 tokens」，快照 2026-12-07。
    priceConf: official=官网可查, ref=渠道/聚合站, est=按同级推算（仅供比较）
-   能力分 dims 为 0-10 的相对分，用于推荐排序，不是 benchmark 绝对值。 */
+   能力分 dims 为 0-10 的相对分，用于推荐排序，不是 benchmark 绝对值。
+   dataDate 是「模型与能力数据」的快照日；价格核验日另计（见 prices.json 的 updatedAt）。 */
 window.MP_META = {
-  dataDate: '2026-11-05',
+  dataDate: '2026-12-07',
   fx: 7.1,
   tierLabels: { 1: 'L1 免费/试用', 2: 'L2 轻量', 3: 'L3 主力', 4: 'L4 旗舰', 5: 'L5 顶级' },
   dims: {
@@ -702,7 +703,7 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-5.5-mini', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'gpt-5.1', name: 'GPT-5.1', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'gpt-5.1', name: 'GPT-5.1', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 18, priceOut: 106, priceConf: 'est', priceNote: '按 $2.5 / $15 推算；上一代旗舰',
     ctx: 400000, maxOut: 128000, speed: 6.0, open: false,
     modalities: ['text', 'image'],
@@ -730,7 +731,7 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gemini-3.5-flash-lite', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'gemini-3-pro', name: 'Gemini 3 Pro', vendor: 'Google', country: 'US', tier: 5,
+    id: 'gemini-3-pro', name: 'Gemini 3 Pro', vendor: 'Google', country: 'US', tier: 4,
     priceIn: 25, priceOut: 150, priceConf: 'est', priceNote: '按 $3.5 / $21 推算；上一代旗舰',
     ctx: 1000000, maxOut: 65536, speed: 6.6, open: false,
     modalities: ['text', 'image', 'audio', 'video'],

@@ -87,8 +87,19 @@
     if (dim === 'open') return !!m.open;
     return true;
   }
+  /* 档位权重：把「是不是当打旗舰」计入排名。
+     起因：十维能力分在高端档压缩得很厉害（L5 与 L4 的 reasoning 只差 0.4），
+     只按 dims 排序时，上代旗舰（o3/o4/GPT-5/Claude Opus 4.5）和当打旗舰几乎同分，
+     榜单看起来全是老款。档位权重让「同厂已有更新款」的老型号自然往后排，
+     又不至于把同档内的真实差距抹平（权重只占 12%）。 */
+  var TIER_W = [0, 0.4, 1.0, 1.7, 2.4, 3.0];
   function scoreOf(m, dim) {
-    return baseScore(m, dim);
+    var s = baseScore(m, dim);
+    // 特定分榜本来就在比某一类属性（性价比榜看价格、开源榜看权重），
+    // 这类榜单再加档位权重会误导，所以不加。
+    if (dim === 'value' || dim === 'free' || dim === 'l2' || dim === 'open') return s;
+    var t = TIER_W[m.tier] != null ? TIER_W[m.tier] : 0;
+    return s + t * 0.4;
   }
   function rank(dim, n) {
     return MODELS.filter(function (m) { return fits(m, dim); })

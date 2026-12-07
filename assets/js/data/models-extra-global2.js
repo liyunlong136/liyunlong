@@ -7,7 +7,7 @@
    license / params / status / apiModelId / regionAvailability 为新增字段 */
 window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
   {
-    id: 'grok-4', name: 'Grok 4', vendor: 'xAI', country: 'US', tier: 5,
+    id: 'grok-4', name: 'Grok 4', vendor: 'xAI', country: 'US', tier: 4,
     priceIn: 22.6, priceOut: 113, priceConf: 'ref', priceNote: '按 $3 / $15 折算；xAI 官方价以控制台为准',
     ctx: 256000, maxOut: 64000, speed: 7, open: false,
     modalities: ['text', 'image'],
@@ -22,7 +22,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'xAI API', url: 'https://x.ai/api', release: '2025-07', freeTier: '无免费额度'
   },
   {
-    id: 'grok-4-heavy', name: 'Grok 4 Heavy', vendor: 'xAI', country: 'US', tier: 5,
+    id: 'grok-4-heavy', name: 'Grok 4 Heavy', vendor: 'xAI', country: 'US', tier: 4,
     priceIn: 90.4, priceOut: 452, priceConf: 'ref', priceNote: '按 $12 / $60 折算；多智能体高配档，价格为同系列最高',
     ctx: 256000, maxOut: 64000, speed: 4.6, open: false,
     modalities: ['text', 'image'],
@@ -37,7 +37,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'xAI API', url: 'https://x.ai/api', release: '2025-07', freeTier: '无免费额度'
   },
   {
-    id: 'o3', name: 'o3', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'o3', name: 'o3', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 142, priceOut: 568, priceConf: 'ref', priceNote: '按 $20 / $80 折算；推理型旗舰，思考 token 另计',
     ctx: 200000, maxOut: 100000, speed: 4.2, open: false,
     modalities: ['text', 'image'],
@@ -52,7 +52,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'OpenAI Responses', url: 'https://platform.openai.com/docs/pricing', release: '2025-04', freeTier: '无免费额度'
   },
   {
-    id: 'o3-pro', name: 'o3 Pro', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'o3-pro', name: 'o3 Pro', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 1136, priceOut: 4544, priceConf: 'ref', priceNote: '按 $160 / $640 折算；o3 家族最高配，仅推荐给最关键任务',
     ctx: 200000, maxOut: 100000, speed: 3, open: false,
     modalities: ['text', 'image'],
@@ -82,7 +82,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'OpenAI Responses', url: 'https://platform.openai.com/docs/pricing', release: '2025-01', freeTier: '无免费额度'
   },
   {
-    id: 'o4', name: 'o4', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'o4', name: 'o4', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 71, priceOut: 284, priceConf: 'ref', priceNote: '按 $10 / $40 折算；推理 + 工具调用一体化',
     ctx: 200000, maxOut: 100000, speed: 5, open: false,
     modalities: ['text', 'image'],
@@ -97,7 +97,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'OpenAI Responses', url: 'https://platform.openai.com/docs/pricing', release: '2025-04', freeTier: '无免费额度'
   },
   {
-    id: 'gpt-5', name: 'GPT-5', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'gpt-5', name: 'GPT-5', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 14.2, priceOut: 113, priceConf: 'ref', priceNote: '按 $2 / $16 折算；上一代通用旗舰，很多存量项目仍在用',
     ctx: 400000, maxOut: 128000, speed: 6, open: false,
     modalities: ['text', 'image', 'audio'],
@@ -112,7 +112,7 @@ window.MP_MODELS_GLOBAL2 = (window.MP_MODELS_GLOBAL2 || []).concat([
     api: 'OpenAI Responses / Chat Completions', url: 'https://platform.openai.com/docs/pricing', release: '2025-08', freeTier: '无免费额度'
   },
   {
-    id: 'gpt-5-thinking', name: 'GPT-5 Thinking', vendor: 'OpenAI', country: 'US', tier: 5,
+    id: 'gpt-5-thinking', name: 'GPT-5 Thinking', vendor: 'OpenAI', country: 'US', tier: 4,
     priceIn: 28.4, priceOut: 227, priceConf: 'ref', priceNote: '按 $4 / $32 折算；GPT-5 家族的推理变体',
     ctx: 400000, maxOut: 128000, speed: 5, open: false,
     modalities: ['text', 'image'],

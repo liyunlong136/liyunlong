@@ -59,7 +59,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-4.1', regionAvailability: '需海外账号/信用卡，国内直连困难',
   },
   {
-    id: 'claude-opus-4.5', name: 'Claude Opus 4.5', vendor: 'Anthropic', country: 'US', tier: 5,
+    id: 'claude-opus-4.5', name: 'Claude Opus 4.5', vendor: 'Anthropic', country: 'US', tier: 4,
     priceIn: 36, priceOut: 180, priceConf: 'est', priceNote: '按 $5 / $25 推算；以 Anthropic 官网为准，缓存读写另计',
     ctx: 200000, maxOut: 64000, speed: 5.6, open: false,
     modalities: ['text', 'image', 'file'],

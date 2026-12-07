@@ -31,7 +31,7 @@ window.MP_MODELS_GLOBAL3 = (window.MP_MODELS_GLOBAL3 || []).concat([
     api: '自托管 / vLLM / 各大云', url: 'https://www.llama.com', release: '2025-04', freeTier: '权重免费'
   },
   {
-    id: 'gemini-3-ultra-preview', name: 'Gemini 3 Ultra (Preview)', vendor: 'Google', country: 'US', tier: 5,
+    id: 'gemini-3-ultra-preview', name: 'Gemini 3 Ultra (Preview)', vendor: 'Google', country: 'US', tier: 4,
     priceIn: 56.8, priceOut: 454.4, priceConf: 'est', priceNote: '按 $8 / $64 推算；预览期价格可能变动',
     ctx: 1048576, maxOut: 65536, speed: 4.4, open: false,
     modalities: ['text', 'image', 'audio', 'video'],

@@ -391,7 +391,7 @@ test('回归·排行榜纳入全部模型（与模型库数量一致）', () => 
     (w.MP_MODELS_GLOBAL6 || []).length;
   assert.equal(rankCount, MODELS.length,
     '排行榜参赛模型数应与模型库一致（' + MODELS.length + '），实际 ' + rankCount);
-  // L5 顶级档：2026-12-07 重定级后为 35 个（只放各家当打旗舰，上代已降到 L4）
+  // L5 顶级档：2026-12-07 重定级后为 39 个（只放各家当打旗舰，上代已降到 L4）
   const l5 = MODELS.filter(m => m.tier === 5).length;
   assert.ok(l5 >= 30 && l5 <= 45, 'L5 顶级档数量应在 30-45 之间（只放当打旗舰），实际 ' + l5);
   // L5 里不该再有 preview 状态的模型

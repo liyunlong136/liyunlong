@@ -100,7 +100,33 @@ const PAIRS = [
   ['hunyuan-turbos', 'glm-5.3-flash'],
   ['step-3', 'minimax-m2.5'],
   ['mistral-small-3', 'phi-4'],
-  ['grok-5', 'gpt-5.5']
+  ['grok-5', 'gpt-5.5'],
+
+  // ── 12-08 补录：新旗舰之间的主力对比（此前 51 组全是旧型号，头部新旗舰互相无入口）
+  // 选取原则：同价格带 + 不同厂商 + 决策场景真实存在（「旗舰 vs 旗舰」比「同厂高低配」更有横向价值）
+  //   顶级档同价带（¥56.8/¥284 一档）
+  ['gpt-6.2-astra', 'claude-fable-5.2'],
+  ['gpt-6.2-astra', 'claude-mythos-5.2'],
+  ['claude-opus-5.5', 'gemini-4-carbon'],
+  ['claude-opus-5.5', 'muse-wonder'],
+  ['gemini-4-carbon', 'muse-wonder'],
+  // 次旗舰同价带（¥14.2/¥71 一档）
+  ['gpt-6.2-sol', 'claude-sonnet-5.5'],
+  // 主力档同价带（¥10/¥30 一档）
+  ['qwen4-max', 'glm-5.4'],
+  ['qwen4-max', 'gpt-6.1-terra'],
+  ['glm-5.4', 'gpt-6.1-terra'],
+  // 性价比档同价带（¥0.71/¥3.55 一档）
+  ['gpt-6-luna', 'claude-haiku-5.5'],
+  ['gpt-6-luna', 'muse-ember'],
+  ['deepseek-v4.1-flash', 'gpt-6-luna'],
+  // 长上下文 / 多模态差异化对比
+  ['grok-4.7', 'gemini-4-hydrogen'],
+  ['gemini-4-neon', 'sonar-pro'],
+  ['reka-core', 'reflection-beam'],
+  ['gemini-3.8-flash', 'qwen4-max'],
+  ['hunyuan-hy4', 'grok-4.3'],
+  ['gemini-4-neon', 'gemini-4-argon']
 ];
 const pairMap = {};
 PAIRS.forEach(([a, b]) => {

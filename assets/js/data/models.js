@@ -278,7 +278,7 @@ window.MP_MODELS = [
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'hunyuan-a13b', regionAvailability: '国内直连可用',
   },
   {
-    id: 'minimax-m3.1', name: 'MiniMax M3.1', vendor: 'MiniMax', country: 'CN', tier: 5,
+    id: 'minimax-m3.1', name: 'MiniMax M3.1', vendor: 'MiniMax', country: 'CN', tier: 4,
     priceIn: 2, priceOut: 8, priceConf: 'est', priceNote: '按同级推算，以 MiniMax 开放平台为准',
     ctx: 512000, maxOut: 65536, speed: 7.0, open: false,
     modalities: ['text', 'image'],
@@ -337,7 +337,7 @@ window.MP_MODELS = [
   },
   {
     id: 'claude-fable-5', name: 'Claude Fable 5', vendor: 'Anthropic', country: 'US', tier: 4,
-    priceIn: 71, priceOut: 355, priceConf: 'est', priceNote: '按 $10 / $50 推算，以 Anthropic 官网为准',
+    priceIn: 71, priceOut: 355, priceConf: 'ref', priceNote: '按 $10 / $50 折算，与 Anthropic 官方价及聚合定价页一致，以 Anthropic 官网为准',
     ctx: 1000000, maxOut: 128000, speed: 3.2, open: false,
     modalities: ['text', 'image'],
     dims: { reasoning: 10, coding: 10, writing: 9.5, chinese: 8.4, longctx: 9.2, vision: 9.0, speed: 3.2, value: 2.0, agent: 10, math: 9.8 },
@@ -788,7 +788,7 @@ window.MP_MODELS = [
   },
   {
     id: 'command-a', name: 'Command A', vendor: 'Cohere', country: 'CA', tier: 3,
-    priceIn: 17, priceOut: 70, priceConf: 'est', priceNote: '按 $2.4 / $10 推算',
+    priceIn: 17, priceOut: 70, priceConf: 'ref', priceNote: '按 $2.4 / $10 折算，与 Cohere 官方价及聚合定价页一致',
     ctx: 256000, maxOut: 32768, speed: 7.4, open: false,
     modalities: ['text'],
     dims: { reasoning: 7.6, coding: 7.2, writing: 8.0, chinese: 6.4, longctx: 7.8, vision: 5.0, speed: 7.4, value: 7.2, agent: 7.0, math: 6.8 },

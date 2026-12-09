@@ -1,6 +1,6 @@
 /* 自动生成：node tools/sync-prices.mjs --apply */
 window.MP_PRICES = {
-  "updatedAt": "2026-12-06T06:41:07.423Z",
+  "updatedAt": "2026-12-09T13:13:38.222Z",
   "fx": 7.1,
   "entries": {
     "glm-5.3": {
@@ -144,7 +144,7 @@ window.MP_PRICES = {
       "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
       "ok": true,
       "count": 7,
-      "fetchedAt": "2026-12-06T06:41:05.832Z"
+      "fetchedAt": "2026-12-09T13:13:36.473Z"
     },
     {
       "id": "volc",
@@ -152,7 +152,7 @@ window.MP_PRICES = {
       "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md",
       "ok": true,
       "count": 10,
-      "fetchedAt": "2026-12-06T06:41:06.289Z"
+      "fetchedAt": "2026-12-09T13:13:37.002Z"
     },
     {
       "id": "deepseek",
@@ -160,7 +160,7 @@ window.MP_PRICES = {
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "ok": true,
       "count": 2,
-      "fetchedAt": "2026-12-06T06:41:06.860Z"
+      "fetchedAt": "2026-12-09T13:13:37.700Z"
     },
     {
       "id": "hunyuan",
@@ -168,7 +168,7 @@ window.MP_PRICES = {
       "url": "https://cloud.tencent.com/document/product/1729/97731",
       "ok": true,
       "count": 1,
-      "fetchedAt": "2026-12-06T06:41:07.423Z"
+      "fetchedAt": "2026-12-09T13:13:38.222Z"
     }
   ]
 };

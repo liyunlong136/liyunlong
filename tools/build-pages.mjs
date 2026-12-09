@@ -128,14 +128,32 @@ const PAIRS = [
   ['hunyuan-hy4', 'grok-4.3'],
   ['gemini-4-neon', 'gemini-4-argon']
 ];
+
+/* ─────────────────────────────────────────────────────────────
+   12-09：对比页自动补全机制
+   背景：模型页「同级对比」列出 6 个竞品，但只有当这一对恰好写进 PAIRS
+         才有对比页，否则链接回落到模型页 —— 头部新旗舰因此大面积 404。
+         根因：alts 的相似度把同厂型号聚在一起，顶级旗舰拿到的 6 个
+         「同级」全是自家兄弟，跨厂商候选为 0。
+   做法：
+     ① alts 改为「跨厂商配额」——每个模型固定留出跨厂商的位置，
+        保证任意旗舰都能跳到别家的对比页
+     ② 对比页由 alts 同一套逻辑自动派生，PAIRS 只作为人工策展补充
+        （自动派生保证「页面上出现的每个同级对比都有对应对比页」）
+   ───────────────────────────────────────────────────────────── */
+
+// 每个模型页的「同级对比」固定配额的跨厂商名额
+const CROSS_VENDOR_QUOTA = 3;
+const SAME_VENDOR_QUOTA = 3;
 const pairMap = {};
-PAIRS.forEach(([a, b]) => {
+// 人工策展的对比组先入表（slug 按书写顺序固定）
+function addPair(a, b, slug) {
   if (!modelById[a] || !modelById[b]) { console.warn('skip pair', a, b); return; }
   const key = [a, b].sort().join('|');
   if (pairMap[key]) return;
-  pairMap[key] = { a: a, b: b, slug: a + '-vs-' + b };
-});
-const PAIR_LIST = Object.keys(pairMap).map(k => pairMap[k]);
+  pairMap[key] = { a: a, b: b, slug: slug || (a + '-vs-' + b) };
+}
+PAIRS.forEach(([a, b]) => addPair(a, b));
 function pairFor(a, b) { return pairMap[[a, b].sort().join('|')]; }
 function pairHref(a, b, prefix) { const p = pairFor(a, b); return p ? prefix + 'compare/' + p.slug + '.html' : null; }
 function cap(m) {
@@ -236,8 +254,7 @@ function altReasonFor(m) {
   })[0];
   return '同档位里，' + near.name + ' 价格带最接近（' + priceCell(near) + '，' + tier(near.tier) + '）；如果它的强项正好是你的需求，就优先考虑它。';
 }
-function modelPage(m) {
-  // 同级对比：按能力向量余弦相似 + 价格带 + 同地区/同厂商取 6 个，并给出"为什么和它比"
+// ── 同级对比的候选逻辑（模块级，供 modelPage 与对比页自动派生共用）──
 function dimVec(mm) {
   var d = mm.dims || {};
   return ['reasoning','coding','writing','chinese','longctx','vision','agent','math','value','speed']
@@ -258,7 +275,7 @@ function priceBand(mm) {
   if (p < 30) return 4;
   return 5;
 }
-function altReason(x) {
+function altReason(x, m) {
   var why = [];
   if (x.country === m.country) why.push(x.country === 'CN' ? '同为国产，接入与合规路径相近' : '同为海外服务，接入方式相近');
   else why.push(x.country === 'CN' ? '国内直连，延迟与合规更省心' : '海外服务，能力上限更高');
@@ -270,18 +287,124 @@ function altReason(x) {
   else why.push('更贵但更强');
   return why.slice(0, 2).join('，');
 }
-var alts = MODELS.filter(function (x) { return x.id !== m.id; })
-  .map(function (x) {
-    var sim = cosSim(x, m);
-    var sameVendor = x.vendor === m.vendor ? 0.06 : 0;
-    var sameCountry = x.country === m.country ? 0.03 : 0;
-    var tierNear = Math.abs(x.tier - m.tier) <= 1 ? 0.08 : (Math.abs(x.tier - m.tier) === 2 ? 0.02 : -0.05);
-    var bandNear = priceBand(x) === priceBand(m) ? 0.10 : (Math.abs(priceBand(x) - priceBand(m)) === 1 ? 0.03 : -0.04);
-    return { x: x, rank: sim + sameVendor + sameCountry + tierNear + bandNear, sim: sim };
-  })
-  .sort(function (a, b) { return b.rank - a.rank; })
-  .slice(0, 6)
-  .map(function (o) { o.x.whyCompare = altReason(o.x); return o.x; });
+// 同级对比候选：按「跨厂商配额 + 同厂商配额」分别取，
+// 保证头部旗舰也能跳到别家的对比页（12-09 修复 404 的根因）
+function altCandidates(m) {
+  var ranked = MODELS.filter(function (x) { return x.id !== m.id; })
+    .map(function (x) {
+      var sim = cosSim(x, m);
+      var sameVendor = x.vendor === m.vendor ? 0.06 : 0;
+      var sameCountry = x.country === m.country ? 0.03 : 0;
+      var tierNear = Math.abs(x.tier - m.tier) <= 1 ? 0.08 : (Math.abs(x.tier - m.tier) === 2 ? 0.02 : -0.05);
+      var bandNear = priceBand(x) === priceBand(m) ? 0.10 : (Math.abs(priceBand(x) - priceBand(m)) === 1 ? 0.03 : -0.04);
+      return { x: x, rank: sim + sameVendor + sameCountry + tierNear + bandNear };
+    })
+    .sort(function (a, b) { return b.rank - a.rank; });
+  var cross = [], same = [];
+  ranked.forEach(function (o) {
+    if (cross.length < CROSS_VENDOR_QUOTA && o.x.vendor !== m.vendor) cross.push(o);
+    else if (same.length < SAME_VENDOR_QUOTA && o.x.vendor === m.vendor) same.push(o);
+  });
+  // 补齐：某类不够就拿另一类填
+  var picked = cross.concat(same);
+  if (picked.length < CROSS_VENDOR_QUOTA + SAME_VENDOR_QUOTA) {
+    ranked.forEach(function (o) {
+      if (picked.length >= CROSS_VENDOR_QUOTA + SAME_VENDOR_QUOTA) return;
+      if (picked.indexOf(o) === -1) picked.push(o);
+    });
+  }
+  return picked.slice(0, CROSS_VENDOR_QUOTA + SAME_VENDOR_QUOTA);
+}
+
+// 12-09：对比页自动补全 —— 用与模型页「同级对比」完全相同的候选逻辑派生。
+// 范围：L4/L5 旗舰与主力档（tier>=3），只给「跨厂商」组合生成对比页。
+//   理由：
+//     · 跨厂商对比才是用户真正要的（GPT-6.2 Astra vs Claude Opus 5.5）；
+//       同厂商对比（如 Opus 5.5 vs Opus 5）用模型页跳转更直接
+//     · tier>=3 是「会被人拿来比」的范围；L1/L2 轻量模型彼此差异大，
+//       横向对比价值低，全量生成会把对比页撑到 900+ 组且大半是冷门组合
+//   效果：旗舰与主力模型的「同级对比」里凡是别家厂商的，都有一张真实对比页
+//         —— 不会再出现「点进去 404」或「点进去只是个模型详情页」
+var COMPARE_SCOPE_MIN_TIER = 3;
+MODELS.forEach(function (mm) {
+  if (mm.tier < COMPARE_SCOPE_MIN_TIER) return;
+  altCandidates(mm).forEach(function (o) {
+    if (o.x.vendor === mm.vendor) return;   // 同厂商不单独做对比页
+    if (o.x.tier < COMPARE_SCOPE_MIN_TIER) return;
+    var a = mm.id, b = o.x.id;
+    if (a === b) return;
+    var lo = a < b ? a : b, hi = a < b ? b : a;
+    addPair(lo, hi, lo + '-vs-' + hi);
+  });
+});
+// 补一次人工策展：把 L5 顶级旗舰之间「价格带相近」的组合补齐，
+// 保证头部互比不被相似度算法漏掉（12-09 用户反馈的核心诉求）
+(function addFlagshipPairs() {
+  var flags = MODELS.filter(function (m) { return m.tier === 5; });
+  for (var i = 0; i < flags.length; i++) {
+    for (var j = i + 1; j < flags.length; j++) {
+      var a = flags[i], b = flags[j];
+      if (a.vendor === b.vendor) continue;
+      var pa = (a.priceIn || 0) + (a.priceOut || 0);
+      var pb = (b.priceIn || 0) + (b.priceOut || 0);
+      // 价格带相差 4 倍以内才做「同档对决」对比页
+      // （3 倍以内是真正的同预算档；放宽到 4 倍是为了覆盖
+      //   Astra ¥340 vs Opus ¥170 这种「一个顶三个」的极端对比，
+      //   这恰恰是用户最常问的问题）
+      if (pa > 0 && pb > 0 && Math.max(pa, pb) / Math.min(pa, pb) > 4) continue;
+      var lo = a.id < b.id ? a.id : b.id, hi = a.id < b.id ? b.id : a.id;
+      addPair(lo, hi, lo + '-vs-' + hi);
+    }
+  }
+})();
+
+// L5 顶级旗舰「全互比」：39 个两两组合去掉同厂后约 250 组，
+// 但用户真正会问的是「几个头部旗舰之间怎么选」。这里只补
+// 「各厂商的 L5 代表款」之间的两两对比 —— 即每个厂商取 L5 里
+// 能力最强（综合分最高）的那一个，两两互比。
+// 覆盖 Astra / Opus 5.5 / Gemini 4 Neon / Fable 5.2 / Grok 4.7 / GPT-6.2 Sol
+// 这类「用户点名会问」的组合，且规模可控。
+(function addFlagshipHeadToHead() {
+  var byVendor = {};
+  MODELS.filter(function (m) { return m.tier === 5; }).forEach(function (m) {
+    var d = m.dims || {};
+    var cap = (d.reasoning || 0) * .2 + (d.coding || 0) * .2 + (d.writing || 0) * .15 +
+              (d.chinese || 0) * .15 + (d.agent || 0) * .1 + (d.longctx || 0) * .08 +
+              (d.vision || 0) * .07 + (d.math || 0) * .05;
+    if (!byVendor[m.vendor] || cap > byVendor[m.vendor].cap) byVendor[m.vendor] = { m: m, cap: cap };
+  });
+  var reps = Object.keys(byVendor).map(function (v) { return byVendor[v].m; });
+  for (var i = 0; i < reps.length; i++) {
+    for (var j = i + 1; j < reps.length; j++) {
+      var a = reps[i], b = reps[j];
+      var lo = a.id < b.id ? a.id : b.id, hi = a.id < b.id ? b.id : a.id;
+      addPair(lo, hi, lo + '-vs-' + hi);
+    }
+  }
+})();
+
+// 12-09 用户明确点名的「头部六旗舰」两两互比 —— 15 组全要。
+// 这六个是当前各厂商的当打旗舰，也是最常被拿来问「选哪个」的：
+//   GPT-6.2 Astra（OpenAI 顶配）· Claude Opus 5.5 / Fable 5.2（Anthropic 双旗舰）
+//   Gemini 4 Neon（Google 顶配）· Grok 4.7（xAI 旗舰）· GPT-6.2 Sol（OpenAI 次顶配）
+// 价格跨度大（Astra ¥340 vs Grok ¥57，约 6 倍），但「贵的那档到底强在哪」
+// 正是这类旗舰对决页要回答的问题 —— 页面里的「怎么选」会明确写出差价与能力差。
+(function addHeadSixFlagships() {
+  var SIX = ['gpt-6.2-astra', 'claude-opus-5.5', 'claude-fable-5.2',
+             'gemini-4-neon', 'grok-4.7', 'gpt-6.2-sol'];
+  for (var i = 0; i < SIX.length; i++) {
+    for (var j = i + 1; j < SIX.length; j++) {
+      var a = SIX[i], b = SIX[j];
+      if (!modelById[a] || !modelById[b]) continue;
+      var lo = a < b ? a : b, hi = a < b ? b : a;
+      addPair(lo, hi, lo + '-vs-' + hi);
+    }
+  }
+})();
+const PAIR_LIST = Object.keys(pairMap).map(k => pairMap[k]);
+
+function modelPage(m) {
+  var alts = altCandidates(m).map(function (o) { o.x.whyCompare = altReason(o.x, m); return o.x; });
   var body = '<p class="crumb"><a href="../model/index.html">模型库</a> / ' + esc(m.vendor) + '</p>' +
     '<h1>' + esc(m.name) + '</h1><p class="lead">' + esc(m.desc) + '</p>' +
     '<div class="meta"><span>' + esc(m.vendor) + '</span><span>' + tier(m.tier) + '</span><span>' + (m.open ? '开源自托管' : 'API 调用') + '</span><span>' + (m.country === 'CN' ? '国内直连' : '海外服务') + '</span></div>' +

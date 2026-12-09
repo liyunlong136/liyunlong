@@ -97,24 +97,47 @@ function parseVolc(md, entries) {
   add('glm-5.2', 'glm-5.2');
 
   var lines = md.split(/\r?\n/), on = false, seen = {}, count = 0;
+  /* 2026-12-09 修：输出价取错列
+     问题：原实现取「该行最后一个数字」当输出价。厂商表格末尾多了一列
+           「缓存存储 元/M token/小时」，值恒为 0.017，导致所有火山方舟
+           模型的输出价被写成 0.017（价格同步静默出错，线上不可见）。
+     原因：表格列 = 模型名 | 条件 | 输入(非音频) | 输入(音频) | 缓存命中(非音频)
+                | 缓存命中(音频) | 输出 | 缓存存储
+     修法：按表头定位「输出」列，取该列的值；表头认不出来时，
+           再退回「倒数第二个数字」（跳过末尾的缓存存储列）。 */
+  var OUT_COL = -1;   // 动态识别出的「输出」列下标
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].trim();
     if (line.indexOf('在线推理（常规）') >= 0) { on = true; continue; }
     if (on && /^#{1,3}\s/.test(line) && line.indexOf('在线推理') < 0) { on = false; continue; }
     if (!on || !line.startsWith('|')) continue;
     var cells = line.split('|').map(function (s) { return s.trim(); });
+    // 表头行：找「输出」所在的列下标
+    if (OUT_COL < 0 && cells.indexOf('输出') >= 0) { OUT_COL = cells.indexOf('输出'); continue; }
     var name = cells[1];
     // 「^^」是分层定价的续行（同一模型不同输入长度档位），跳过
     if (!name || name.indexOf('^^') >= 0) continue;
     var id = map[name.toLowerCase()];
     if (!id || seen[id]) continue;
-    var nums = [];
-    for (var c = 2; c < cells.length - 1; c++) {
-      var v = num(cells[c]);
-      if (v != null) nums.push(v);
+    var pIn = null, pOut = null;
+    if (OUT_COL > 0) {
+      // 输入列 = 「输入」之后、缓存命中之前的第一个数值列
+      // 简化：取 cells[2]（输入·非音频）与 OUT_COL 位置的输出价
+      pIn = num(cells[2]);
+      pOut = num(cells[OUT_COL]);
     }
-    if (nums.length < 2) continue;
-    put(entries, id, nums[0], nums[nums.length - 1], 'volc', '每日同步：火山方舟在线推理价');
+    if (pIn == null || pOut == null) {
+      // 兜底：取该行数值列的第一个与倒数第二个（跳过末尾的缓存存储列）
+      var nums = [];
+      for (var c = 2; c < cells.length - 1; c++) {
+        var v = num(cells[c]);
+        if (v != null) nums.push(v);
+      }
+      if (nums.length < 2) continue;
+      pIn = nums[0];
+      pOut = nums[nums.length - 2];
+    }
+    put(entries, id, pIn, pOut, 'volc', '每日同步：火山方舟在线推理价');
     seen[id] = 1; count++;
   }
   return count;

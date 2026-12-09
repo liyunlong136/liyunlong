@@ -60,7 +60,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
   },
   {
     id: 'claude-opus-4.5', name: 'Claude Opus 4.5', vendor: 'Anthropic', country: 'US', tier: 4,
-    priceIn: 36, priceOut: 180, priceConf: 'est', priceNote: '按 $5 / $25 推算；以 Anthropic 官网为准，缓存读写另计',
+    priceIn: 36, priceOut: 180, priceConf: 'ref', priceNote: '按 $5 / $25 折算，与 Anthropic 官方价及聚合定价页一致；以 Anthropic 官网为准，缓存读写另计',
     ctx: 200000, maxOut: 64000, speed: 5.6, open: false,
     modalities: ['text', 'image', 'file'],
     dims: { reasoning: 9.6, coding: 9.8, writing: 9.6, chinese: 8.6, longctx: 8.8, vision: 8.8, speed: 5.6, value: 5.2, agent: 9.8, math: 9.2 },
@@ -74,7 +74,7 @@ window.MP_MODELS_EXTRA = (window.MP_MODELS_EXTRA || []).concat([
   },
   {
     id: 'claude-sonnet-4.5', name: 'Claude Sonnet 4.5', vendor: 'Anthropic', country: 'US', tier: 4,
-    priceIn: 21, priceOut: 106, priceConf: 'est', priceNote: '按 $3 / $15 推算；长上下文档另有溢价',
+    priceIn: 21, priceOut: 106, priceConf: 'ref', priceNote: '按 $3 / $15 折算，与 Anthropic 官方价及聚合定价页一致；长上下文档另有溢价',
     ctx: 200000, maxOut: 64000, speed: 7.6, open: false,
     modalities: ['text', 'image', 'file'],
     dims: { reasoning: 9, coding: 9.4, writing: 9.2, chinese: 8.4, longctx: 8.6, vision: 8.6, speed: 7.6, value: 7.6, agent: 9.2, math: 8.4 },

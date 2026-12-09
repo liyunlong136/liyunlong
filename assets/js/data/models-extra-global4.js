@@ -67,7 +67,7 @@ window.MP_MODELS_GLOBAL4 = (window.MP_MODELS_GLOBAL4 || []).concat([
     api: '阿里云百炼', url: 'https://help.aliyun.com/zh/model-studio/models', release: '2026-10', freeTier: '新用户免费额度'
   },
   {
-    id: 'deepseek-v4-pro-thinking', name: 'DeepSeek V4 Pro 思考版', vendor: '深度求索', country: 'CN', tier: 5,
+    id: 'deepseek-v4-pro-thinking', name: 'DeepSeek V4 Pro 思考版', vendor: '深度求索', country: 'CN', tier: 4,
     priceIn: 8, priceOut: 32, priceConf: 'official', priceNote: 'DeepSeek 官方思考档价；空闲时段价，高峰 ×2',
     ctx: 1000000, maxOut: 384000, speed: 4.0, open: false,
     modalities: ['text'],
@@ -112,7 +112,7 @@ window.MP_MODELS_GLOBAL4 = (window.MP_MODELS_GLOBAL4 || []).concat([
     api: '火山方舟', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md', release: '2026-11', freeTier: '新用户额度'
   },
   {
-    id: 'minimax-m3.1-thinking', name: 'MiniMax M3.1 思考版', vendor: 'MiniMax', country: 'CN', tier: 5,
+    id: 'minimax-m3.1-thinking', name: 'MiniMax M3.1 思考版', vendor: 'MiniMax', country: 'CN', tier: 4,
     priceIn: 8, priceOut: 32, priceConf: 'ref', priceNote: '按 MiniMax 开放平台思考档折算价',
     ctx: 1000000, maxOut: 196608, speed: 4.6, open: false,
     modalities: ['text', 'image', 'audio', 'video'],
@@ -142,7 +142,7 @@ window.MP_MODELS_GLOBAL4 = (window.MP_MODELS_GLOBAL4 || []).concat([
     api: '百度千帆平台', url: 'https://cloud.baidu.com/product/wenxinworkshop', release: '2026-11', freeTier: '新用户额度'
   },
   {
-    id: 'hunyuan-t1-thinking', name: '腾讯混元 T1 思考版', vendor: '腾讯', country: 'CN', tier: 5,
+    id: 'hunyuan-t1-thinking', name: '腾讯混元 T1 思考版', vendor: '腾讯', country: 'CN', tier: 4,
     priceIn: 6, priceOut: 24, priceConf: 'official', priceNote: '腾讯云刊例价，思考模式输出单价更高',
     ctx: 262144, maxOut: 65536, speed: 5.0, open: false,
     modalities: ['text', 'image'],
@@ -204,7 +204,7 @@ window.MP_MODELS_GLOBAL4 = (window.MP_MODELS_GLOBAL4 || []).concat([
     api: 'AI21 API / 自托管', url: 'https://www.ai21.com', release: '2026-10', freeTier: '无免费额度'
   },
   {
-    id: 'grok-5-thinking', name: 'Grok 5 Thinking', vendor: 'xAI', country: 'US', tier: 5,
+    id: 'grok-5-thinking', name: 'Grok 5 Thinking', vendor: 'xAI', country: 'US', tier: 4,
     priceIn: 35.5, priceOut: 213, priceConf: 'est', priceNote: '按 $5 / $30 推算，思考模式输出更高，以 xAI 官网为准',
     ctx: 256000, maxOut: 131072, speed: 3.8, open: false,
     modalities: ['text', 'image'],

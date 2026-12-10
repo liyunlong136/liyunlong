@@ -1,6 +1,6 @@
 /* 自动生成：node tools/sync-prices.mjs --apply */
 window.MP_PRICES = {
-  "updatedAt": "2026-12-09T13:13:38.222Z",
+  "updatedAt": "2026-12-10T09:32:18.929Z",
   "fx": 7.1,
   "entries": {
     "glm-5.3": {
@@ -135,6 +135,27 @@ window.MP_PRICES = {
       "source": "volc",
       "conf": "official",
       "note": "每日同步：火山方舟在线推理价"
+    },
+    "minimax-m4": {
+      "priceIn": 5,
+      "priceOut": 20,
+      "source": "minimax",
+      "conf": "official",
+      "note": "每日同步：MiniMax 官方定价页（≤512k 档原价）"
+    },
+    "minimax-m3.1-flash": {
+      "priceIn": 1,
+      "priceOut": 4,
+      "source": "minimax",
+      "conf": "official",
+      "note": "每日同步：MiniMax 官方定价页（≤512k 档原价）"
+    },
+    "minimax-m3": {
+      "priceIn": 4.2,
+      "priceOut": 16.8,
+      "source": "minimax",
+      "conf": "official",
+      "note": "每日同步：MiniMax 官方定价页（≤512k 档原价）"
     }
   },
   "sources": [
@@ -144,7 +165,7 @@ window.MP_PRICES = {
       "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
       "ok": true,
       "count": 7,
-      "fetchedAt": "2026-12-09T13:13:36.473Z"
+      "fetchedAt": "2026-12-10T09:32:13.184Z"
     },
     {
       "id": "volc",
@@ -152,7 +173,7 @@ window.MP_PRICES = {
       "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md",
       "ok": true,
       "count": 10,
-      "fetchedAt": "2026-12-09T13:13:37.002Z"
+      "fetchedAt": "2026-12-10T09:32:13.652Z"
     },
     {
       "id": "deepseek",
@@ -160,7 +181,7 @@ window.MP_PRICES = {
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "ok": true,
       "count": 2,
-      "fetchedAt": "2026-12-09T13:13:37.700Z"
+      "fetchedAt": "2026-12-10T09:32:14.386Z"
     },
     {
       "id": "hunyuan",
@@ -168,7 +189,23 @@ window.MP_PRICES = {
       "url": "https://cloud.tencent.com/document/product/1729/97731",
       "ok": true,
       "count": 1,
-      "fetchedAt": "2026-12-09T13:13:38.222Z"
+      "fetchedAt": "2026-12-10T09:32:15.035Z"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax 官方",
+      "url": "https://platform.minimaxi.com/document/price",
+      "ok": true,
+      "count": 3,
+      "fetchedAt": "2026-12-10T09:32:17.117Z"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter 聚合定价",
+      "url": "https://openrouter.ai/api/v1/models",
+      "ok": false,
+      "count": 0,
+      "fetchedAt": "2026-12-10T09:32:18.928Z"
     }
   ]
 };

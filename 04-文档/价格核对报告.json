@@ -1,0 +1,262 @@
+{
+  "generatedAt": "2026-12-10T09:32:18.927Z",
+  "rule": "OpenRouter 只做核对：一致（≤5%）才升级为 ref；不一致的不动，留给人工查官网",
+  "upgraded": [],
+  "mismatched": [
+    {
+      "id": "kimi-k3",
+      "site": [
+        6,
+        24
+      ],
+      "or": [
+        1.363,
+        112.89
+      ],
+      "diff": 3.70375
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "site": [
+        3.5,
+        21
+      ],
+      "or": [
+        10.65,
+        63.9
+      ],
+      "diff": 2.0428571428571427
+    },
+    {
+      "id": "gpt-5.5-pro",
+      "site": [
+        106,
+        426
+      ],
+      "or": [
+        213,
+        1278
+      ],
+      "diff": 2
+    },
+    {
+      "id": "qwen3.8-flash",
+      "site": [
+        0.3,
+        1.2
+      ],
+      "or": [
+        0.802,
+        2.712
+      ],
+      "diff": 1.6743333333333332
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "site": [
+        1.4,
+        7
+      ],
+      "or": [
+        2.13,
+        17.75
+      ],
+      "diff": 1.5357142857142858
+    },
+    {
+      "id": "kimi-k2.6",
+      "site": [
+        3,
+        12
+      ],
+      "or": [
+        6.745,
+        28.4
+      ],
+      "diff": 1.3666666666666665
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "site": [
+        0.5,
+        2
+      ],
+      "or": [
+        1.065,
+        4.26
+      ],
+      "diff": 1.13
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "site": [
+        4,
+        16
+      ],
+      "or": [
+        4.473,
+        24.85
+      ],
+      "diff": 0.5531249999999999
+    },
+    {
+      "id": "gpt-5.1",
+      "site": [
+        18,
+        106
+      ],
+      "or": [
+        8.875,
+        71
+      ],
+      "diff": 0.5069444444444444
+    },
+    {
+      "id": "kimi-k2.5",
+      "site": [
+        3,
+        12
+      ],
+      "or": [
+        3.55,
+        17.75
+      ],
+      "diff": 0.4791666666666667
+    },
+    {
+      "id": "minimax-m3",
+      "site": [
+        4,
+        16
+      ],
+      "or": [
+        2.13,
+        8.52
+      ],
+      "diff": 0.4675
+    },
+    {
+      "id": "qwen3.7-plus",
+      "site": [
+        2,
+        8
+      ],
+      "or": [
+        1.568,
+        6.254
+      ],
+      "diff": 0.21828999999999998
+    },
+    {
+      "id": "glm-4.6v",
+      "site": [
+        2,
+        8
+      ],
+      "or": [
+        2.13,
+        6.39
+      ],
+      "diff": 0.20125000000000015
+    },
+    {
+      "id": "minimax-m2.5",
+      "site": [
+        1.8,
+        7.2
+      ],
+      "or": [
+        2.13,
+        8.52
+      ],
+      "diff": 0.18333333333333324
+    }
+  ],
+  "unmatched": [
+    "qwen3.8-max",
+    "qwen3.8-omni",
+    "minimax-m3.1",
+    "ernie-5.0",
+    "gemini-3.5-pro",
+    "grok-5",
+    "mistral-large-3",
+    "qwen3.8-coder",
+    "qwen3.7-turbo",
+    "hunyuan-t1",
+    "ernie-4.5-turbo",
+    "step-3",
+    "sensenova-5.5",
+    "spark-x1",
+    "yi-large",
+    "gpt-5.5-mini",
+    "gemini-3-pro",
+    "grok-4.1-fast",
+    "mistral-medium-3",
+    "phi-5",
+    "nova-premier",
+    "qwen3.8-turbo",
+    "qwen3.8-vl",
+    "qwen3-coder-plus",
+    "qwen3-235b-a22b",
+    "qwen3-32b",
+    "deepseek-v4-lite",
+    "deepseek-v3.2",
+    "kimi-k3-turbo",
+    "glm-5.3-air",
+    "glm-5v",
+    "glm-4.5-air",
+    "doubao-seed-2.0-pro",
+    "doubao-seed-2.0-lite",
+    "doubao-seed-2.0-turbo",
+    "hunyuan-turbos",
+    "hunyuan-vision",
+    "ernie-speed",
+    "step-2",
+    "sensenova-5",
+    "spark-4-ultra",
+    "yi-lightning",
+    "baichuan-4",
+    "longcat-flash",
+    "mimo-7b",
+    "gpt-5.5-nano",
+    "o5",
+    "o4-mini",
+    "gemini-3.5-flash-8b",
+    "gemini-3-flash",
+    "codestral-2",
+    "grok-5-mini",
+    "command-r-plus",
+    "nova-pro",
+    "nova-lite",
+    "kimi-k3-mini",
+    "glm-5.3-flash-lite",
+    "doubao-seed-2.1-mini",
+    "spark-x1-mini",
+    "gpt-5.5-codex",
+    "o5-pro",
+    "mistral-large-3-instruct",
+    "magistral-medium",
+    "gemini-3.5-ultra",
+    "gemini-3.5-thinking",
+    "claude-haiku-5",
+    "mistral-large-2",
+    "nova-micro",
+    "nova-2-lite",
+    "phi-5-mini",
+    "command-r",
+    "hyperclova-x",
+    "solar-pro",
+    "jamba-1.5-large",
+    "jamba-2-pro",
+    "gemini-3-ultra-preview",
+    "gpt-5.5-ultra",
+    "solar-pro-2",
+    "command-a-2025",
+    "glm-5.3-vision",
+    "mistral-large-4",
+    "command-a-max",
+    "jamba-2-ultra",
+    "grok-5-thinking",
+    "solar-pro-2-ultra"
+  ]
+}

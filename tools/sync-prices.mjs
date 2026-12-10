@@ -18,7 +18,24 @@ const SOURCES = [
   { id: 'zhipu', name: '智谱开放平台', url: 'https://docs.bigmodel.cn/cn/guide/start/pricing.md', kind: 'zhipu' },
   { id: 'volc', name: '火山方舟', url: 'https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md', kind: 'volc' },
   { id: 'deepseek', name: 'DeepSeek 官方', url: 'https://api-docs.deepseek.com/quick_start/pricing', kind: 'deepseek' },
-  { id: 'hunyuan', name: '腾讯混元', url: 'https://cloud.tencent.com/document/product/1729/97731', kind: 'hunyuan' }
+  { id: 'hunyuan', name: '腾讯混元', url: 'https://cloud.tencent.com/document/product/1729/97731', kind: 'hunyuan' },
+  /* 12-10 新增：MiniMax 官方定价页
+     为什么加它：官网定价表大多 JS 渲染或超时（Google/xAI/Mistral/Cohere 超时，
+     月之暗面与百炼的表格在 HTML 和 .md 里都是空的），静态抓取拿不到。
+     MiniMax 这页是服务端渲染的完整 HTML 表格，能稳定解析。
+     注意页面会 302 到 platform.minimax.cn/docs/pricing/overview，fetch 会自动跟随。 */
+  { id: 'minimax', name: 'MiniMax 官方', url: 'https://platform.minimaxi.com/document/price', kind: 'minimax' },
+  /* 12-10 新增：OpenRouter 聚合定价页
+     为什么加它：官网定价表大多是 JS 渲染（Google/xAI/Mistral/Cohere 超时，
+     月之暗面与百炼的表格在 HTML 和 .md 里都是空的），静态抓取拿不到。
+     OpenRouter 提供结构化 JSON，368+ 个型号带精确价格与上下文。
+     但它是「聚合站」，价格通常低于官网标价（渠道折扣），所以：
+       ① 绝不用它覆盖 official 价 —— 官网标价才该用于预算
+       ② 只用于「核对」：与站内现有值一致时，把 est 升级为 ref
+       ③ 与站内值差得多时不动，并写进核对报告让人去查官网
+     这样做的净效果：把「推算价」里能自证的那批降级为「折算价」，
+     同时不引入任何来自折扣价的错误。 */
+  { id: 'openrouter', name: 'OpenRouter 聚合定价', url: 'https://openrouter.ai/api/v1/models', kind: 'openrouter' }
 ];
 
 function clean(html) {
@@ -151,6 +168,159 @@ function parseHunyuan(html, entries) {
   return 1;
 }
 
+/* ── OpenRouter：核对源，不覆盖已有价格 ─────────────────────────
+   规则（12-10 定）：
+     ① 只处理站内 priceConf === 'est' 的模型
+     ② 站内 id 与 OpenRouter 型号 id 精确对上（不做模糊匹配，避免张冠李戴）
+     ③ 两者价格差 ≤ 5% → 把该模型升级为 ref（折算价），写进 prices.json
+     ④ 差 > 5% → 不动它，记进核对报告（这类要人工查官网）
+     ⑤ 已是 official/ref 的模型一律不碰
+   为什么要 ⑤：OpenRouter 是聚合渠道，价格常低于官网标价。
+     拿它覆盖官网价，会让「预算」按折扣价算偏��。
+     拿它覆盖站内 est 的价，同样可能把错的当成对的。
+     所以它只能做「证实」：两边一致才算数。 */
+var OR_REPORT = { upgraded: [], mismatched: [], unmatched: [] };
+
+/* ── MiniMax 官方定价页（服务端渲染的 HTML 表格）──────────────
+   页面结构（2026-12-10 实测）：
+     <table>
+       <thead><tr><th>模型</th><th>输入价格 元/百万 tokens</th>
+                  <th>输出价格 元/百万 tokens</th><th>缓存读取</th></tr></thead>
+       <tbody>
+         <tr><td><strong>MiniMax-M4</strong></td>
+             <td>5.00</td><td>20.00</td><td>0.30</td></tr>          ← 当前型号
+         <tr><td>MiniMax-M3≤ 512k 输入 tokens 永久五折</td>
+             <td>4.20 2.10</td><td>16.80 8.40</td>…</td></tr>       ← 历史型号，两档
+       </tbody>
+     </table>
+   规则：
+     · 型号名在第 1 格，取其中的 MiniMax-M* 型号标识
+     · 「≤512k」行取该档价格；同一型号若有「>512k」行，用 ≤512k 那一档
+       （绝大多数请求输入不超过 512k，且那是厂商的推荐档）
+     · 一格里可能有「原价 折后价」两个数（永久五折），取第一个（原价）
+       —— 原价才是对外报价，折扣是促销 */
+function parseMiniMax(html, entries) {
+  var tables = [];
+  var idx = 0;
+  while (true) {
+    var s = html.indexOf('<table', idx);
+    if (s < 0) break;
+    var e = html.indexOf('</table>', s);
+    if (e < 0) break;
+    tables.push(html.slice(s, e + 8));
+    idx = e + 8;
+  }
+  var found = {};   // 型号 → {in, out}
+  tables.forEach(function (t) {
+    var rows = [];
+    var rowRe = /<tr>([\s\S]*?)<\/tr>/g, m;
+    while ((m = rowRe.exec(t))) {
+      var cells = [];
+      var cellRe = /<td[^>]*>([\s\S]*?)<\/td>/g, cm;
+      while ((cm = cellRe.exec(m[1]))) cells.push(String(cm[1]).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim());
+      if (cells.length >= 3) rows.push(cells);
+    }
+    rows.forEach(function (cells) {
+      var nameRaw = cells[0];
+      // 型号标识：MiniMax-M3.1-Flash / MiniMax-M3 / MiniMax-M2.5 …
+      var idm = nameRaw.match(/MiniMax-M[\d.]+(?:-[A-Za-z0-9]+)?/);
+      if (!idm) return;
+      var id = idm[0].toLowerCase();     // minimax-m3.1-flash / minimax-m3 / minimax-m2.5
+      // 只取 ≤512k 那一档；>512k 跳过
+      if (/&gt;\s*512k|>\s*512k/.test(nameRaw)) return;
+      if (found[id]) return;             // 已取过（第一张表优先 = 当前型号表）
+      var numsIn = (cells[1].match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      var numsOut = (cells[2].match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      if (!numsIn.length || !numsOut.length) return;
+      // 一格里「原价 折后价」并排时取第一个（原价）
+      found[id] = { priceIn: numsIn[0], priceOut: numsOut[0] };
+    });
+  });
+  var count = 0;
+  Object.keys(found).forEach(function (id) {
+    var f = found[id];
+    if (!f.priceIn || !f.priceOut) return;
+    put(entries, id, f.priceIn, f.priceOut, 'minimax', '每日同步：MiniMax 官方定价页（≤512k 档原价）', 'official');
+    count++;
+  });
+  return count;
+}
+async function parseOpenRouter(text, entries) {
+  var data;
+  try { data = JSON.parse(text); } catch (e) { return 0; }
+  var list = (data && data.data) || [];
+  if (!list.length) return 0;
+
+  // 精确索引：OpenRouter 型号尾段（小写）→ 价格。排除 batch/free 等变体
+  var idx = {};
+  list.forEach(function (o) {
+    if (/:(batch|free|extended|online|flex|priority)$/.test(o.id)) return;
+    var p = o.pricing || {};
+    var pin = parseFloat(p.prompt), pout = parseFloat(p.completion);
+    if (!pin && !pout) return;
+    var tail = o.id.split('/').pop().toLowerCase();
+    if (idx[tail]) return;   // 同名取先出现的一个
+    idx[tail] = { priceIn: pin * 1e6 * FX, priceOut: pout * 1e6 * FX, orId: o.id };
+  });
+
+  // 读取站内模型（用于比对 est 模型的现值）
+  var siteModels = [];
+  try {
+    var vm = await import('node:vm');
+    var c = { window: {} }; vm.createContext(c);
+    var FILES = ['models.js', 'models-extra-cn.js', 'models-extra-global.js', 'models-extra-2.js',
+      'models-extra-global2.js', 'models-extra-global3.js', 'models-extra-global4.js',
+      'models-extra-global5.js', 'models-extra-global6.js'];
+    for (var i = 0; i < FILES.length; i++) {
+      var code = await fs.readFile(path.join(ROOT, 'assets/js/data', FILES[i]), 'utf8');
+      vm.runInContext(code, c, { filename: FILES[i] });
+    }
+    var w = c.window || {};
+    siteModels = [].concat(w.MP_MODELS || [], w.MP_MODELS_EXTRA || [], w.MP_MODELS_GLOBAL2 || [],
+      w.MP_MODELS_GLOBAL3 || [], w.MP_MODELS_GLOBAL4 || [], w.MP_MODELS_GLOBAL5 || [], w.MP_MODELS_GLOBAL6 || []);
+  } catch (e) {
+    console.warn('[warn] OpenRouter 核对：读不到站内模型数据，跳过');
+    return 0;
+  }
+
+  var estModels = siteModels.filter(function (m) { return m.priceConf === 'est'; });
+  var count = 0;
+  estModels.forEach(function (m) {
+    // 开源自托管模型价格本来就是 0（"0 API 账单"），不参与核对 ——
+    // 否则会把 0 当成"两边一致"，写出 priceIn=0 的 ref 条目，是假数据
+    if (!m.priceIn && !m.priceOut) { OR_REPORT.unmatched.push(m.id); return; }
+    var o = idx[String(m.id).toLowerCase()];
+    if (!o) { OR_REPORT.unmatched.push(m.id); return; }
+    var dIn = m.priceIn ? Math.abs(o.priceIn - m.priceIn) / m.priceIn : 0;
+    var dOut = m.priceOut ? Math.abs(o.priceOut - m.priceOut) / m.priceOut : 0;
+    var diff = Math.max(dIn, dOut);
+    if (diff <= 0.05) {
+      // 两边一致 → 升级为折算价
+      put(entries, m.id, m.priceIn, m.priceOut, 'openrouter',
+        '与 OpenRouter 聚合定价页核对一致（差 ' + (diff * 100).toFixed(1) + '%），按渠道折算价标注', 'ref');
+      OR_REPORT.upgraded.push({ id: m.id, diff: diff });
+      count++;
+    } else {
+      OR_REPORT.mismatched.push({ id: m.id, site: [m.priceIn, m.priceOut], or: [+o.priceIn.toFixed(3), +o.priceOut.toFixed(3)], diff: diff });
+    }
+  });
+
+  // 核对报告落盘，方便人工去查官网（脚本不自动改这些）
+  try {
+    var repPath = path.join(ROOT, '04-文档/价格核对报告.json');
+    await fs.mkdir(path.dirname(repPath), { recursive: true });
+    await fs.writeFile(repPath, JSON.stringify({
+      generatedAt: new Date().toISOString(),
+      rule: 'OpenRouter 只做核对：一致（≤5%）才升级为 ref；不一致的不动，留给人工查官网',
+      upgraded: OR_REPORT.upgraded,
+      mismatched: OR_REPORT.mismatched.sort(function (a, b) { return b.diff - a.diff; }),
+      unmatched: OR_REPORT.unmatched
+    }, null, 2), 'utf8');
+  } catch (e) { }
+
+  return count;
+}
+
 function parseDeepSeek(html, entries) {
   /* 2026-12-05：页面结构变了
      旧版：INPUT(CACHE MISS) 与 OUTPUT 两段紧挨着，可以一条正则匹配。
@@ -190,9 +360,15 @@ async function main() {
       var n = s.kind === 'zhipu' ? parseZhipu(text, entries)
         : s.kind === 'volc' ? parseVolc(text, entries)
         : s.kind === 'hunyuan' ? parseHunyuan(text, entries)
+        : s.kind === 'minimax' ? parseMiniMax(text, entries)
+        : s.kind === 'openrouter' ? await parseOpenRouter(text, entries)
         : parseDeepSeek(text, entries);
       report.push({ id: s.id, name: s.name, url: s.url, ok: n > 0, count: n, fetchedAt: new Date().toISOString() });
       console.log('[ok] ' + s.name + ' parsed=' + n);
+      if (s.kind === 'openrouter') {
+        console.log('     核对结果：升级为 ref ' + OR_REPORT.upgraded.length + ' 个 · 有差异未动 ' +
+          OR_REPORT.mismatched.length + ' 个 · OpenRouter 无此型号 ' + OR_REPORT.unmatched.length + ' 个');
+      }
     } catch (e) {
       report.push({ id: s.id, name: s.name, url: s.url, ok: false, count: 0, error: String(e.message || e) });
       console.log('[fail] ' + s.name + ': ' + (e.message || e));

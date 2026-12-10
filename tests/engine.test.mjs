@@ -20,6 +20,7 @@ vm.createContext(ctx);
   'assets/js/data/models-extra-global4.js',
   'assets/js/data/models-extra-global5.js',
   'assets/js/data/models-extra-global6.js',
+  'assets/js/data/prices.js',
   'assets/js/data/tasks.js',
   'assets/js/engine.js'
 ].forEach(f => {
@@ -32,6 +33,17 @@ const MODELS = (ctx.MP_MODELS || []).concat(ctx.MP_MODELS_EXTRA || [])
   .concat(ctx.MP_MODELS_GLOBAL4 || [])
   .concat(ctx.MP_MODELS_GLOBAL5 || [])
   .concat(ctx.MP_MODELS_GLOBAL6 || []);
+
+/* 与 build-pages.mjs 保持一致：prices.json 里的在线核验价会覆盖模型上的
+   priceConf / priceIn / priceOut（构建产物用的是覆盖后的值）。
+   不做这一步，测试里的口径会比页面上的少 2 个 official（12-10 实测）。 */
+const PRICES = (ctx.MP_PRICES && ctx.MP_PRICES.entries) || {};
+MODELS.forEach(m => {
+  const p = PRICES[m.id];
+  if (!p) return;
+  m.priceIn = p.priceIn; m.priceOut = p.priceOut;
+  m.priceConf = p.conf || m.priceConf; m.priceNote = p.note || m.priceNote;
+});
 
 function state() {
   return {
@@ -313,6 +325,56 @@ test('回归·首页只有 1 个 h1（其余视图标题降级为 h2）', () => 
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const h1s = html.match(/<h1[\s>]/g) || [];
   assert.equal(h1s.length, 1, '首页应有且只有 1 个 h1，实际 ' + h1s.length);
+});
+
+/* ===== 2026-12-10 methodology 页回归 =====
+   起因：methodology/index.html 是手写静态页，build-pages.mjs 不碰它，
+   数字长期停在 186 个模型 / L3=62 / L4=37 / L5=35 —— 线上公开可见的自相矛盾。
+   现在它由 syncMethodologyStats() 按真实数据改写，这条测试守住两件事：
+     ① 页上的数字与模型库一致
+     ② 改写是幂等的（重复构建不会出现 "2026-12-07-12-07" 这类拼接） */
+
+test('回归·methodology 页数字与真实数据一致', () => {
+  const p = path.join(ROOT, 'methodology/index.html');
+  if (!fs.existsSync(p)) return;   // 该页不存在就跳过
+  const html = fs.readFileSync(p, 'utf8');
+
+  const tierCount = t => MODELS.filter(m => m.tier === t).length;
+  const l5 = tierCount(5);
+  const l5Vendors = new Set(MODELS.filter(m => m.tier === 5).map(m => m.vendor)).size;
+
+  // 档位表 L1–L5
+  [1, 2, 3, 4].forEach(t => {
+    const re = new RegExp('<tr><td>L' + t + '</td><td>[^<]*</td><td>(\\d+)</td></tr>');
+    const m = html.match(re);
+    assert.ok(m, 'methodology 应有 L' + t + ' 行');
+    assert.equal(+m[1], tierCount(t), 'methodology L' + t + ' 应为 ' + tierCount(t) + '，实际 ' + m[1]);
+  });
+  const m5 = html.match(/<tr><td>L5<\/td><td>[^<]*<\/td><td>(\d+)（覆盖 (\d+) 家厂商）/);
+  assert.ok(m5, 'methodology 应有 L5 行');
+  assert.equal(+m5[1], l5, 'methodology L5 应为 ' + l5 + '，实际 ' + m5[1]);
+  assert.equal(+m5[2], l5Vendors, 'methodology L5 覆盖厂商应为 ' + l5Vendors + '，实际 ' + m5[2]);
+
+  // 证据链「来源」行里的模型总数
+  const src = html.match(/(\d+) 个模型里，<b>(\d+) 个（(\d+)%）/);
+  assert.ok(src, 'methodology 应有「N 个模型里」');
+  assert.equal(+src[1], MODELS.length, 'methodology 模型总数应为 ' + MODELS.length + '，实际 ' + src[1]);
+
+  // 价格口径三行
+  const conf = { official: 0, ref: 0, est: 0 };
+  MODELS.forEach(m => { if (conf[m.priceConf] != null) conf[m.priceConf]++; });
+  [['官方价', 'official'], ['折算价', 'ref'], ['推算价', 'est']].forEach(([label, key]) => {
+    const re = new RegExp('<tr><td>' + label + '</td>[\\s\\S]*?<td>(\\d+) 个（(\\d+)%）</td></tr>');
+    const m = html.match(re);
+    assert.ok(m, 'methodology 应有「' + label + '」行');
+    assert.equal(+m[1], conf[key], 'methodology ' + label + ' 应为 ' + conf[key] + '，实际 ' + m[1]);
+    assert.equal(+m[2], Math.round(conf[key] / MODELS.length * 100),
+      'methodology ' + label + ' 百分比应与实际占比一致');
+  });
+
+  // 幂等性：日期不能被拼成 "2026-12-07-12-07"
+  const bad = html.match(/\d{4}-\d{2}-\d{2}-\d{2}-\d{2}/);
+  assert.ok(!bad, 'methodology 出现拼接错的日期：' + (bad && bad[0]));
 });
 
 test('回归·sitemap 无重复 URL', () => {

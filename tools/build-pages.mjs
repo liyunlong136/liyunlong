@@ -649,4 +649,118 @@ function syncHomeStats() {
 }
 const homeStats = syncHomeStats();
 
-console.log(JSON.stringify({ models: MODELS.length, tasks: TASKS.length, solutions: SOLUTIONS.length, prompts: PROMPTS.length, promptCats: promptCats.length, urls: urls.length, homeStatsSynced: homeStats.changed }, null, 2));
+/* ─────────────────────────────────────────────────────────────
+   syncMethodologyStats() —— 把「评测方法与数据边界」页的写死数字改成自动同步
+   起因（2026-12-10 核对时发现）：
+     methodology/index.html 是手写静态页，build-pages.mjs 完全没碰它，
+     所以每轮加模型它就悄悄过期一次 —— 和「首页写死数字」是同一个坑，
+     只是这一页没被纳入 syncHomeStats()。
+     实测线上显示：186 个模型 / L3=62 / L4=37 / L5=35 / 官方价 63(34%)
+     实际应为：227 个模型 / L3=65 / L4=71 / L5=34 / 官方价 69(30%)
+   做法：与 syncHomeStats 同一套机制，构建时按真实数据改写这几处。
+   ───────────────────────────────────────────────────────────── */
+function syncMethodologyStats() {
+  const p = path.join(ROOT, 'methodology/index.html');
+  if (!fs.existsSync(p)) return { changed: false };
+  let html = fs.readFileSync(p, 'utf8');
+  const before = html;
+
+  const total = MODELS.length;
+  const tierCount = t => MODELS.filter(m => m.tier === t).length;
+  const l5 = tierCount(5);
+  const l5Vendors = new Set(MODELS.filter(m => m.tier === 5).map(m => m.vendor)).size;
+
+  // 价格口径分布（与「关于」页 app.js 的 confCount 同一套口径）
+  const conf = { official: 0, ref: 0, est: 0 };
+  MODELS.forEach(m => { if (conf[m.priceConf] != null) conf[m.priceConf]++; });
+  const pct = k => total ? Math.round(conf[k] / total * 100) : 0;
+
+  // 在线核验覆盖数（prices.json 里的条目数）
+  let liveN = 0;
+  try {
+    const pj = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/js/data/prices.json'), 'utf8'));
+    liveN = Object.keys((pj && pj.entries) || {}).length;
+  } catch (e) { }
+  const livePct = total ? Math.round(liveN / total * 100) : 0;
+
+  /* 替换策略（12-10 踩坑记录）：
+     这页的数字散落在正文里，没有 id 标记，只能靠正则定位。两处必须避免：
+       ① 贪婪匹配 —— \`[\s\s]*?\` 配 \`<td>\` 容易串到别的行，
+          所以档位/价格行一律用 \`[^<]*\`（不跨标签）并要求紧跟 \`</td>\`
+       ② 日期重复拼接 —— \d+ 只匹配数字部分，
+          日期要用完整 \d{4}-\d{2}-\d{2} 整体替换，
+          否则 "2026-12-07" 会被写成 "2026-12-07-12-07"
+     每条替换前先断言确实能匹配上，改不到就打印告警（防止静默失效）。 */
+  function sub(re, repl, label) {
+    if (!re.test(html)) { console.warn('[warn] methodology 未匹配：' + label); return; }
+    html = html.replace(re, repl);
+  }
+
+  // ① 证据链「来源」行 —— 一次性替换整句里的 6 个数字
+  sub(
+    /(\d+) 个模型里，<b>(\d+) 个（\d+%）<\/b>有自动同步的官方价；(\d+) 个（\d+%）标官方价、(\d+) 个（\d+%）折算价、(\d+) 个（\d+%）推算价/,
+    total + ' 个模型里，<b>' + liveN + ' 个（' + livePct + '%）</b>有自动同步的官方价；' +
+    conf.official + ' 个（' + pct('official') + '%）标官方价、' +
+    conf.ref + ' 个（' + pct('ref') + '%）折算价、' +
+    conf.est + ' 个（' + pct('est') + '%）推算价',
+    '来源行'
+  );
+
+  // ② 档位表 L1–L5 —— 每档独立定位，\`[^<]*\` 保证不跨标签
+  [1, 2, 3, 4].forEach(function (t) {
+    sub(
+      new RegExp('(<tr><td>L' + t + '</td><td>[^<]*</td><td>)\\d+(</td></tr>)'),
+      '$1' + tierCount(t) + '$2',
+      '档位 L' + t
+    );
+  });
+  sub(
+    /(<tr><td>L5<\/td><td>[^<]*<\/td><td>)\d+（覆盖 \d+ 家厂商）(<\/td><\/tr>)/,
+    '$1' + l5 + '（覆盖 ' + l5Vendors + ' 家厂商）$2',
+    '档位 L5'
+  );
+
+  // ③ 价格口径表三行 —— 锚定行首 <tr><td>官方价</td>，中间用 [^<]* 逐格推进
+  sub(/(<tr><td>官方价<\/td>[\s\S]*?<td>)\d+ 个（\d+%）(<\/td><\/tr>)/,
+    '$1' + conf.official + ' 个（' + pct('official') + '%）$2', '价格口径·官方价');
+  sub(/(<tr><td>折算价<\/td>[\s\S]*?<td>)\d+ 个（\d+%）(<\/td><\/tr>)/,
+    '$1' + conf.ref + ' 个（' + pct('ref') + '%）$2', '价格口径·折算价');
+  sub(/(<tr><td>推算价<\/td>[\s\S]*?<td>)\d+ 个（\d+%）(<\/td><\/tr>)/,
+    '$1' + conf.est + ' 个（' + pct('est') + '%）$2', '价格口径·推算价');
+
+  // ④ 价格口径段落里的两个数字
+  //    原文：「（103 个，占 55%）」—— 括号是全角，个数与百分比都要跟着变
+  //    另外「超过一半」这个说法依赖百分比：占比 < 50% 时要改成「接近一半」，
+  //    否则会出现「超过一半…43%」这种自相矛盾的说法。
+  var estLead = pct('est') >= 50 ? '超过一半' : (pct('est') >= 40 ? '接近一半' : '约四成');
+  //    注意：lead 词会随占比变化（超过一半 / 接近一半 / 约四成），
+  //    所以正则不能写死「超过一半」，要匹配任意前缀，否则第二次构建就匹配不上。
+  var estLead = pct('est') >= 50 ? '超过一半' : (pct('est') >= 40 ? '接近一半' : '约四成');
+  sub(/[^<>]{0,6}模型的价格是推算价<\/b>（(\d+) 个，占 (\d+)%）/,
+    estLead + '模型的价格是推算价</b>（' + conf.est + ' 个，占 ' + pct('est') + '%）', '推算价段落');
+  sub(/(只有 )\d+ 个模型（\d+%）/, '$1' + liveN + ' 个模型（' + livePct + '%）', '在线覆盖段落');
+
+  // ⑤ 数据快照日期（与 models.js 的 MP_META.dataDate 对齐）—— 用完整日期整体替换
+  const dataDate = (ctx.MP_META && ctx.MP_META.dataDate) || '';
+  if (dataDate) {
+    sub(/(方法版本 v[\d.]+ · 数据快照 )\d{4}-\d{2}-\d{2}/, '$1' + dataDate, '顶部快照日');
+    sub(/(模型与能力数据快照 )\d{4}-\d{2}-\d{2}/, '$1' + dataDate, '证据链快照日');
+    sub(/(数据版本：)\d{4}-\d{2}-\d{2}/, '$1' + dataDate, '数据版本');
+  }
+
+  // ⑥ 页脚「最后更新」
+  const today = new Date().toISOString().slice(0, 10);
+  sub(/(最后更新：)\d{4}-\d{2}-\d{2}/, '$1' + today, '页脚最后更新');
+
+
+  if (html !== before) { fs.writeFileSync(p, html, 'utf8'); return { changed: true }; }
+  return { changed: false };
+}
+const methodStats = syncMethodologyStats();
+
+console.log(JSON.stringify({
+  models: MODELS.length, tasks: TASKS.length, solutions: SOLUTIONS.length,
+  prompts: PROMPTS.length, promptCats: promptCats.length, urls: urls.length,
+  homeStatsSynced: homeStats.changed,
+  methodologySynced: methodStats.changed
+}, null, 2));

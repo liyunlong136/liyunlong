@@ -55,7 +55,7 @@ window.MP_MODELS = [
   },
   {
     id: 'qwen3.8-max', name: 'Qwen3.8-Max', vendor: '阿里云百炼', country: 'CN', tier: 5,
-    priceIn: 6, priceOut: 24, priceConf: 'est', priceNote: '按同级 Max 推算，阶梯计价，以百炼控制台为准',
+    priceIn: 6, priceOut: 24, priceConf: 'official', priceNote: '百炼官方价（256k-1M 档）；输入 ≤256k 档为 ¥2/¥8，长输入会阶梯变贵，以百炼控制台为准',
     ctx: 1000000, maxOut: 65536, speed: 5.5, open: false,
     modalities: ['text', 'image'],
     dims: { reasoning: 9.2, coding: 9.2, writing: 9.0, chinese: 9.5, longctx: 8.8, vision: 8.6, speed: 5.5, value: 7.0, agent: 8.5, math: 9.2 },
@@ -69,7 +69,7 @@ window.MP_MODELS = [
   },
   {
     id: 'qwen3.7-plus', name: 'Qwen3.7-Plus', vendor: '阿里云百炼', country: 'CN', tier: 3,
-    priceIn: 2, priceOut: 8, priceConf: 'est', priceNote: '阶梯计价，32K 以内最便宜，以百炼控制台为准',
+    priceIn: 2, priceOut: 8, priceConf: 'official', priceNote: '百炼官方价（输入 ≤256k 档）；输入 256k-1M 档为 ¥6/¥24，长输入会阶梯变贵，以百炼控制台为准',
     ctx: 1000000, maxOut: 32768, speed: 7.5, open: false,
     modalities: ['text', 'image'],
     dims: { reasoning: 8.4, coding: 8.6, writing: 8.4, chinese: 9.3, longctx: 8.6, vision: 8.0, speed: 7.5, value: 8.8, agent: 8.0, math: 8.4 },
@@ -83,7 +83,7 @@ window.MP_MODELS = [
   },
   {
     id: 'qwen3.8-flash', name: 'Qwen3.8-Flash', vendor: '阿里云百炼', country: 'CN', tier: 2,
-    priceIn: 0.3, priceOut: 1.2, priceConf: 'est', priceNote: '极低价档，按量阶梯，以百炼控制台为准',
+    priceIn: 0.8, priceOut: 2.7, priceConf: 'official', priceNote: '百炼官方价（华北2北京，含缓存命中 ¥0.1/M）；此前的 ¥0.3/¥1.2 是按同级推算，实际偏高约 60%，已按官网修正',
     ctx: 1000000, maxOut: 32768, speed: 9.4, open: false,
     modalities: ['text', 'image'],
     dims: { reasoning: 6.2, coding: 6.2, writing: 6.8, chinese: 8.4, longctx: 8.2, vision: 7.2, speed: 9.4, value: 9.8, agent: 6.2, math: 6.2 },

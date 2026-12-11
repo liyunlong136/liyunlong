@@ -1,6 +1,6 @@
 /* 自动生成：node tools/sync-prices.mjs --apply */
 window.MP_PRICES = {
-  "updatedAt": "2026-12-10T09:32:18.929Z",
+  "updatedAt": "2026-12-11T08:58:07.082Z",
   "fx": 7.1,
   "entries": {
     "glm-5.3": {
@@ -165,7 +165,7 @@ window.MP_PRICES = {
       "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
       "ok": true,
       "count": 7,
-      "fetchedAt": "2026-12-10T09:32:13.184Z"
+      "fetchedAt": "2026-12-11T08:58:02.232Z"
     },
     {
       "id": "volc",
@@ -173,7 +173,7 @@ window.MP_PRICES = {
       "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md",
       "ok": true,
       "count": 10,
-      "fetchedAt": "2026-12-10T09:32:13.652Z"
+      "fetchedAt": "2026-12-11T08:58:02.578Z"
     },
     {
       "id": "deepseek",
@@ -181,7 +181,7 @@ window.MP_PRICES = {
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "ok": true,
       "count": 2,
-      "fetchedAt": "2026-12-10T09:32:14.386Z"
+      "fetchedAt": "2026-12-11T08:58:03.061Z"
     },
     {
       "id": "hunyuan",
@@ -189,7 +189,7 @@ window.MP_PRICES = {
       "url": "https://cloud.tencent.com/document/product/1729/97731",
       "ok": true,
       "count": 1,
-      "fetchedAt": "2026-12-10T09:32:15.035Z"
+      "fetchedAt": "2026-12-11T08:58:03.583Z"
     },
     {
       "id": "minimax",
@@ -197,7 +197,7 @@ window.MP_PRICES = {
       "url": "https://platform.minimaxi.com/document/price",
       "ok": true,
       "count": 3,
-      "fetchedAt": "2026-12-10T09:32:17.117Z"
+      "fetchedAt": "2026-12-11T08:58:05.552Z"
     },
     {
       "id": "openrouter",
@@ -205,7 +205,7 @@ window.MP_PRICES = {
       "url": "https://openrouter.ai/api/v1/models",
       "ok": false,
       "count": 0,
-      "fetchedAt": "2026-12-10T09:32:18.928Z"
+      "fetchedAt": "2026-12-11T08:58:07.082Z"
     }
   ]
 };

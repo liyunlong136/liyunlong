@@ -386,6 +386,50 @@ test('回归·sitemap 无重复 URL', () => {
   assert.ok(locs.length >= 340, 'sitemap 条目过少：' + locs.length);
 });
 
+/* ===== 2026-12-11 对比页「差异化结论」回归 =====
+   起因：766 个对比页的「怎么选」原本是固定 4 条模板（预算/写代码/长文档/合规），
+   页面之间几乎一模一样 —— 搜索引擎看不出差异，用户也拿不到「这一对到底差在哪」。
+   12-11 改为从真实数据差异自动生成（compareInsights），FAQ 也按差异扩展。
+   这条测试守住：
+     ① 页面必须带「这两款真正的差别」段
+     ② HTML 里的 FAQ 条数必须与 JSON-LD 的 mainEntity 一致（搜索引擎读 JSON-LD）
+     ③ 不允许残留未替换的模板文案 */
+test('回归·对比页有差异化结论且 FAQ 与 JSON-LD 一致', () => {
+  const dir = path.join(ROOT, 'compare');
+  if (!fs.existsSync(dir)) return;
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html');
+  assert.ok(files.length > 100, '对比页数量异常：' + files.length);
+
+  let withInsights = 0, faqMismatch = 0, templateLeft = 0, samples = [];
+  files.forEach(f => {
+    const html = fs.readFileSync(path.join(dir, f), 'utf8');
+    if (html.includes('这两款真正的差别')) withInsights++;
+    // FAQ 条数（HTML） vs JSON-LD mainEntity 条数
+    const details = (html.match(/<details><summary>/g) || []).length;
+    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (m) {
+      try {
+        const j = JSON.parse(m[1]);
+        const faq = (j['@graph'] || []).find(g => g['@type'] === 'FAQPage');
+        if (faq && faq.mainEntity.length !== details) {
+          faqMismatch++;
+          if (samples.length < 3) samples.push(f + ': HTML ' + details + ' vs JSON-LD ' + faq.mainEntity.length);
+        }
+      } catch (e) { /* JSON 解析失败不计入 */ }
+    }
+    // 模板残留（12-11 修过的两个坑）
+    if (/（约 ¥/.test(html) || /一次差\s*（/.test(html)) {
+      templateLeft++;
+      if (samples.length < 6) samples.push('模板残留: ' + f);
+    }
+  });
+
+  assert.equal(faqMismatch, 0, 'FAQ 条数与 JSON-LD 不一致的页：\n  ' + samples.join('\n  '));
+  assert.equal(templateLeft, 0, '有未替换的模板文案：\n  ' + samples.join('\n  '));
+  assert.ok(withInsights > files.length * 0.9,
+    '带「这两款真正的差别」的页只有 ' + withInsights + '/' + files.length + '（应 >90%）');
+});
+
 /* ===== 2026-12-07 排行榜漏模型回归 =====
    起因：ranking.js 只拼了 MP_MODELS + MP_MODELS_EXTRA（124 个），
    漏掉 GLOBAL2 / GLOBAL3 / GLOBAL4（62 个，其中 28 个是 L5 顶级档），

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T09:32:18.927Z",
+  "generatedAt": "2026-12-11T08:58:07.080Z",
   "rule": "OpenRouter 只做核对：一致（≤5%）才升级为 ref；不一致的不动，留给人工查官网",
   "upgraded": [],
   "mismatched": [
@@ -38,18 +38,6 @@
         1278
       ],
       "diff": 2
-    },
-    {
-      "id": "qwen3.8-flash",
-      "site": [
-        0.3,
-        1.2
-      ],
-      "or": [
-        0.802,
-        2.712
-      ],
-      "diff": 1.6743333333333332
     },
     {
       "id": "gemini-3.5-flash-lite",
@@ -136,18 +124,6 @@
       "diff": 0.4675
     },
     {
-      "id": "qwen3.7-plus",
-      "site": [
-        2,
-        8
-      ],
-      "or": [
-        1.568,
-        6.254
-      ],
-      "diff": 0.21828999999999998
-    },
-    {
       "id": "glm-4.6v",
       "site": [
         2,
@@ -173,7 +149,6 @@
     }
   ],
   "unmatched": [
-    "qwen3.8-max",
     "qwen3.8-omni",
     "minimax-m3.1",
     "ernie-5.0",

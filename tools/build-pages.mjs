@@ -496,6 +496,129 @@ function promptCatPage(cat, i) {
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: cat + '提示词', description: cat + '场景的结构化提示词合集' }
   }));
 }
+/* ── 对比页「差异化结论」生成器（12-11 新增）────────────────────
+   为什么加这个：对比页的「怎么选」原来只有 4 条固定维度（预算/写代码/长文档/合规），
+   766 个页面的这四段文字几乎一模一样 —— 搜索引擎看不出页面之间的差异，
+   用户也得不到「这一对到底有什么不一样」的答案。
+   实测发现：头部旗舰的十维分高度接近（GPT-6.2 Astra vs Claude Fable 5.2
+   十维最大差距只有 0.4），真正有区分度的是「模态支持 / 价格 / 速度 / 上下文」
+   这类硬事实差异。
+   所以这里改成：从两个模型的真实数据差异出发，自动挑出「值得说的差异」，
+   只在真的有差异时才写，凑不出的维度宁可不写。
+   ───────────────────────────────────────────────────────────── */
+var CMP_DIMS = [
+  { k: 'reasoning', label: '复杂推理' },
+  { k: 'coding', label: '代码工程' },
+  { k: 'writing', label: '写作表达' },
+  { k: 'chinese', label: '中文语感' },
+  { k: 'longctx', label: '长文本处理' },
+  { k: 'vision', label: '多模态理解' },
+  { k: 'speed', label: '响应速度' },
+  { k: 'value', label: '性价比' },
+  { k: 'agent', label: '智能体编排' },
+  { k: 'math', label: '数学计算' }
+];
+var MODALITY_LABEL = { image: '看图', audio: '语音', video: '视频', file: '文件' };
+
+function modalityList(m) {
+  return (m.modalities || []).filter(function (x) { return x !== 'text'; })
+    .map(function (x) { return MODALITY_LABEL[x] || x; });
+}
+
+/* 从两个模型的数据差异里，生成「值得说的点」数组（每项 {label, text}） */
+function compareInsights(a, b) {
+  var out = [];
+
+  // ① 模态支持差异 —— 最硬的差异，且用户搜索时最常问
+  var ma = modalityList(a), mb = modalityList(b);
+  var onlyA = ma.filter(function (x) { return mb.indexOf(x) < 0; });
+  var onlyB = mb.filter(function (x) { return ma.indexOf(x) < 0; });
+  if (onlyA.length && onlyB.length) {
+    out.push({ label: '能处理的模态不一样', text: a.name + ' 独有 ' + onlyA.join('、') + '，' + b.name + ' 独有 ' + onlyB.join('、') + '。要处理这两类内容时，对应那个才是唯一选择。' });
+  } else if (onlyA.length) {
+    out.push({ label: '能处理的模态不一样', text: '只有 ' + a.name + ' 支持' + onlyA.join('、') + '。' + b.name + ' 是纯文本模型，遇到这类输入直接做不了。' });
+  } else if (onlyB.length) {
+    out.push({ label: '能处理的模态不一样', text: '只有 ' + b.name + ' 支持' + onlyB.join('、') + '。' + a.name + ' 是纯文本模型，遇到这类输入直接做不了。' });
+  }
+
+  // ② 价格差异 —— 给出具体倍数，比"更便宜"有用
+  var pa = (a.priceIn || 0) + (a.priceOut || 0);
+  var pb = (b.priceIn || 0) + (b.priceOut || 0);
+  if (pa > 0 && pb > 0) {
+    var ratio = Math.max(pa, pb) / Math.min(pa, pb);
+    if (ratio >= 1.25) {
+      var cheap = pa < pb ? a : b, exp = pa < pb ? b : a;
+      var cr = exp.priceIn / cheap.priceIn, crOut = exp.priceOut / cheap.priceOut;
+      out.push({
+        label: '价格差 ' + ratio.toFixed(1) + ' 倍',
+        text: exp.name + ' 的输入价是 ' + cheap.name + ' 的 ' + cr.toFixed(1) + ' 倍，输出价 ' + crOut.toFixed(1) + ' 倍。' +
+          '按 10K 输入 / 2K 输出算，单次 ' + cost(exp, 1, 10000, 2000) + ' vs ' + cost(cheap, 1, 10000, 2000) + '。' +
+          '量大时这个差会被放大，量大且任务不难的话，' + cheap.name + ' 通常更划算。'
+      });
+    }
+  }
+
+  // ③ 响应速度 —— 实时场景的决定性因素
+  var sa = a.dims.speed || 0, sb = b.dims.speed || 0;
+  if (Math.abs(sa - sb) >= 1) {
+    var fast = sa > sb ? a : b, slow = sa > sb ? b : a;
+    out.push({
+      label: '响应速度差 ' + Math.abs(sa - sb).toFixed(1) + ' 分',
+      text: fast.name + ' 的响应速度分 ' + fast.dims.speed.toFixed(1) + '，' + slow.name + ' 是 ' + slow.dims.speed.toFixed(1) +
+        '。客服、实时对话这类要等回答的场景，' + fast.name + ' 体验差别明显；批量跑则无所谓。'
+    });
+  }
+
+  // ④ 上下文长度
+  if (a.ctx !== b.ctx) {
+    var longM = a.ctx > b.ctx ? a : b, shortM = a.ctx > b.ctx ? b : a;
+    var times = shortM.ctx ? (longM.ctx / shortM.ctx).toFixed(1) : '—';
+    out.push({
+      label: '上下文 ' + ctxText(longM.ctx) + ' vs ' + ctxText(shortM.ctx),
+      text: longM.name + ' 的上下文是 ' + longM.ctx.toLocaleString('en-US') + ' tokens，' + shortM.name + ' 是 ' +
+        shortM.ctx.toLocaleString('en-US') + '（' + times + ' 倍）。长文档、整本书、整个代码库一次性塞进去的场景，' +
+        longM.name + ' 不会中途截断。'
+    });
+  }
+
+  // ⑤ 能力分差距明显的维度（差距 ≥ 0.8 才值得单独说，避免制造噪音）
+  var strong = [];
+  CMP_DIMS.forEach(function (d) {
+    var va = a.dims[d.k] || 0, vb = b.dims[d.k] || 0;
+    var gap = Math.abs(va - vb);
+    if (gap >= 0.8) strong.push({ d: d, win: va > vb ? a : b, gap: gap });
+  });
+  strong.sort(function (x, y) { return y.gap - x.gap; });
+  strong.slice(0, 3).forEach(function (s) {
+    out.push({
+      label: s.d.label + '：' + s.win.name + ' 高 ' + s.gap.toFixed(1) + ' 分',
+      text: s.win.name + ' 的' + s.d.label + '是 ' + (s.win.dims[s.d.k] || 0).toFixed(1) +
+        '，对方 ' + (s.win.id === a.id ? (b.dims[s.d.k] || 0) : (a.dims[s.d.k] || 0)).toFixed(1) +
+        '。这是两者差距最明显的维度之一。'
+    });
+  });
+
+  // ⑥ 私有化 / 合规
+  if (a.open !== b.open) {
+    var openM = a.open ? a : b, apiM = a.open ? b : a;
+    out.push({
+      label: '能不能私有化',
+      text: openM.name + ' 是开放权重，可私有化部署（数据不出内网，但要自备 GPU）；' + apiM.name + ' 只能走官方 API，数据要出内网。合规要求高的场景只能选前者。'
+    });
+  }
+
+  // ⑦ 国内直连
+  if (a.country !== b.country) {
+    var cn = a.country === 'CN' ? a : b, ov = a.country === 'CN' ? b : a;
+    out.push({
+      label: '国内能不能直连',
+      text: cn.name + ' 国内直连可用，延迟低、发票结算方便；' + ov.name + ' 需要海外账号与信用卡，国内访问与结算都更麻烦。'
+    });
+  }
+
+  return out;
+}
+
 function comparePage(p) {
   var a = modelById[p.a], b = modelById[p.b];
   if (!a || !b) return;
@@ -521,6 +644,66 @@ function comparePage(p) {
   var related = PAIR_LIST.filter(function (x) {
     return x.slug !== p.slug && (x.a === p.a || x.b === p.a || x.a === p.b || x.b === p.b);
   }).slice(0, 6);
+  /* 差异化结论（12-11 新增）
+     原来 766 个页面的「怎么选」都是同样 4 条（预算/写代码/长文档/合规），
+     搜索引擎看不出页面之间的差异，用户也拿不到「这一对到底差在哪」。
+     实测：头部旗舰十维分高度接近（Astra vs Fable 5.2 最大差距仅 0.4），
+     真正有区分度的是模态支持 / 价格倍数 / 速度 / 上下文 / 私有化 / 境内直连。
+     改成从真实数据差异自动生成，凑不出的差异宁可不写。 */
+  var insights = compareInsights(a, b);
+  var insightHtml = insights.length
+    ? '<h2>这两款真正的差别</h2><ul class="list">' +
+      insights.map(function (i) {
+        return '<li><b>' + esc(i.label) + '：</b>' + esc(i.text) + '</li>';
+      }).join('') + '</ul>'
+    : '<h2>这两款真正的差别</h2><p class="muted">这两款在价格、上下文、模态支持与十维能力上高度接近，' +
+      '差异主要在实际使用中才会暴露（响应速度、工具调用稳定性、批量任务的失败率）。' +
+      '建议用你自己的真实任务各跑一次再定。</p>';
+
+  /* FAQ 扩到最多 8 条：原来固定 4 条（便宜/代码/上下文/私有化），
+     补上用户真会问的：模态支持、价格倍数、谁更快、国内直连、差距最大项 */
+  var faqExtra = [];
+  var ma2 = modalityList(a), mb2 = modalityList(b);
+  var onlyA2 = ma2.filter(function (x) { return mb2.indexOf(x) < 0; });
+  var onlyB2 = mb2.filter(function (x) { return ma2.indexOf(x) < 0; });
+  if (onlyA2.length && onlyB2.length) {
+    faqExtra.push({ q: a.name + ' 和 ' + b.name + ' 都支持看图吗？', a: '不一样：' + a.name + ' 支持' + onlyA2.join('、') + '，' + b.name + ' 支持' + onlyB2.join('、') + '。' });
+  } else if (onlyA2.length) {
+    faqExtra.push({ q: a.name + ' 能看图吗？' + b.name + ' 呢？', a: '只有 ' + a.name + ' 支持' + onlyA2.join('、') + '，' + b.name + ' 是纯文本模型。' });
+  } else if (onlyB2.length) {
+    faqExtra.push({ q: a.name + ' 能看图吗？' + b.name + ' 呢？', a: '只有 ' + b.name + ' 支持' + onlyB2.join('、') + '，' + a.name + ' 是纯文本模型。' });
+  }
+  var pa2 = (a.priceIn || 0) + (a.priceOut || 0);
+  var pb2 = (b.priceIn || 0) + (b.priceOut || 0);
+  if (pa2 > 0 && pb2 > 0 && Math.max(pa2, pb2) / Math.min(pa2, pb2) >= 1.25) {
+    var ch2 = pa2 < pb2 ? a : b, ex2 = pa2 < pb2 ? b : a;
+    faqExtra.push({ q: '两者价格差多少倍？', a: ex2.name + ' 大约是 ' + ch2.name + ' 的 ' + (Math.max(pa2, pb2) / Math.min(pa2, pb2)).toFixed(1) + ' 倍。单次 10K 输入 / 2K 输出：' + ch2.name + ' 约 ' + cost(ch2, 1, 10000, 2000) + '，' + ex2.name + ' 约 ' + cost(ex2, 1, 10000, 2000) + '。' });
+  }
+  var spd2 = Math.abs((a.dims.speed || 0) - (b.dims.speed || 0));
+  if (spd2 >= 1) {
+    var fst2 = (a.dims.speed || 0) > (b.dims.speed || 0) ? a : b;
+    faqExtra.push({ q: '哪个响应更快？', a: fst2.name + ' 更快（响应速度分 ' + fst2.dims.speed.toFixed(1) + '）。实时对话、客服这类要等回答的场景差别明显，批量跑则无所谓。' });
+  }
+  if (a.country !== b.country) {
+    var cn2 = a.country === 'CN' ? a : b, ov2 = a.country === 'CN' ? b : a;
+    faqExtra.push({ q: '国内能直接用吗？', a: cn2.name + ' 国内直连可用；' + ov2.name + ' 需要海外账号与信用卡，国内访问和结算都更麻烦。' });
+  }
+  var stg2 = [];
+  CMP_DIMS.forEach(function (d) {
+    var va2 = a.dims[d.k] || 0, vb2 = b.dims[d.k] || 0;
+    if (Math.abs(va2 - vb2) >= 0.8) stg2.push({ d: d, win: va2 > vb2 ? a : b, gap: Math.abs(va2 - vb2) });
+  });
+  stg2.sort(function (x, y) { return y.gap - x.gap; });
+  if (stg2.length) {
+    var s0 = stg2[0];
+    faqExtra.push({
+      q: '两者差距最大的是哪一项？',
+      a: s0.d.label + '：' + s0.win.name + ' 高 ' + s0.gap.toFixed(1) + ' 分（' +
+        s0.win.dims[s0.d.k].toFixed(1) + ' vs ' + (s0.win.id === a.id ? (b.dims[s0.d.k] || 0) : (a.dims[s0.d.k] || 0)).toFixed(1) + '）。' +
+        (stg2.length > 1 ? '其次是' + stg2[1].d.label + '，差 ' + stg2[1].gap.toFixed(1) + ' 分。' : '')
+    });
+  }
+  var allFaq = faq.concat(faqExtra);
   var body = '<p class="crumb"><a href="index.html">模型对比</a> / ' + esc(a.name) + ' vs ' + esc(b.name) + '</p>' +
     '<h1>' + esc(a.name) + ' vs ' + esc(b.name) + '</h1>' +
     '<p class="lead">' + esc(a.name) + ' 和 ' + esc(b.name) + ' 的价格、能力与适用场景对比。先看结论，再看细项。</p>' +
@@ -539,12 +722,8 @@ function comparePage(p) {
     '<h2>十维能力对比</h2><div class="vs-dims">' + rows + '</div>' +
     '<div class="cols"><section><h2>' + esc(a.name) + ' 的优势</h2><ul class="list good">' + (a.strengths || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><h2>适合</h2><div class="chips">' + chips(a.bestFor) + '</div></section>' +
     '<section><h2>' + esc(b.name) + ' 的优势</h2><ul class="list good">' + (b.strengths || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><h2>适合</h2><div class="chips">' + chips(b.bestFor) + '</div></section></div>' +
-    '<h2>怎么选</h2><ul class="list">' +
-    '<li><b>预算优先：</b>' + (cheaper ? esc(cheaper.name) + ' 更便宜，单次约 ' + (cheaper.id === a.id ? ca : cb) + '。' : '两者价格接近，按能力与上下文选。') + '</li>' +
-    '<li><b>写代码：</b>' + (codingWin ? esc(codingWin.name) + ' 的代码分更高，但先用你的真实仓库做 A/B。' : '两者代码能力接近。') + '</li>' +
-    '<li><b>长文档：</b>' + (longWin ? esc(longWin.name) + ' 上下文更长（' + ctxText(longWin.ctx) + '）。' : '两者上下文一致。') + '</li>' +
-    '<li><b>合规：</b>' + (a.open || b.open ? '需要私有化时选开源的那个；否则按 API 合规评估。' : '两者都是 API，需评估数据出境与厂商条款。') + '</li></ul>' +
-    '<h2>常见问题</h2>' + faq.map(x => '<details><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>').join('') +
+    insightHtml +
+    '<h2>常见问题</h2>' + allFaq.map(x => '<details><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>').join('') +
     '<h2>相关对比</h2><div class="cards">' + related.map(x => '<a class="card" href="' + esc(x.slug) + '.html"><b>' + esc(modelById[x.a].name) + ' vs ' + esc(modelById[x.b].name) + '</b><span>' + esc(priceCell(modelById[x.a])) + ' · ' + esc(priceCell(modelById[x.b])) + '</span></a>').join('') + '</div>' +
     '<p class="cta"><a class="btn" href="../index.html?model=' + encodeURIComponent(a.id) + '#models">打开 ' + esc(a.name) + ' 详情 →</a> <a class="btn" href="../index.html?model=' + encodeURIComponent(b.id) + '#models">打开 ' + esc(b.name) + ' 详情 →</a></p>';
   write('compare/' + p.slug + '.html', layout({
@@ -552,7 +731,7 @@ function comparePage(p) {
     desc: a.name + ' 和 ' + b.name + ' 的对比：' + priceCell(a) + ' vs ' + priceCell(b) + '，能力分 ' + scoreA.toFixed(1) + ' vs ' + scoreB.toFixed(1) + '。',
     path: '/compare/' + p.slug + '.html', rel: '../', body,
     jsonld: { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+      { '@type': 'FAQPage', mainEntity: allFaq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
       { '@type': 'Article', headline: a.name + ' vs ' + b.name + '：价格、能力与怎么选', description: a.desc + ' / ' + b.desc, about: [{ '@type': 'SoftwareApplication', name: a.name }, { '@type': 'SoftwareApplication', name: b.name }] }
     ] }
   }));

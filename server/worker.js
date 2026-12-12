@@ -50,9 +50,21 @@ export default {
       const len = +(request.headers.get('content-length') || 0);
       if (len > 20000) return json({ error: 'body too large' }, 413);
 
+      /* 来源校验：只接受本站发起的提交（防跨站盗用刷数据）。
+         ALLOWED_ORIGINS 为空时不限制。 */
+      const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (allowed.length) {
+        const origin = request.headers.get('Origin') || '';
+        if (origin && !allowed.includes(origin)) return json({ error: 'origin not allowed' }, 403);
+      }
+
       let body;
       try { body = await request.json(); } catch (e) { return json({ error: 'invalid json' }, 400); }
-      if (body.website) return json({ ok: true }, 201);
+
+      /* 蜜罐：前端隐藏字段 bot-field 被填 = 机器人。
+         直接返回 201 但不落库（不告诉机器人被识破）。 */
+      if (body['bot-field'] || body.website) return json({ ok: true }, 201);
+
       const text = String(body.text || '').trim();
       if (text.length < 5) return json({ error: 'text too short' }, 400);
       if (text.length > 2000) return json({ error: 'text too long' }, 413);
@@ -66,15 +78,18 @@ export default {
       }
 
       await env.DB.prepare(
-        'INSERT INTO feedback (type, rating, text, contact, page, model, ua, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, datetime(\'now\'))'
+        'INSERT INTO feedback (id, type, rating, text, contact, page, model, meta, ua, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime(\'now\'))'
       ).bind(
+        String(body.id || ('fb_' + Date.now())).slice(0, 64),
         String(body.type || '').slice(0, 40),
         Math.max(0, Math.min(5, +(body.rating || 0))),
         text,
         String(body.contact || '').slice(0, 120),
         String(body.page || '').slice(0, 160),
         String(body.model || '').slice(0, 120),
-        String(request.headers.get('User-Agent') || '').slice(0, 300)
+        String(body.meta || '').slice(0, 2000),
+        String(request.headers.get('User-Agent') || '').slice(0, 300),
+        ipHash.slice(0, 32)
       ).run();
 
       return json({ ok: true }, 201);

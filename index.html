@@ -272,9 +272,9 @@
     </div>
 
 <div class="privacy-strip">
-  <div><b>本地运行</b><span>选型、文件解析、成本估算、评分、历史记录都在浏览器完成；文件内容不上传服务器</span></div>
+  <div><b>本地运行</b><span>选型、文件解析、成本估算、历史记录都在浏览器完成；文件内容不上传服务器</span></div>
   <div class="cloud"><b>第三方调用</b><span>PK 真跑不是本地功能：只有你主动填 Key 并确认后，问题与提示词才会发送给你选择的模型厂商</span></div>
-  <div class="feedback"><b>反馈</b><span>反馈内容发送到站长邮箱 / Netlify Forms 后台，不进入模型厂商</span></div>
+  <div class="feedback"><b>反馈</b><span>你主动提交的反馈会进入站长邮箱 / Netlify Forms 后台，不进入模型厂商</span></div>
 </div>
 
     <div class="panel pk-topic">
@@ -525,9 +525,9 @@
         <h3>免费承诺</h3>
         <p>本站无登录、无广告、不卖课。数据分三类，边界写在这里：</p>
         <ul class="privacy-list">
-          <li><b>本地</b>：选型、文件解析、成本估算、评分和历史记录都在浏览器里完成；文件内容不上传服务器。</li>
+          <li><b>本地</b>：选型、文件解析、成本估算和历史记录都在浏览器里完成；文件内容不上传服务器。</li>
           <li><b>第三方</b>：PK 真跑不是本地功能。只有你主动填写 Key 并确认后，问题与提示词才会发送给你选择的模型厂商；不填 Key 时只做结构与成本对比，不发送任何内容。</li>
-          <li><b>站长</b>：反馈内容会发送到站长邮箱或 Netlify Forms 后台，用于处理问题；不会进入模型厂商。</li>
+          <li><b>站长</b>：你主动提交的反馈会进入站长邮箱或 Netlify Forms 后台，用于处理问题；不会进入模型厂商。默认不附带设备信息，勾选「附上页面与浏览器信息」才会带上。</li>
         </ul>
         <p>评分只保存在本机，不参与全站总榜。站点目前没有公共评分，也没有广告追踪。</p>
       </div>
@@ -657,10 +657,32 @@
       <button class="btn" id="fbCopy">复制反馈内容</button>
       <span class="hint-line" style="margin:0">Ctrl / Cmd + Enter 提交</span>
     </div>
-    <div class="fb-note">默认只保存在本机：不注册、不上传。配置 endpoint 后可直传，见 README。</div>
+    <div class="fb-note" id="fbNote">反馈会提交到本站后台（不注册、不记账号）。默认不上传设备信息；勾选「附上页面与浏览器信息」才会带上。</div>
     <div id="fbDone"></div>
   </div>
 </dialog>
+
+<!-- Netlify Forms 接收端（12-12 新增）
+     反馈面板是 <dialog>，不是 <form>，Netlify 构建时扫不到，
+     所以这里放一个隐藏的 form 作为接收端：字段名与前端 collect() 一一对应。
+     · name="mp-feedback"   → Netlify 后台里显示的表单名
+     · data-netlify="true"  → 启用 Netlify 表单处理
+     · honeypot 字段        → 机器人会填，真人看不见（配合 Worker 侧风控）
+     部署后提交地址：POST / (urlencoded 表单提交)
+     若改用 Worker + D1（见 04-文档/收集用户数据-技术方案.md 方案 B），
+     前端会优先走 endpoint，这个 form 作为兜底保留。 -->
+<form name="mp-feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="id" value="">
+  <input type="text" name="ts" value="">
+  <input type="text" name="type" value="">
+  <input type="text" name="rating" value="">
+  <textarea name="text"></textarea>
+  <input type="text" name="contact" value="">
+  <input type="text" name="page" value="">
+  <input type="text" name="model" value="">
+  <input type="text" name="meta" value="">
+  <input type="text" name="bot-field" value="">
+</form>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

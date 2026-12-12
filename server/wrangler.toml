@@ -1,0 +1,33 @@
+# Cloudflare Worker 配置（2026-12-12）
+#
+# 用途：把反馈正式落库到 D1，带 IP 限流与蜜罐。
+#
+# 首次部署前需要做三件事：
+#   1) 建 D1 数据库，把返回的 database_id 填到下面
+#      npx wrangler d1 create modelpick-db
+#   2) 建表
+#      npx wrangler d1 execute modelpick-db --file=server/schema.sql
+#   3) 建 KV 命名空间，把返回的 id 填到下面
+#      npx wrangler kv namespace create MP_KV
+#
+# 然后：npx wrangler deploy
+# 拿到域名后填进 assets/js/feedback-config.js 的 endpoint 字段。
+
+name = "modelpick-gateway"
+main = "src/worker.js"
+compatibility_date = "2026-12-12"
+
+# 反馈落库
+[[d1_databases]]
+binding = "DB"
+database_name = "modelpick-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# 限流计数（按天过期）
+[[kv_namespaces]]
+binding = "MP_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# 允许提交反馈的来源（留空=不限制）。配了之后只有这些站点能提交，防跨站盗用。
+ALLOWED_ORIGINS = "https://myaskmate.com"

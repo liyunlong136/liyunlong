@@ -1,8 +1,12 @@
-/* 反馈入口：默认保存在本地，可复制/发邮件；配置 endpoint 后可直传。 */
+/* 反馈入口：默认保存在本地；配置 endpoint 后可直传；未配置时回落到 Netlify Forms。 */
 (function () {
   var FB = window.MP_FEEDBACK || {};
   var ONLINE = !!FB.endpoint;
   var HAS_CHANNEL = !!(FB.email || FB.github);
+  /* Netlify Forms 兜底：同域 POST，无需 CORS，部署即用。
+     优先级：Worker/D1 endpoint > Netlify Forms > 本地草稿 */
+  var USE_NETLIFY_FORMS = !ONLINE && !!(document.querySelector('form[name="mp-feedback"]'));
+  var CAN_SUBMIT = ONLINE || USE_NETLIFY_FORMS;
   var TYPES = [
     { k: '体验问题', i: '🧭' }, { k: '功能建议', i: '💡' },
     { k: '数据纠错', i: '📊' }, { k: '提示词建议', i: '✎' }, { k: '其他', i: '…' }
@@ -50,7 +54,9 @@
       contact: $('fbContact').value.trim(),
       page: pageLabel(),
       model: modelLabel(),
-      meta: $('fbMeta').checked ? meta() : {}
+      meta: $('fbMeta').checked ? meta() : {},
+      /* 蜜罐：真人看不到也不填；填了的就是机器人（Worker 侧直接丢弃） */
+      'bot-field': ''
     };
   }
   function save(entry) {
@@ -123,29 +129,66 @@
       : '';
     $('fbDone').innerHTML = '<div class="fb-success"><b>' + esc(msg) + '</b>' +
       '<p>' + (sent
-        ? '已经发送到反馈接口。'
+        ? (ONLINE ? '已经发送到反馈接口。' : '已经提交到反馈后台，谢谢。')
         : (ONLINE
           ? '发送失败，已保存草稿，可复制或重试。'
-          : (HAS_CHANNEL
-            ? '反馈已保存在本机，请点下方「发邮件」或「去 GitHub 提 issue」发送。'
-            : '当前未接后端，反馈已保存为草稿，可复制或发邮件。'))) + '</p>' +
+          : (USE_NETLIFY_FORMS
+            ? '提交失败，已保存在本机，可复制后重试或发邮件。'
+            : (HAS_CHANNEL
+              ? '反馈已保存在本机，请点下方「发邮件」或「去 GitHub 提 issue」发送。'
+              : '当前未接后端，反馈已保存为草稿，可复制或发邮件。')))) + '</p>' +
       '<div class="actions"><button class="btn btn-sm" data-fb-copy>复制反馈内容</button>' + mail + gh +
       '<button class="btn btn-sm btn-ghost" data-fb-again>再写一条</button></div></div>';
     if (window.MPTrack) MPTrack.event('feedback_submit', { type: entry.type, sent: !!sent });
   }
+
+  /* Netlify Forms 提交：同域 POST /，表单字段名与 index.html 里的隐藏 form 对应。
+     用 urlencoded 而不是 JSON —— Netlify Forms 收的是标准表单编码。
+     meta 是对象，这里拍平成字符串存。 */
+  function submitToNetlifyForms(entry) {
+    var form = document.querySelector('form[name="mp-feedback"]');
+    if (!form) return Promise.reject(new Error('form not found'));
+    var payload = {
+      'id': entry.id,
+      'ts': entry.ts,
+      'type': entry.type,
+      'rating': String(entry.rating || 0),
+      'text': entry.text,
+      'contact': entry.contact,
+      'page': entry.page,
+      'model': entry.model,
+      'meta': entry.meta && Object.keys(entry.meta).length ? JSON.stringify(entry.meta) : '',
+      'bot-field': entry['bot-field'] || ''
+    };
+    var body = Object.keys(payload).map(function (k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]);
+    }).join('&');
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+    });
+  }
+
   function submit() {
     var entry = collect();
     if (!entry) return;
     save(entry);
-    if (!ONLINE) { showDone(HAS_CHANNEL ? '反馈已保存，请选择发送方式' : '草稿已保存', entry, false); return; }
+    if (!CAN_SUBMIT) { showDone(HAS_CHANNEL ? '反馈已保存，请选择发送方式' : '草稿已保存', entry, false); return; }
     var btn = $('fbSubmit');
     btn.disabled = true; btn.textContent = '发送中…';
-    fetch(FB.endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(entry)
-    }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+    var job = ONLINE
+      ? fetch(FB.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+      })
+      : submitToNetlifyForms(entry);
+    job.then(function () {
       showDone('已发送，谢谢', entry, true);
     }).catch(function () {
       showDone('发送失败，已保存在本地', entry, false);

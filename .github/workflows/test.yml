@@ -35,18 +35,7 @@ jobs:
       # 12-10 新增：搜索收录提交就绪度自检
       # 防止以下问题被推到线上：canonical 指错域名、robots 没指向 sitemap、
       # sitemap 有重复 URL、页面被 noindex 屏蔽、lastmod 全同一天。
-      # 搜索引擎验证标签未配置时该项会标 ✗ —— 此时在仓库 Secrets 里加
-      #   SEO_SKIP_VERIFICATION=1
-      # 即可跳过（其余检查项仍然会跑，失败仍会拦住 CI）。
+      # 「已放置搜索引擎验证标签」是 soft 项 —— 要在 Search Console / Bing 后台
+      # 拿到 token 后才能放进 index.html，在那之前只提示、不拦截 CI。
       - name: SEO submission readiness check
-        run: |
-          if [ "${{ secrets.SEO_SKIP_VERIFICATION }}" = "1" ]; then
-            echo "::notice::跳过「验证标签」检查（尚未配置搜索引擎验证）"
-            node -e "
-              const {execSync}=require('child_process');
-              try { execSync('node tools/seo-submit.mjs check',{stdio:'inherit'}); }
-              catch(e) { console.log('::warning::其余检查项有未通过项，见上'); }
-            "
-          else
-            node tools/seo-submit.mjs check
-          fi
+        run: node tools/seo-submit.mjs check

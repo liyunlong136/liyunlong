@@ -25,9 +25,13 @@ const SITE = process.env.SITE || 'https://myaskmate.com';
 /* ── check：提交就绪度自检 ───────────────────────────────── */
 function cmdCheck() {
   const out = { ok: true, items: [] };
-  const add = (name, pass, detail) => {
-    out.items.push({ name, pass, detail });
-    if (!pass) out.ok = false;
+  /* soft=true 的项只提示不拦截 CI。
+     用于「取决于用户操作、不是代码对错」的检查项 —— 比如搜索引擎验证标签，
+     它要在 Search Console / Bing 后台拿 token 后才能放进 index.html，
+     在那之前 CI 不该一直红着。 */
+  const add = (name, pass, detail, soft) => {
+    out.items.push({ name, pass, detail, soft: !!soft });
+    if (!pass && !soft) out.ok = false;
   };
 
   // 1. sitemap.xml 存在且格式合法
@@ -83,8 +87,10 @@ function cmdCheck() {
       can ? can[1] : '未找到 canonical');
     add('首页无 noindex', !/<meta[^>]+name="robots"[^>]+noindex/i.test(html), '未屏蔽收录');
     const hasVerification = /google-site-verification|bing-site-verification|yandex-verification/i.test(html);
+    /* soft 项：验证标签要在 Search Console / Bing 后台拿 token 后才能放进来，
+       在那之前 CI 不该红。只提示，不拦截。 */
     add('已放置搜索引擎验证标签', hasVerification,
-      hasVerification ? '已存在' : '未放置（用 node tools/seo-submit.mjs gen-google 生成）');
+      hasVerification ? '已存在' : '未放置（不拦截 CI；用 node tools/seo-submit.mjs gen-google 生成）', true);
   }
 
   // 4. 抽样检查静态页 canonical
@@ -106,9 +112,14 @@ function cmdCheck() {
 
   console.log('\n搜索收录提交就绪度检查\n' + '─'.repeat(52));
   out.items.forEach(it => {
-    console.log((it.pass ? '  ✓ ' : '  ✗ ') + it.name.padEnd(24) + ' ' + it.detail);
+    console.log((it.pass ? '  ✓ ' : (it.soft ? '  · ' : '  ✗ ')) + it.name.padEnd(24) + ' ' + it.detail);
   });
   console.log('─'.repeat(52));
+  const hardFail = out.items.filter(i => !i.pass && !i.soft);
+  const softMiss = out.items.filter(i => !i.pass && i.soft);
+  if (softMiss.length) {
+    console.log('  提示：' + softMiss.length + ' 项待你操作（不拦截）：' + softMiss.map(i => i.name).join('、') + '\n');
+  }
   console.log(out.ok ? '  结论：就绪，可以提交\n' : '  结论：还有未通过项，先修上面标 ✗ 的\n');
   if (!out.ok) process.exitCode = 1;
 }

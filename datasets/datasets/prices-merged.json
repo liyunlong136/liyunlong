@@ -1,0 +1,5655 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-15T13:05:32.017Z",
+    "site_model_count": 227,
+    "matched_openrouter": 77,
+    "coverage_pct": 33.9,
+    "note": "OpenRouter 仅作核对不可覆盖（区域定价差异）；差 ≤5% 时建议把 est 升级为 ref。"
+  },
+  "conf_breakdown": {
+    "official": 72,
+    "ref": 59,
+    "est": 96
+  },
+  "upgrade_candidates": [
+    {
+      "id": "o4-mini",
+      "name": "o4-mini",
+      "vendor": "OpenAI",
+      "site_conf": "est",
+      "suggest": "ref"
+    }
+  ],
+  "ctx_conflicts": [
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5",
+      "site": 400000,
+      "openrouter": 1050000,
+      "ratio": 2.625
+    },
+    {
+      "id": "glm-4.7-flash",
+      "name": "GLM-4.7-Flash",
+      "site": 200000,
+      "openrouter": 131072,
+      "ratio": 0.655
+    },
+    {
+      "id": "glm-5v-turbo",
+      "name": "GLM-5V-Turbo",
+      "site": 128000,
+      "openrouter": 202752,
+      "ratio": 1.584
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1-Flash",
+      "site": 512000,
+      "openrouter": 1048576,
+      "ratio": 2.048
+    },
+    {
+      "id": "deepseek-v3.2",
+      "name": "DeepSeek V3.2",
+      "site": 131072,
+      "openrouter": 163840,
+      "ratio": 1.25
+    },
+    {
+      "id": "minimax-m2.5",
+      "name": "MiniMax M2.5",
+      "site": 512000,
+      "openrouter": 65536,
+      "ratio": 0.128
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5",
+      "site": 200000,
+      "openrouter": 1000000,
+      "ratio": 5
+    },
+    {
+      "id": "qwen3-14b",
+      "name": "Qwen3-14B",
+      "site": 256000,
+      "openrouter": 40960,
+      "ratio": 0.16
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "site": 400000,
+      "openrouter": 1000000,
+      "ratio": 2.5
+    },
+    {
+      "id": "llama-4-scout",
+      "name": "Llama 4 Scout",
+      "site": 10000000,
+      "openrouter": 1310720,
+      "ratio": 0.131
+    },
+    {
+      "id": "llama-4-maverick",
+      "name": "Llama 4 Maverick",
+      "site": 1000000,
+      "openrouter": 524288,
+      "ratio": 0.524
+    }
+  ],
+  "price_diffs": [
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "src": "litellm",
+      "site_in": 4.7,
+      "ext_in_cny": 9.372,
+      "site_out": 14.1,
+      "ext_out_cny": 28.116,
+      "ext_in_usd": 1.32,
+      "diff_pct": 99.4,
+      "within_5pct": false
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "src": "openrouter",
+      "site_in": 4.7,
+      "ext_in_cny": 6.306,
+      "site_out": 14.1,
+      "ext_out_cny": 10.703,
+      "ext_in_usd": 0.8882,
+      "diff_pct": 34.2,
+      "within_5pct": false
+    },
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "src": "litellm",
+      "site_in": 1.1,
+      "ext_in_cny": 2.13,
+      "site_out": 4.3,
+      "ext_out_cny": 8.52,
+      "ext_in_usd": 0.3,
+      "diff_pct": 93.6,
+      "within_5pct": false
+    },
+    {
+      "id": "qwen3.7-plus",
+      "name": "Qwen3.7-Plus",
+      "src": "openrouter",
+      "site_in": 2,
+      "ext_in_cny": 2.272,
+      "site_out": 8,
+      "ext_out_cny": 9.088,
+      "ext_in_usd": 0.32,
+      "diff_pct": 13.6,
+      "within_5pct": false
+    },
+    {
+      "id": "qwen3.8-flash",
+      "name": "Qwen3.8-Flash",
+      "src": "openrouter",
+      "site_in": 0.8,
+      "ext_in_cny": 1.065,
+      "site_out": 2.7,
+      "ext_out_cny": 3.337,
+      "ext_in_usd": 0.15,
+      "diff_pct": 33.1,
+      "within_5pct": false
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "src": "openrouter",
+      "site_in": 13,
+      "ext_in_cny": 1.491,
+      "site_out": 68,
+      "ext_out_cny": 57.51,
+      "ext_in_usd": 0.21,
+      "diff_pct": -88.5,
+      "within_5pct": false
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "src": "openrouter",
+      "site_in": 6,
+      "ext_in_cny": 1.363,
+      "site_out": 24,
+      "ext_out_cny": 112.89,
+      "ext_in_usd": 0.192,
+      "diff_pct": -77.3,
+      "within_5pct": false
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "name": "Kimi K2.7 Code",
+      "src": "openrouter",
+      "site_in": 4,
+      "ext_in_cny": 4.473,
+      "site_out": 16,
+      "ext_out_cny": 24.85,
+      "ext_in_usd": 0.63,
+      "diff_pct": 11.8,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
+      "src": "openrouter",
+      "site_in": 8,
+      "ext_in_cny": 0.495,
+      "site_out": 28,
+      "ext_out_cny": 9.94,
+      "ext_in_usd": 0.0697,
+      "diff_pct": -93.8,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "src": "openrouter",
+      "site_in": 0.8,
+      "ext_in_cny": 0.298,
+      "site_out": 2.8,
+      "ext_out_cny": 1.306,
+      "ext_in_usd": 0.042,
+      "diff_pct": -62.7,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-5.3-flashx",
+      "name": "GLM-5.3-FlashX",
+      "src": "openrouter",
+      "site_in": 2,
+      "ext_in_cny": 2.627,
+      "site_out": 7,
+      "ext_out_cny": 8.875,
+      "ext_in_usd": 0.37,
+      "diff_pct": 31.3,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "src": "openrouter",
+      "site_in": 8,
+      "ext_in_cny": 4.402,
+      "site_out": 28,
+      "ext_out_cny": 17.182,
+      "ext_in_usd": 0.62,
+      "diff_pct": -45,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5",
+      "src": "litellm",
+      "site_in": 35.5,
+      "ext_in_cny": 35.5,
+      "site_out": 213,
+      "ext_out_cny": 213,
+      "ext_in_usd": 5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5",
+      "src": "openrouter",
+      "site_in": 35.5,
+      "ext_in_cny": 35.5,
+      "site_out": 213,
+      "ext_out_cny": 213,
+      "ext_in_usd": 5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-4.6",
+      "name": "Claude Opus 4.6",
+      "src": "litellm",
+      "site_in": 35,
+      "ext_in_cny": 35.5,
+      "site_out": 177,
+      "ext_out_cny": 177.5,
+      "ext_in_usd": 5,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-4.6",
+      "name": "Claude Opus 4.6",
+      "src": "openrouter",
+      "site_in": 35,
+      "ext_in_cny": 35.5,
+      "site_out": 177,
+      "ext_out_cny": 177.5,
+      "ext_in_usd": 5,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-fable-5",
+      "name": "Claude Fable 5",
+      "src": "litellm",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-fable-5",
+      "name": "Claude Fable 5",
+      "src": "openrouter",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-mythos-5",
+      "name": "Claude Mythos 5",
+      "src": "litellm",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-mythos-5",
+      "name": "Claude Mythos 5",
+      "src": "openrouter",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "name": "Claude Sonnet 4.6",
+      "src": "litellm",
+      "site_in": 21,
+      "ext_in_cny": 21.3,
+      "site_out": 106,
+      "ext_out_cny": 106.5,
+      "ext_in_usd": 3,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "name": "Claude Sonnet 4.6",
+      "src": "openrouter",
+      "site_in": 21,
+      "ext_in_cny": 21.3,
+      "site_out": 106,
+      "ext_out_cny": 106.5,
+      "ext_in_usd": 3,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-haiku-4.5",
+      "name": "Claude Haiku 4.5",
+      "src": "litellm",
+      "site_in": 7,
+      "ext_in_cny": 7.1,
+      "site_out": 35,
+      "ext_out_cny": 35.5,
+      "ext_in_usd": 1,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-haiku-4.5",
+      "name": "Claude Haiku 4.5",
+      "src": "openrouter",
+      "site_in": 7,
+      "ext_in_cny": 7.1,
+      "site_out": 35,
+      "ext_out_cny": 35.5,
+      "ext_in_usd": 1,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash",
+      "src": "litellm",
+      "site_in": 3.5,
+      "ext_in_cny": 10.65,
+      "site_out": 21,
+      "ext_out_cny": 63.9,
+      "ext_in_usd": 1.5,
+      "diff_pct": 204.3,
+      "within_5pct": false
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash",
+      "src": "openrouter",
+      "site_in": 3.5,
+      "ext_in_cny": 10.65,
+      "site_out": 21,
+      "ext_out_cny": 63.9,
+      "ext_in_usd": 1.5,
+      "diff_pct": 204.3,
+      "within_5pct": false
+    },
+    {
+      "id": "kimi-k2.6",
+      "name": "Kimi K2.6",
+      "src": "openrouter",
+      "site_in": 3,
+      "ext_in_cny": 4.615,
+      "site_out": 12,
+      "ext_out_cny": 24.211,
+      "ext_in_usd": 0.65,
+      "diff_pct": 53.8,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-5.1",
+      "name": "GLM-5.1",
+      "src": "openrouter",
+      "site_in": 6,
+      "ext_in_cny": 9.94,
+      "site_out": 24,
+      "ext_out_cny": 31.24,
+      "ext_in_usd": 1.4,
+      "diff_pct": 65.7,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-5v-turbo",
+      "name": "GLM-5V-Turbo",
+      "src": "openrouter",
+      "site_in": 5,
+      "ext_in_cny": 8.52,
+      "site_out": 22,
+      "ext_out_cny": 28.4,
+      "ext_in_usd": 1.2,
+      "diff_pct": 70.4,
+      "within_5pct": false
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1-Flash",
+      "src": "openrouter",
+      "site_in": 0.5,
+      "ext_in_cny": 1.065,
+      "site_out": 2,
+      "ext_out_cny": 4.26,
+      "ext_in_usd": 0.15,
+      "diff_pct": 113,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5.1",
+      "name": "GPT-5.1",
+      "src": "litellm",
+      "site_in": 18,
+      "ext_in_cny": 8.875,
+      "site_out": 106,
+      "ext_out_cny": 71,
+      "ext_in_usd": 1.25,
+      "diff_pct": -50.7,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5.1",
+      "name": "GPT-5.1",
+      "src": "openrouter",
+      "site_in": 18,
+      "ext_in_cny": 8.875,
+      "site_out": 106,
+      "ext_out_cny": 71,
+      "ext_in_usd": 1.25,
+      "diff_pct": -50.7,
+      "within_5pct": false
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "src": "litellm",
+      "site_in": 1.4,
+      "ext_in_cny": 2.13,
+      "site_out": 7,
+      "ext_out_cny": 17.75,
+      "ext_in_usd": 0.3,
+      "diff_pct": 52.1,
+      "within_5pct": false
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "src": "openrouter",
+      "site_in": 1.4,
+      "ext_in_cny": 2.13,
+      "site_out": 7,
+      "ext_out_cny": 17.75,
+      "ext_in_usd": 0.3,
+      "diff_pct": 52.1,
+      "within_5pct": false
+    },
+    {
+      "id": "command-a",
+      "name": "Command A",
+      "src": "openrouter",
+      "site_in": 17,
+      "ext_in_cny": 17.75,
+      "site_out": 70,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2.5,
+      "diff_pct": 4.4,
+      "within_5pct": true
+    },
+    {
+      "id": "kimi-k2.5",
+      "name": "Kimi K2.5",
+      "src": "openrouter",
+      "site_in": 3,
+      "ext_in_cny": 3.55,
+      "site_out": 12,
+      "ext_out_cny": 17.75,
+      "ext_in_usd": 0.5,
+      "diff_pct": 18.3,
+      "within_5pct": false
+    },
+    {
+      "id": "glm-4.6v",
+      "name": "GLM-4.6V",
+      "src": "openrouter",
+      "site_in": 2,
+      "ext_in_cny": 2.13,
+      "site_out": 8,
+      "ext_out_cny": 6.39,
+      "ext_in_usd": 0.3,
+      "diff_pct": 6.5,
+      "within_5pct": false
+    },
+    {
+      "id": "minimax-m2.5",
+      "name": "MiniMax M2.5",
+      "src": "openrouter",
+      "site_in": 1.8,
+      "ext_in_cny": 2.13,
+      "site_out": 7.2,
+      "ext_out_cny": 8.52,
+      "ext_in_usd": 0.3,
+      "diff_pct": 18.3,
+      "within_5pct": false
+    },
+    {
+      "id": "o4-mini",
+      "name": "o4-mini",
+      "src": "litellm",
+      "site_in": 7.8,
+      "ext_in_cny": 7.81,
+      "site_out": 31,
+      "ext_out_cny": 31.24,
+      "ext_in_usd": 1.1,
+      "diff_pct": 0.1,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "src": "litellm",
+      "site_in": 14,
+      "ext_in_cny": 14.2,
+      "site_out": 56,
+      "ext_out_cny": 56.8,
+      "ext_in_usd": 2,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "src": "openrouter",
+      "site_in": 14,
+      "ext_in_cny": 14.2,
+      "site_out": 56,
+      "ext_out_cny": 56.8,
+      "ext_in_usd": 2,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-4.5",
+      "name": "Claude Opus 4.5",
+      "src": "litellm",
+      "site_in": 36,
+      "ext_in_cny": 35.5,
+      "site_out": 180,
+      "ext_out_cny": 177.5,
+      "ext_in_usd": 5,
+      "diff_pct": -1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-4.5",
+      "name": "Claude Opus 4.5",
+      "src": "openrouter",
+      "site_in": 36,
+      "ext_in_cny": 35.5,
+      "site_out": 180,
+      "ext_out_cny": 177.5,
+      "ext_in_usd": 5,
+      "diff_pct": -1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5",
+      "src": "litellm",
+      "site_in": 21,
+      "ext_in_cny": 21.3,
+      "site_out": 106,
+      "ext_out_cny": 106.5,
+      "ext_in_usd": 3,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5",
+      "src": "openrouter",
+      "site_in": 21,
+      "ext_in_cny": 21.3,
+      "site_out": 106,
+      "ext_out_cny": 106.5,
+      "ext_in_usd": 3,
+      "diff_pct": 1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3",
+      "src": "openrouter",
+      "site_in": 4,
+      "ext_in_cny": 2.13,
+      "site_out": 16,
+      "ext_out_cny": 8.52,
+      "ext_in_usd": 0.3,
+      "diff_pct": -46.8,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5.5-pro",
+      "name": "GPT-5.5 Pro",
+      "src": "litellm",
+      "site_in": 106,
+      "ext_in_cny": 213,
+      "site_out": 426,
+      "ext_out_cny": 1278,
+      "ext_in_usd": 30,
+      "diff_pct": 100.9,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5.5-pro",
+      "name": "GPT-5.5 Pro",
+      "src": "openrouter",
+      "site_in": 106,
+      "ext_in_cny": 213,
+      "site_out": 426,
+      "ext_out_cny": 1278,
+      "ext_in_usd": 30,
+      "diff_pct": 100.9,
+      "within_5pct": false
+    },
+    {
+      "id": "o3",
+      "name": "o3",
+      "src": "litellm",
+      "site_in": 142,
+      "ext_in_cny": 14.2,
+      "site_out": 568,
+      "ext_out_cny": 56.8,
+      "ext_in_usd": 2,
+      "diff_pct": -90,
+      "within_5pct": false
+    },
+    {
+      "id": "o3-pro",
+      "name": "o3 Pro",
+      "src": "litellm",
+      "site_in": 1136,
+      "ext_in_cny": 142,
+      "site_out": 4544,
+      "ext_out_cny": 568,
+      "ext_in_usd": 20,
+      "diff_pct": -87.5,
+      "within_5pct": false
+    },
+    {
+      "id": "o3-mini",
+      "name": "o3 mini",
+      "src": "litellm",
+      "site_in": 11.4,
+      "ext_in_cny": 7.81,
+      "site_out": 45.5,
+      "ext_out_cny": 31.24,
+      "ext_in_usd": 1.1,
+      "diff_pct": -31.5,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5",
+      "name": "GPT-5",
+      "src": "litellm",
+      "site_in": 14.2,
+      "ext_in_cny": 8.875,
+      "site_out": 113,
+      "ext_out_cny": 71,
+      "ext_in_usd": 1.25,
+      "diff_pct": -37.5,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-5",
+      "name": "GPT-5",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 8.875,
+      "site_out": 113,
+      "ext_out_cny": 71,
+      "ext_in_usd": 1.25,
+      "diff_pct": -37.5,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "src": "litellm",
+      "site_in": 7.1,
+      "ext_in_cny": 17.75,
+      "site_out": 28.4,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2.5,
+      "diff_pct": 150,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "src": "openrouter",
+      "site_in": 7.1,
+      "ext_in_cny": 17.75,
+      "site_out": 28.4,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2.5,
+      "diff_pct": 150,
+      "within_5pct": false
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "src": "litellm",
+      "site_in": 5.7,
+      "ext_in_cny": 8.875,
+      "site_out": 57,
+      "ext_out_cny": 71,
+      "ext_in_usd": 1.25,
+      "diff_pct": 55.7,
+      "within_5pct": false
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "src": "litellm",
+      "site_in": 0.85,
+      "ext_in_cny": 2.13,
+      "site_out": 5.7,
+      "ext_out_cny": 17.75,
+      "ext_in_usd": 0.3,
+      "diff_pct": 150.6,
+      "within_5pct": false
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "src": "litellm",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "jamba-1.5-large",
+      "name": "Jamba 1.5 Large",
+      "src": "litellm",
+      "site_in": 2.8,
+      "ext_in_cny": 14.2,
+      "site_out": 11.3,
+      "ext_out_cny": 56.8,
+      "ext_in_usd": 2,
+      "diff_pct": 407.1,
+      "within_5pct": false
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "src": "litellm",
+      "site_in": 56.8,
+      "ext_in_cny": 56.8,
+      "site_out": 284,
+      "ext_out_cny": 284,
+      "ext_in_usd": 8,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "src": "openrouter",
+      "site_in": 56.8,
+      "ext_in_cny": 56.8,
+      "site_out": 284,
+      "ext_out_cny": 284,
+      "ext_in_usd": 8,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "src": "litellm",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "src": "litellm",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "src": "litellm",
+      "site_in": 7.1,
+      "ext_in_cny": 7.1,
+      "site_out": 35.5,
+      "ext_out_cny": 35.5,
+      "ext_in_usd": 1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "src": "openrouter",
+      "site_in": 7.1,
+      "ext_in_cny": 7.1,
+      "site_out": 35.5,
+      "ext_out_cny": 35.5,
+      "ext_in_usd": 1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "src": "litellm",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "src": "litellm",
+      "site_in": 0.71,
+      "ext_in_cny": 0.71,
+      "site_out": 3.55,
+      "ext_out_cny": 3.55,
+      "ext_in_usd": 0.1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "src": "openrouter",
+      "site_in": 0.71,
+      "ext_in_cny": 0.71,
+      "site_out": 3.55,
+      "ext_out_cny": 3.55,
+      "ext_in_usd": 0.1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-5.6-cyber",
+      "name": "GPT-5.6 Cyber",
+      "src": "litellm",
+      "site_in": 88.75,
+      "ext_in_cny": 88.75,
+      "site_out": 532.5,
+      "ext_out_cny": 532.5,
+      "ext_in_usd": 12.5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gpt-5.6-cyber",
+      "name": "GPT-5.6 Cyber",
+      "src": "openrouter",
+      "site_in": 88.75,
+      "ext_in_cny": 88.75,
+      "site_out": 532.5,
+      "ext_out_cny": 532.5,
+      "ext_in_usd": 12.5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "src": "litellm",
+      "site_in": 28.4,
+      "ext_in_cny": 28.4,
+      "site_out": 142,
+      "ext_out_cny": 142,
+      "ext_in_usd": 4,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "src": "openrouter",
+      "site_in": 28.4,
+      "ext_in_cny": 28.4,
+      "site_out": 142,
+      "ext_out_cny": 142,
+      "ext_in_usd": 4,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "src": "litellm",
+      "site_in": 35.5,
+      "ext_in_cny": 35.5,
+      "site_out": 177.5,
+      "ext_out_cny": 177.5,
+      "ext_in_usd": 5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "src": "openrouter",
+      "site_in": 35.5,
+      "ext_in_cny": 35.5,
+      "site_out": 177.5,
+      "ext_out_cny": 177.5,
+      "ext_in_usd": 5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "src": "litellm",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 71,
+      "ext_out_cny": 71,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "src": "litellm",
+      "site_in": 0.71,
+      "ext_in_cny": 0.71,
+      "site_out": 3.55,
+      "ext_out_cny": 3.55,
+      "ext_in_usd": 0.1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "src": "openrouter",
+      "site_in": 0.71,
+      "ext_in_cny": 0.71,
+      "site_out": 3.55,
+      "ext_out_cny": 3.55,
+      "ext_in_usd": 0.1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "src": "litellm",
+      "site_in": 56.8,
+      "ext_in_cny": 56.8,
+      "site_out": 284,
+      "ext_out_cny": 284,
+      "ext_in_usd": 8,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "src": "openrouter",
+      "site_in": 56.8,
+      "ext_in_cny": 56.8,
+      "site_out": 284,
+      "ext_out_cny": 284,
+      "ext_in_usd": 8,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-fable-5.1",
+      "name": "Claude Fable 5.1",
+      "src": "litellm",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-fable-5.1",
+      "name": "Claude Fable 5.1",
+      "src": "openrouter",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-mythos-5.2",
+      "name": "Claude Mythos 5.2",
+      "src": "litellm",
+      "site_in": 56.8,
+      "ext_in_cny": 56.8,
+      "site_out": 284,
+      "ext_out_cny": 284,
+      "ext_in_usd": 8,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-mythos-5.2",
+      "name": "Claude Mythos 5.2",
+      "src": "openrouter",
+      "site_in": 56.8,
+      "ext_in_cny": 56.8,
+      "site_out": 284,
+      "ext_out_cny": 284,
+      "ext_in_usd": 8,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-mythos-5.1",
+      "name": "Claude Mythos 5.1",
+      "src": "litellm",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "claude-mythos-5.1",
+      "name": "Claude Mythos 5.1",
+      "src": "openrouter",
+      "site_in": 71,
+      "ext_in_cny": 71,
+      "site_out": 355,
+      "ext_out_cny": 355,
+      "ext_in_usd": 10,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "src": "openrouter",
+      "site_in": 21.3,
+      "ext_in_cny": 21.3,
+      "site_out": 106.5,
+      "ext_out_cny": 106.5,
+      "ext_in_usd": 3,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "src": "openrouter",
+      "site_in": 28.4,
+      "ext_in_cny": 28.4,
+      "site_out": 142,
+      "ext_out_cny": 142,
+      "ext_in_usd": 4,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "src": "openrouter",
+      "site_in": 28.4,
+      "ext_in_cny": 28.4,
+      "site_out": 142,
+      "ext_out_cny": 142,
+      "ext_in_usd": 4,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "src": "openrouter",
+      "site_in": 10.65,
+      "ext_in_cny": 10.65,
+      "site_out": 53.25,
+      "ext_out_cny": 53.25,
+      "ext_in_usd": 1.5,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "src": "litellm",
+      "site_in": 5.86,
+      "ext_in_cny": 5.325,
+      "site_out": 29.29,
+      "ext_out_cny": 26.625,
+      "ext_in_usd": 0.75,
+      "diff_pct": -9.1,
+      "within_5pct": false
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "src": "openrouter",
+      "site_in": 5.86,
+      "ext_in_cny": 5.857,
+      "site_out": 29.29,
+      "ext_out_cny": 29.287,
+      "ext_in_usd": 0.825,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "grok-4.7",
+      "name": "Grok 4.7",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 42.6,
+      "ext_out_cny": 42.6,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "grok-4.6",
+      "name": "Grok 4.6",
+      "src": "openrouter",
+      "site_in": 14.2,
+      "ext_in_cny": 14.2,
+      "site_out": 42.6,
+      "ext_out_cny": 42.6,
+      "ext_in_usd": 2,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "grok-4.3",
+      "name": "Grok 4.3",
+      "src": "openrouter",
+      "site_in": 8.88,
+      "ext_in_cny": 8.875,
+      "site_out": 17.75,
+      "ext_out_cny": 17.75,
+      "ext_in_usd": 1.25,
+      "diff_pct": -0.1,
+      "within_5pct": true
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "src": "openrouter",
+      "site_in": 28.4,
+      "ext_in_cny": 28.4,
+      "site_out": 142,
+      "ext_out_cny": 142,
+      "ext_in_usd": 4,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "muse-spark-1.3",
+      "name": "Muse Spark 1.3",
+      "src": "openrouter",
+      "site_in": 8.88,
+      "ext_in_cny": 8.875,
+      "site_out": 30.18,
+      "ext_out_cny": 30.175,
+      "ext_in_usd": 1.25,
+      "diff_pct": -0.1,
+      "within_5pct": true
+    },
+    {
+      "id": "muse-ember",
+      "name": "Muse Ember",
+      "src": "openrouter",
+      "site_in": 0.71,
+      "ext_in_cny": 0.71,
+      "site_out": 3.55,
+      "ext_out_cny": 3.55,
+      "ext_in_usd": 0.1,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "muse-glimmer-30b",
+      "name": "Muse Glimmer 30B",
+      "src": "openrouter",
+      "site_in": 2.13,
+      "ext_in_cny": 0.923,
+      "site_out": 8.52,
+      "ext_out_cny": 6.39,
+      "ext_in_usd": 0.13,
+      "diff_pct": -56.7,
+      "within_5pct": false
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4-Max",
+      "src": "openrouter",
+      "site_in": 10.08,
+      "ext_in_cny": 10.117,
+      "site_out": 30.32,
+      "ext_out_cny": 30.353,
+      "ext_in_usd": 1.425,
+      "diff_pct": 0.4,
+      "within_5pct": true
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "src": "openrouter",
+      "site_in": 9.94,
+      "ext_in_cny": 9.94,
+      "site_out": 31.24,
+      "ext_out_cny": 31.24,
+      "ext_in_usd": 1.4,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "src": "openrouter",
+      "site_in": 0.36,
+      "ext_in_cny": 0.355,
+      "site_out": 3.41,
+      "ext_out_cny": 3.408,
+      "ext_in_usd": 0.05,
+      "diff_pct": -1.4,
+      "within_5pct": true
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "NVIDIA Nemotron 3.5 Lightning",
+      "src": "openrouter",
+      "site_in": 0.43,
+      "ext_in_cny": 0.213,
+      "site_out": 1.14,
+      "ext_out_cny": 1.065,
+      "ext_in_usd": 0.03,
+      "diff_pct": -50.5,
+      "within_5pct": false
+    },
+    {
+      "id": "sonar-pro",
+      "name": "Perplexity Sonar Pro",
+      "src": "openrouter",
+      "site_in": 21.3,
+      "ext_in_cny": 21.3,
+      "site_out": 106.5,
+      "ext_out_cny": 106.5,
+      "ext_in_usd": 3,
+      "diff_pct": 0,
+      "within_5pct": true
+    },
+    {
+      "id": "hermes-4-405b",
+      "name": "Nous Hermes 4 405B",
+      "src": "openrouter",
+      "site_in": 7.1,
+      "ext_in_cny": 7.1,
+      "site_out": 21.3,
+      "ext_out_cny": 21.3,
+      "ext_in_usd": 1,
+      "diff_pct": 0,
+      "within_5pct": true
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "vendor": "深度求索",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 4.7,
+        "output_per_m": 14.1,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 1.32,
+        "output_per_m": 3.96,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 0.8882,
+        "output_per_m": 1.5075,
+        "ctx": 1048576,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "vendor": "深度求索",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 1.1,
+        "output_per_m": 4.3,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 0.3,
+        "output_per_m": 1.2,
+        "max_input": 1000000
+      },
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.8-max",
+      "name": "Qwen3.8-Max",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 24,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.7-plus",
+      "name": "Qwen3.7-Plus",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.32,
+        "output_per_m": 1.28,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "qwen3.8-flash",
+      "name": "Qwen3.8-Flash",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 2.7,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.15,
+        "output_per_m": 0.47,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "qwen3.8-omni",
+      "name": "Qwen3.8-Omni-Flash",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 3.2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 13,
+        "output_per_m": 68,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.21,
+        "output_per_m": 8.1,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 24,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.192,
+        "output_per_m": 15.9,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "name": "Kimi K2.7 Code",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 16,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.63,
+        "output_per_m": 3.5,
+        "ctx": 262144,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 8,
+        "output_per_m": 28,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.0697,
+        "output_per_m": 1.4,
+        "ctx": 1048576,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 2.8,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.042,
+        "output_per_m": 0.184,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-5.3-flashx",
+      "name": "GLM-5.3-FlashX",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 7,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.37,
+        "output_per_m": 1.25,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 8,
+        "output_per_m": 28,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.62,
+        "output_per_m": 2.42,
+        "ctx": 1048576,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "doubao-seed-2.1-pro",
+      "name": "豆包 Seed 2.1 Pro",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 30,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.1-lite",
+      "name": "豆包 Seed 2.1 Lite",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 2.7,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.1-turbo",
+      "name": "豆包 Seed 2.1 Turbo",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2-code",
+      "name": "豆包 Seed 2.0 Code",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 3.2,
+        "output_per_m": 16,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-a13b",
+      "name": "腾讯混元 A13B",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0.5,
+        "output_per_m": 2,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "minimax-m3.1",
+      "name": "MiniMax M3.1",
+      "vendor": "MiniMax",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 512000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "ernie-5.0",
+      "name": "文心一言 5.0",
+      "vendor": "百度",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 16,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5.5",
+      "name": "GPT-5.5",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 35.5,
+        "output_per_m": 213,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 5,
+        "output_per_m": 30,
+        "max_input": 1050000
+      },
+      "openrouter": {
+        "input_per_m": 5,
+        "output_per_m": 30,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      },
+      "ctx_conflict": {
+        "site": 400000,
+        "openrouter": 1050000,
+        "ratio": 2.625
+      }
+    },
+    {
+      "id": "claude-opus-4.6",
+      "name": "Claude Opus 4.6",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 35,
+        "output_per_m": 177,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 5,
+        "output_per_m": 25,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 5,
+        "output_per_m": 25,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-fable-5",
+      "name": "Claude Fable 5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 71,
+        "output_per_m": 355,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-mythos-5",
+      "name": "Claude Mythos 5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 71,
+        "output_per_m": 355,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "name": "Claude Sonnet 4.6",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 21,
+        "output_per_m": 106,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-haiku-4.5",
+      "name": "Claude Haiku 4.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 2,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 7,
+        "output_per_m": 35,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 1,
+        "output_per_m": 5,
+        "max_input": 200000
+      },
+      "openrouter": {
+        "input_per_m": 1,
+        "output_per_m": 5,
+        "ctx": 200000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-3.5-pro",
+      "name": "Gemini 3.5 Pro",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 14,
+        "output_per_m": 85,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 3.5,
+        "output_per_m": 21,
+        "conf": "est"
+      },
+      "litellm": {
+        "input_per_m": 1.5,
+        "output_per_m": 9,
+        "max_input": 1048576
+      },
+      "openrouter": {
+        "input_per_m": 1.5,
+        "output_per_m": 9,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "grok-5",
+      "name": "Grok 5",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 512000,
+      "site": {
+        "input_per_m": 21,
+        "output_per_m": 106,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-4.5-maverick",
+      "name": "Llama 4.5 Maverick",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-large-3",
+      "name": "Mistral Large 3",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 14,
+        "output_per_m": 42,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "glm-4.7-flash",
+      "name": "GLM-4.7-Flash",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 1,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.0605,
+        "output_per_m": 0.4,
+        "ctx": 131072,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 200000,
+        "openrouter": 131072,
+        "ratio": 0.655
+      }
+    },
+    {
+      "id": "qwen3.8-coder",
+      "name": "Qwen3.8-Coder",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 16,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.7-turbo",
+      "name": "Qwen3.7-Turbo",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 1,
+        "output_per_m": 4,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "kimi-k2.6",
+      "name": "Kimi K2.6",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.65,
+        "output_per_m": 3.41,
+        "ctx": 262144,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-5.1",
+      "name": "GLM-5.1",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 24,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.4,
+        "output_per_m": 4.4,
+        "ctx": 204800,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-5v-turbo",
+      "name": "GLM-5V-Turbo",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 5,
+        "output_per_m": 22,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.2,
+        "output_per_m": 4,
+        "ctx": 202752,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": false
+      },
+      "ctx_conflict": {
+        "site": 128000,
+        "openrouter": 202752,
+        "ratio": 1.584
+      }
+    },
+    {
+      "id": "glm-ocr",
+      "name": "GLM-OCR",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 32000,
+      "site": {
+        "input_per_m": 0.2,
+        "output_per_m": 0.2,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.0-mini",
+      "name": "豆包 Seed 2.0 Mini",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0.2,
+        "output_per_m": 2,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-evolving",
+      "name": "豆包 Seed Evolving",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 30,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-t1",
+      "name": "腾讯混元 T1",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1-Flash",
+      "vendor": "MiniMax",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 512000,
+      "site": {
+        "input_per_m": 0.5,
+        "output_per_m": 2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.15,
+        "output_per_m": 0.6,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 512000,
+        "openrouter": 1048576,
+        "ratio": 2.048
+      }
+    },
+    {
+      "id": "ernie-4.5-turbo",
+      "name": "文心一言 4.5 Turbo",
+      "vendor": "百度",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 3.2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "step-3",
+      "name": "Step-3",
+      "vendor": "阶跃星辰",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "sensenova-5.5",
+      "name": "日日新 5.5",
+      "vendor": "商汤",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 16,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "spark-x1",
+      "name": "讯飞星火 X1",
+      "vendor": "科大讯飞",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "yi-large",
+      "name": "Yi-Large",
+      "vendor": "零一万物",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 32000,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5.5-mini",
+      "name": "GPT-5.5 mini",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 7,
+        "output_per_m": 42,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5.1",
+      "name": "GPT-5.1",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 18,
+        "output_per_m": 106,
+        "conf": "est"
+      },
+      "litellm": {
+        "input_per_m": 1.25,
+        "output_per_m": 10,
+        "max_input": 272000
+      },
+      "openrouter": {
+        "input_per_m": 1.25,
+        "output_per_m": 10,
+        "ctx": 400000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 1.4,
+        "output_per_m": 7,
+        "conf": "est"
+      },
+      "litellm": {
+        "input_per_m": 0.3,
+        "output_per_m": 2.5,
+        "max_input": 1048576
+      },
+      "openrouter": {
+        "input_per_m": 0.3,
+        "output_per_m": 2.5,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-3-pro",
+      "name": "Gemini 3 Pro",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 25,
+        "output_per_m": 150,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "grok-4.1-fast",
+      "name": "Grok 4.1 Fast",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 3,
+      "ctx": 2000000,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 21,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-4.5-scout",
+      "name": "Llama 4.5 Scout",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 2,
+      "ctx": 10000000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-medium-3",
+      "name": "Mistral Medium 3",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 5,
+        "output_per_m": 15,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "command-a",
+      "name": "Command A",
+      "vendor": "Cohere",
+      "country": "CA",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 17,
+        "output_per_m": 70,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 2.5,
+        "output_per_m": 10,
+        "ctx": 256000,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "phi-5",
+      "name": "Phi-5",
+      "vendor": "Microsoft",
+      "country": "US",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 1.4,
+        "output_per_m": 5.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nova-premier",
+      "name": "Amazon Nova Premier",
+      "vendor": "Amazon",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 12,
+        "output_per_m": 48,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.8-turbo",
+      "name": "Qwen3.8-Turbo",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 1.2,
+        "output_per_m": 4.8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.8-vl",
+      "name": "Qwen3.8-VL",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-coder-plus",
+      "name": "Qwen3-Coder-Plus",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-235b-a22b",
+      "name": "Qwen3-235B-A22B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-32b",
+      "name": "Qwen3-32B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.08,
+        "output_per_m": 0.28,
+        "ctx": 131072,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "deepseek-v4-lite",
+      "name": "DeepSeek V4 Lite",
+      "vendor": "深度求索",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.9,
+        "output_per_m": 3.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "deepseek-v3.2",
+      "name": "DeepSeek V3.2",
+      "vendor": "深度求索",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.28,
+        "output_per_m": 0.42,
+        "ctx": 163840,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 131072,
+        "openrouter": 163840,
+        "ratio": 1.25
+      }
+    },
+    {
+      "id": "kimi-k3-turbo",
+      "name": "Kimi K3 Turbo",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 16,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "kimi-k2.5",
+      "name": "Kimi K2.5",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.5,
+        "output_per_m": 2.5,
+        "ctx": 262144,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-5.3-air",
+      "name": "GLM-5.3-Air",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 2.8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "glm-5v",
+      "name": "GLM-5V",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 24,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "glm-4.6v",
+      "name": "GLM-4.6V",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.3,
+        "output_per_m": 0.9,
+        "ctx": 131072,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "glm-4.5-air",
+      "name": "GLM-4.5-Air",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.2,
+        "output_per_m": 1.1,
+        "ctx": 131072,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "doubao-seed-2.0-pro",
+      "name": "豆包 Seed 2.0 Pro",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 512000,
+      "site": {
+        "input_per_m": 5,
+        "output_per_m": 24,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.0-lite",
+      "name": "豆包 Seed 2.0 Lite",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0.6,
+        "output_per_m": 2.4,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.0-turbo",
+      "name": "豆包 Seed 2.0 Turbo",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-turbos",
+      "name": "混元 Turbo S",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-vision",
+      "name": "混元 Vision",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 2.4,
+        "output_per_m": 9.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "minimax-m2.5",
+      "name": "MiniMax M2.5",
+      "vendor": "MiniMax",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 512000,
+      "site": {
+        "input_per_m": 1.8,
+        "output_per_m": 7.2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.3,
+        "output_per_m": 1.2,
+        "ctx": 65536,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 512000,
+        "openrouter": 65536,
+        "ratio": 0.128
+      }
+    },
+    {
+      "id": "ernie-speed",
+      "name": "文心 Speed",
+      "vendor": "百度",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.4,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "step-2",
+      "name": "Step-2",
+      "vendor": "阶跃星辰",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 5,
+        "output_per_m": 20,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "sensenova-5",
+      "name": "SenseNova 5",
+      "vendor": "商汤",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "spark-4-ultra",
+      "name": "讯飞星火 4.0 Ultra",
+      "vendor": "科大讯飞",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 24,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "yi-lightning",
+      "name": "Yi-Lightning",
+      "vendor": "零一万物",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 32768,
+      "site": {
+        "input_per_m": 0.5,
+        "output_per_m": 2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "baichuan-4",
+      "name": "百川 4",
+      "vendor": "百川智能",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "longcat-flash",
+      "name": "LongCat Flash",
+      "vendor": "美团",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mimo-7b",
+      "name": "Xiaomi MiMo-7B",
+      "vendor": "小米",
+      "country": "CN",
+      "tier": 1,
+      "ctx": 32768,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5.5-nano",
+      "name": "GPT-5.5 nano",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.4,
+        "output_per_m": 1.8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "o5",
+      "name": "o5",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 14,
+        "output_per_m": 74,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "o4-mini",
+      "name": "o4-mini",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 3,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 7.8,
+        "output_per_m": 31,
+        "conf": "est"
+      },
+      "litellm": {
+        "input_per_m": 1.1,
+        "output_per_m": 4.4,
+        "max_input": 200000
+      },
+      "openrouter": null,
+      "suggested_conf": "ref"
+    },
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 14,
+        "output_per_m": 56,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "max_input": 1047576
+      },
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "ctx": 1047576,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-opus-4.5",
+      "name": "Claude Opus 4.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 36,
+        "output_per_m": 180,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 5,
+        "output_per_m": 25,
+        "max_input": 200000
+      },
+      "openrouter": {
+        "input_per_m": 5,
+        "output_per_m": 25,
+        "ctx": 200000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 21,
+        "output_per_m": 106,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "max_input": 200000
+      },
+      "openrouter": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      },
+      "ctx_conflict": {
+        "site": 200000,
+        "openrouter": 1000000,
+        "ratio": 5
+      }
+    },
+    {
+      "id": "gemini-3.5-flash-8b",
+      "name": "Gemini 3.5 Flash 8B",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 1,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.5,
+        "output_per_m": 2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemini-3-flash",
+      "name": "Gemini 3 Flash",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemma-3-27b",
+      "name": "Gemma 3 27B",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-4.5-behemoth",
+      "name": "Llama 4.5 Behemoth",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-3.3-70b",
+      "name": "Llama 3.3 70B",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-small-3",
+      "name": "Mistral Small 3",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "codestral-2",
+      "name": "Codestral 2",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 2.1,
+        "output_per_m": 8.5,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "pixtral-large",
+      "name": "Pixtral Large",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "grok-5-mini",
+      "name": "Grok 5 mini",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 3,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 2.5,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "command-r-plus",
+      "name": "Command R+",
+      "vendor": "Cohere",
+      "country": "CA",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 21,
+        "output_per_m": 71,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "phi-4",
+      "name": "Phi-4",
+      "vendor": "Microsoft",
+      "country": "US",
+      "tier": 2,
+      "ctx": 16000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.07,
+        "output_per_m": 0.14,
+        "ctx": 16384,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "nova-pro",
+      "name": "Amazon Nova Pro",
+      "vendor": "Amazon",
+      "country": "US",
+      "tier": 3,
+      "ctx": 300000,
+      "site": {
+        "input_per_m": 5.7,
+        "output_per_m": 24,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nova-lite",
+      "name": "Amazon Nova Lite",
+      "vendor": "Amazon",
+      "country": "US",
+      "tier": 2,
+      "ctx": 300000,
+      "site": {
+        "input_per_m": 0.4,
+        "output_per_m": 1.7,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "jamba-2",
+      "name": "Jamba 2",
+      "vendor": "AI21",
+      "country": "IL",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nemotron-4-340b",
+      "name": "Nemotron-4 340B",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "tier": 2,
+      "ctx": 4096,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-8b",
+      "name": "Qwen3-8B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-14b",
+      "name": "Qwen3-14B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.12,
+        "output_per_m": 0.24,
+        "ctx": 40960,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 256000,
+        "openrouter": 40960,
+        "ratio": 0.16
+      }
+    },
+    {
+      "id": "qwen3-72b",
+      "name": "Qwen3-72B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-vl-32b",
+      "name": "Qwen3-VL-32B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3-omni-7b",
+      "name": "Qwen3-Omni-7B",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "kimi-k3-mini",
+      "name": "Kimi K3 Mini",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 3,
+        "output_per_m": 12,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "glm-5.3-flash-lite",
+      "name": "GLM-5.3-Flash-Lite",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.4,
+        "output_per_m": 1.4,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.1-mini",
+      "name": "豆包 Seed 2.1 Mini",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.4,
+        "output_per_m": 1.8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-large",
+      "name": "混元 Large",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3",
+      "vendor": "MiniMax",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 16,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.3,
+        "output_per_m": 1.2,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "spark-x1-mini",
+      "name": "讯飞星火 X1 Mini",
+      "vendor": "科大讯飞",
+      "country": "CN",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0.8,
+        "output_per_m": 3.2,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5.5-pro",
+      "name": "GPT-5.5 Pro",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 106,
+        "output_per_m": 426,
+        "conf": "est"
+      },
+      "litellm": {
+        "input_per_m": 30,
+        "output_per_m": 180,
+        "max_input": 1050000
+      },
+      "openrouter": {
+        "input_per_m": 30,
+        "output_per_m": 180,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-5.5-codex",
+      "name": "GPT-5.5 Codex",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 35.5,
+        "output_per_m": 213,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "o5-pro",
+      "name": "o5 Pro",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 71,
+        "output_per_m": 284,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-4.5-maverick-17b",
+      "name": "Llama 4.5 Maverick 17B",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 2,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-large-3-instruct",
+      "name": "Mistral Large 3 Instruct",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 14,
+        "output_per_m": 42,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "magistral-medium",
+      "name": "Magistral Medium",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 10,
+        "output_per_m": 30,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "phi-4-mini",
+      "name": "Phi-4 Mini",
+      "vendor": "Microsoft",
+      "country": "US",
+      "tier": 1,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemma-3-9b",
+      "name": "Gemma 3 9B",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 2,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "grok-4",
+      "name": "Grok 4",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 22.6,
+        "output_per_m": 113,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "grok-4-heavy",
+      "name": "Grok 4 Heavy",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 90.4,
+        "output_per_m": 452,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "o3",
+      "name": "o3",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 142,
+        "output_per_m": 568,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "max_input": 200000
+      },
+      "openrouter": null
+    },
+    {
+      "id": "o3-pro",
+      "name": "o3 Pro",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 1136,
+        "output_per_m": 4544,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 20,
+        "output_per_m": 80,
+        "max_input": 200000
+      },
+      "openrouter": null
+    },
+    {
+      "id": "o3-mini",
+      "name": "o3 mini",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 11.4,
+        "output_per_m": 45.5,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 1.1,
+        "output_per_m": 4.4,
+        "max_input": 200000
+      },
+      "openrouter": null
+    },
+    {
+      "id": "o4",
+      "name": "o4",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 71,
+        "output_per_m": 284,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5",
+      "name": "GPT-5",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 113,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 1.25,
+        "output_per_m": 10,
+        "max_input": 272000
+      },
+      "openrouter": {
+        "input_per_m": 1.25,
+        "output_per_m": 10,
+        "ctx": 400000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-5-thinking",
+      "name": "GPT-5 Thinking",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 227,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 7.1,
+        "output_per_m": 28.4,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 2.5,
+        "output_per_m": 10,
+        "max_input": 128000
+      },
+      "openrouter": {
+        "input_per_m": 2.5,
+        "output_per_m": 10,
+        "ctx": 128000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 5.7,
+        "output_per_m": 57,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 1.25,
+        "output_per_m": 10,
+        "max_input": 1048576
+      },
+      "openrouter": null
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 3,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 0.85,
+        "output_per_m": 5.7,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 0.3,
+        "output_per_m": 2.5,
+        "max_input": 1048576
+      },
+      "openrouter": null
+    },
+    {
+      "id": "gemini-3.5-ultra",
+      "name": "Gemini 3.5 Ultra",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 42.6,
+        "output_per_m": 340.8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemini-3.5-thinking",
+      "name": "Gemini 3.5 Thinking",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 227,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemma-4",
+      "name": "Gemma 4",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 2,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "claude-3.7-sonnet",
+      "name": "Claude 3.7 Sonnet",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 21.3,
+        "output_per_m": 106.5,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 71,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      },
+      "ctx_conflict": {
+        "site": 400000,
+        "openrouter": 1000000,
+        "ratio": 2.5
+      }
+    },
+    {
+      "id": "claude-haiku-5",
+      "name": "Claude Haiku 5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 3,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 4.6,
+        "output_per_m": 22.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-4-scout",
+      "name": "Llama 4 Scout",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 3,
+      "ctx": 10000000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.3,
+        "ctx": 1310720,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 10000000,
+        "openrouter": 1310720,
+        "ratio": 0.131
+      }
+    },
+    {
+      "id": "llama-4-maverick",
+      "name": "Llama 4 Maverick",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 3,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.35,
+        "output_per_m": 1,
+        "ctx": 524288,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      },
+      "ctx_conflict": {
+        "site": 1000000,
+        "openrouter": 524288,
+        "ratio": 0.524
+      }
+    },
+    {
+      "id": "llama-3.1-405b",
+      "name": "Llama 3.1 405B",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-large-2",
+      "name": "Mistral Large 2",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 5.7,
+        "output_per_m": 17.1,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-nemo",
+      "name": "Mistral Nemo",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 2,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.029,
+        "output_per_m": 0.03,
+        "ctx": 131072,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "mistral-7b",
+      "name": "Mistral 7B",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 1,
+      "ctx": 32768,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nova-micro",
+      "name": "Amazon Nova Micro",
+      "vendor": "Amazon",
+      "country": "US",
+      "tier": 1,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 0.17,
+        "output_per_m": 0.71,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nova-2-lite",
+      "name": "Amazon Nova 2 Lite",
+      "vendor": "Amazon",
+      "country": "US",
+      "tier": 3,
+      "ctx": 300000,
+      "site": {
+        "input_per_m": 0.7,
+        "output_per_m": 2.8,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "phi-5-mini",
+      "name": "Phi-5 Mini",
+      "vendor": "Microsoft",
+      "country": "US",
+      "tier": 1,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0.7,
+        "output_per_m": 5.7,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "phi-3.5-mini",
+      "name": "Phi-3.5 Mini",
+      "vendor": "Microsoft",
+      "country": "US",
+      "tier": 1,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "command-r",
+      "name": "Command R",
+      "vendor": "Cohere",
+      "country": "CA",
+      "tier": 3,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 2.8,
+        "output_per_m": 11.3,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "command-rerank",
+      "name": "Command Rerank",
+      "vendor": "Cohere",
+      "country": "CA",
+      "tier": 2,
+      "ctx": 4096,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nemotron-5",
+      "name": "Nemotron 5",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "tier": 3,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-nemotron",
+      "name": "Llama Nemotron",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "tier": 4,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "granite-4",
+      "name": "Granite 4",
+      "vendor": "IBM",
+      "country": "US",
+      "tier": 3,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "foundation-model-3",
+      "name": "Apple Foundation Models 3",
+      "vendor": "Apple",
+      "country": "US",
+      "tier": 3,
+      "ctx": 65536,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "falcon-180b",
+      "name": "Falcon 180B",
+      "vendor": "TII",
+      "country": "AE",
+      "tier": 3,
+      "ctx": 8192,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hyperclova-x",
+      "name": "HyperCLOVA X",
+      "vendor": "Naver",
+      "country": "KR",
+      "tier": 4,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 2.8,
+        "output_per_m": 11.3,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "solar-pro",
+      "name": "Upstage Solar Pro",
+      "vendor": "Upstage",
+      "country": "KR",
+      "tier": 3,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 2.8,
+        "output_per_m": 11.3,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "sakana-ai-8b",
+      "name": "Sakana AI 8B",
+      "vendor": "Sakana AI",
+      "country": "JP",
+      "tier": 2,
+      "ctx": 32768,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "rakuten-ai",
+      "name": "Rakuten AI",
+      "vendor": "Rakuten",
+      "country": "JP",
+      "tier": 3,
+      "ctx": 32768,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "jamba-1.5-large",
+      "name": "Jamba 1.5 Large",
+      "vendor": "AI21",
+      "country": "IL",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 2.8,
+        "output_per_m": 11.3,
+        "conf": "est"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 8,
+        "max_input": 256000
+      },
+      "openrouter": null
+    },
+    {
+      "id": "jamba-2-pro",
+      "name": "Jamba 2 Pro",
+      "vendor": "AI21",
+      "country": "IL",
+      "tier": 4,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 3.4,
+        "output_per_m": 13.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "llama-4-maverick-full",
+      "name": "Llama 4 Maverick 400B",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gemini-3-ultra-preview",
+      "name": "Gemini 3 Ultra (Preview)",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 56.8,
+        "output_per_m": 454.4,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-5.5-ultra",
+      "name": "GPT-5.5 Ultra",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 5,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 213,
+        "output_per_m": 852,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "solar-pro-2",
+      "name": "Upstage Solar Pro 2",
+      "vendor": "Upstage",
+      "country": "KR",
+      "tier": 4,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 4.6,
+        "output_per_m": 18.4,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "falcon-h1-34b",
+      "name": "Falcon H1 34B",
+      "vendor": "TII",
+      "country": "AE",
+      "tier": 3,
+      "ctx": 32768,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "command-a-2025",
+      "name": "Command A (2025)",
+      "vendor": "Cohere",
+      "country": "CA",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 5.7,
+        "output_per_m": 22.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "glm-5.3-thinking",
+      "name": "GLM-5.3-Thinking",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 12,
+        "output_per_m": 36,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "glm-5.3-vision",
+      "name": "GLM-5.3-Vision",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 10,
+        "output_per_m": 30,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.8-max-thinking",
+      "name": "Qwen3.8-Max-Thinking",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 12,
+        "output_per_m": 48,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "qwen3.8-max-vl",
+      "name": "Qwen3.8-Max-VL",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 10,
+        "output_per_m": 40,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "deepseek-v4-pro-thinking",
+      "name": "DeepSeek V4 Pro 思考版",
+      "vendor": "深度求索",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 8,
+        "output_per_m": 32,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "kimi-k3.1-pro-thinking",
+      "name": "Kimi K3.1 Pro 思考版",
+      "vendor": "月之暗面",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 26,
+        "output_per_m": 136,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "doubao-seed-2.1-pro-thinking",
+      "name": "豆包 Seed 2.1 Pro 思考版",
+      "vendor": "字节跳动",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 12,
+        "output_per_m": 60,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "minimax-m3.1-thinking",
+      "name": "MiniMax M3.1 思考版",
+      "vendor": "MiniMax",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 8,
+        "output_per_m": 32,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "ernie-5.0-thinking",
+      "name": "文心一言 5.0 Thinking",
+      "vendor": "百度",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 4,
+        "output_per_m": 12,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-t1-thinking",
+      "name": "腾讯混元 T1 思考版",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 6,
+        "output_per_m": 24,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "mistral-large-4",
+      "name": "Mistral Large 4",
+      "vendor": "Mistral AI",
+      "country": "EU",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 22.7,
+        "output_per_m": 91,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "command-a-max",
+      "name": "Command A Max",
+      "vendor": "Cohere",
+      "country": "CA",
+      "tier": 5,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 113.6,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "jamba-2-ultra",
+      "name": "Jamba 2 Ultra",
+      "vendor": "AI21",
+      "country": "IL",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 17,
+        "output_per_m": 68,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "grok-5-thinking",
+      "name": "Grok 5 Thinking",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 256000,
+      "site": {
+        "input_per_m": 35.5,
+        "output_per_m": 213,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "solar-pro-2-ultra",
+      "name": "Upstage Solar Pro 2 Ultra",
+      "vendor": "Upstage",
+      "country": "KR",
+      "tier": 5,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 18,
+        "output_per_m": 72,
+        "conf": "est"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "foundation-model-4",
+      "name": "Apple Foundation Models 4",
+      "vendor": "Apple",
+      "country": "US",
+      "tier": 5,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 0,
+        "output_per_m": 0,
+        "conf": "official"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1050000,
+      "site": {
+        "input_per_m": 56.8,
+        "output_per_m": 284,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 8,
+        "output_per_m": 40,
+        "max_input": 922000
+      },
+      "openrouter": {
+        "input_per_m": 8,
+        "output_per_m": 40,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1050000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 71,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "max_input": 922000
+      },
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1050000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 71,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "max_input": 922000
+      },
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1050000,
+      "site": {
+        "input_per_m": 7.1,
+        "output_per_m": 35.5,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 1,
+        "output_per_m": 5,
+        "max_input": 922000
+      },
+      "openrouter": {
+        "input_per_m": 1,
+        "output_per_m": 5,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1050000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 71,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "max_input": 922000
+      },
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1050000,
+      "site": {
+        "input_per_m": 0.71,
+        "output_per_m": 3.55,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "max_input": 922000
+      },
+      "openrouter": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "ctx": 1050000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gpt-5.6-cyber",
+      "name": "GPT-5.6 Cyber",
+      "vendor": "OpenAI",
+      "country": "US",
+      "tier": 5,
+      "ctx": 400000,
+      "site": {
+        "input_per_m": 88.75,
+        "output_per_m": 532.5,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 12.5,
+        "output_per_m": 75,
+        "max_input": 272000
+      },
+      "openrouter": {
+        "input_per_m": 12.5,
+        "output_per_m": 75,
+        "ctx": 400000,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 142,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 4,
+        "output_per_m": 20,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 4,
+        "output_per_m": 20,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 35.5,
+        "output_per_m": 177.5,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 5,
+        "output_per_m": 25,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 5,
+        "output_per_m": 25,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 71,
+        "conf": "official"
+      },
+      "litellm": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 10,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.71,
+        "output_per_m": 3.55,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 56.8,
+        "output_per_m": 284,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 8,
+        "output_per_m": 40,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 8,
+        "output_per_m": 40,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-fable-5.1",
+      "name": "Claude Fable 5.1",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 71,
+        "output_per_m": 355,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-mythos-5.2",
+      "name": "Claude Mythos 5.2",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 56.8,
+        "output_per_m": 284,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 8,
+        "output_per_m": 40,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 8,
+        "output_per_m": 40,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "claude-mythos-5.1",
+      "name": "Claude Mythos 5.1",
+      "vendor": "Anthropic",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 71,
+        "output_per_m": 355,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "max_input": 1000000
+      },
+      "openrouter": {
+        "input_per_m": 10,
+        "output_per_m": 50,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 21.3,
+        "output_per_m": 106.5,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 142,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 4,
+        "output_per_m": 20,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 142,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 4,
+        "output_per_m": 20,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 10.65,
+        "output_per_m": 53.25,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.5,
+        "output_per_m": 7.5,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "vendor": "Google",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 5.86,
+        "output_per_m": 29.29,
+        "conf": "ref"
+      },
+      "litellm": {
+        "input_per_m": 0.75,
+        "output_per_m": 3.75,
+        "max_input": 1048576
+      },
+      "openrouter": {
+        "input_per_m": 0.825,
+        "output_per_m": 4.125,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "grok-4.7",
+      "name": "Grok 4.7",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 5,
+      "ctx": 500000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 42.6,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 6,
+        "ctx": 500000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "grok-4.6",
+      "name": "Grok 4.6",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 500000,
+      "site": {
+        "input_per_m": 14.2,
+        "output_per_m": 42.6,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 2,
+        "output_per_m": 6,
+        "ctx": 500000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "grok-4.3",
+      "name": "Grok 4.3",
+      "vendor": "xAI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 8.88,
+        "output_per_m": 17.75,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.25,
+        "output_per_m": 2.5,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+file->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 28.4,
+        "output_per_m": 142,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 4,
+        "output_per_m": 20,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "muse-spark",
+      "name": "Muse Spark",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 8.88,
+        "output_per_m": 30.18,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "muse-spark-1.3",
+      "name": "Muse Spark 1.3",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 8.88,
+        "output_per_m": 30.18,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.25,
+        "output_per_m": 4.25,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "muse-ember",
+      "name": "Muse Ember",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 0.71,
+        "output_per_m": 3.55,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+file+audio+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "muse-glimmer-30b",
+      "name": "Muse Glimmer 30B",
+      "vendor": "Meta",
+      "country": "US",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 2.13,
+        "output_per_m": 8.52,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.13,
+        "output_per_m": 0.9,
+        "ctx": 131072,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4-Max",
+      "vendor": "阿里云百炼",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 10.08,
+        "output_per_m": 30.32,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.425,
+        "output_per_m": 4.275,
+        "ctx": 1000000,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "vendor": "智谱 AI",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 9.94,
+        "output_per_m": 31.24,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1.4,
+        "output_per_m": 4.4,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image+video->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "hunyuan-hy4",
+      "name": "腾讯混元 Hy4",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 5,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 5.89,
+        "output_per_m": 17.75,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hunyuan-hy4-flash",
+      "name": "腾讯混元 Hy4 Flash",
+      "vendor": "腾讯",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.5,
+        "output_per_m": 1.99,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "vendor": "深度求索",
+      "country": "CN",
+      "tier": 4,
+      "ctx": 1000000,
+      "site": {
+        "input_per_m": 0.36,
+        "output_per_m": 3.41,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.05,
+        "output_per_m": 0.48,
+        "ctx": 1048576,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "nemotron-3-ultra",
+      "name": "NVIDIA Nemotron 3 Ultra",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "tier": 4,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 3.55,
+        "output_per_m": 15.26,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "NVIDIA Nemotron 3.5 Lightning",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "tier": 3,
+      "ctx": 262144,
+      "site": {
+        "input_per_m": 0.43,
+        "output_per_m": 1.14,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 0.03,
+        "output_per_m": 0.15,
+        "ctx": 1048576,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    },
+    {
+      "id": "nemotron-3-super-vl",
+      "name": "NVIDIA Nemotron 3.5 Super VL",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "tier": 4,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 1.07,
+        "output_per_m": 3.34,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "reka-core",
+      "name": "Reka Core",
+      "vendor": "Reka AI",
+      "country": "US",
+      "tier": 4,
+      "ctx": 128000,
+      "site": {
+        "input_per_m": 4.26,
+        "output_per_m": 4.26,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "reka-flash",
+      "name": "Reka Flash",
+      "vendor": "Reka AI",
+      "country": "US",
+      "tier": 3,
+      "ctx": 65536,
+      "site": {
+        "input_per_m": 0.71,
+        "output_per_m": 1.42,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "sonar-pro",
+      "name": "Perplexity Sonar Pro",
+      "vendor": "Perplexity",
+      "country": "US",
+      "tier": 4,
+      "ctx": 200000,
+      "site": {
+        "input_per_m": 21.3,
+        "output_per_m": 106.5,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 3,
+        "output_per_m": 15,
+        "ctx": 200000,
+        "modalities": [
+          "text+image->text"
+        ],
+        "open_weight": false
+      }
+    },
+    {
+      "id": "reflection-beam",
+      "name": "Reflection Beam",
+      "vendor": "Reflection AI",
+      "country": "US",
+      "tier": 5,
+      "ctx": 1048576,
+      "site": {
+        "input_per_m": 2.13,
+        "output_per_m": 7.1,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": null
+    },
+    {
+      "id": "hermes-4-405b",
+      "name": "Nous Hermes 4 405B",
+      "vendor": "Nous Research",
+      "country": "US",
+      "tier": 4,
+      "ctx": 131072,
+      "site": {
+        "input_per_m": 7.1,
+        "output_per_m": 21.3,
+        "conf": "ref"
+      },
+      "litellm": null,
+      "openrouter": {
+        "input_per_m": 1,
+        "output_per_m": 3,
+        "ctx": 131072,
+        "modalities": [
+          "text->text"
+        ],
+        "open_weight": true
+      }
+    }
+  ]
+}

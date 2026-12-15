@@ -272,6 +272,11 @@ anon key 是公开的，但必须配合 RLS 使用；**绝对不要把 service_r
     ├─ server/
     │  ├─ worker.js                # Cloudflare 网关：Turnstile + 限流 + 白名单
     │  └─ wrangler.toml
+    ├─ datasets/                   # 开源数据集（不参与构建，见 datasets/README.md）
+    │  ├─ datasets/                #   成品：train-mix.jsonl / prices-merged.json 等
+    │  ├─ raw/                     #   原始数据 27 个文件 22.9MB
+    │  ├─ scripts/                 #   7 个采集与清洗脚本（零依赖，可重跑）
+    │  └─ docs/                    #   采集报告 + 数据来源与许可证
     ├─ .github/workflows/test.yml  # CI：测试 + 构建 + sitemap 校验
     └─ README.md
 

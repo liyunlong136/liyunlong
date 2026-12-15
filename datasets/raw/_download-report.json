@@ -1,0 +1,100 @@
+[
+  {
+    "name": "litellm-model-prices.json",
+    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+    "cat": "pricing",
+    "status": "ok",
+    "bytes": 5609937
+  },
+  {
+    "name": "openrouter-models.json",
+    "url": "https://openrouter.ai/api/v1/models",
+    "cat": "pricing",
+    "status": "ok",
+    "bytes": 936205
+  },
+  {
+    "name": "tokencanopy-price-history.json",
+    "url": "https://raw.githubusercontent.com/tokencanopy/price/main/data/price_history.json",
+    "cat": "pricing",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/tokencanopy/price/main/data/price_history.json"
+  },
+  {
+    "name": "sakd99-price-performance.json",
+    "url": "https://raw.githubusercontent.com/Sakd99/llm-price-performance-dataset/main/data/dataset.json",
+    "cat": "pricing",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/Sakd99/llm-price-performance-dataset/main/data/dataset.json"
+  },
+  {
+    "name": "tokenmargin-2026-pricing.json",
+    "url": "https://raw.githubusercontent.com/bbd4563/tokenmargin-llm-pricing-2026/main/llm-pricing-2026.json",
+    "cat": "pricing",
+    "status": "ok",
+    "bytes": 32702
+  },
+  {
+    "name": "aicostbudget-ai-api-pricing.json",
+    "url": "https://raw.githubusercontent.com/aicostbudget/ai-api-pricing-data/main/data/models.json",
+    "cat": "pricing",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/aicostbudget/ai-api-pricing-data/main/data/models.json"
+  },
+  {
+    "name": "arena-ai-leaderboards.json",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/leaderboards.json",
+    "cat": "benchmark",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/leaderboards.json"
+  },
+  {
+    "name": "arena-llm-leaderboard.csv",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_llm.csv",
+    "cat": "benchmark",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_llm.csv"
+  },
+  {
+    "name": "arena-vision-leaderboard.csv",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_vision.csv",
+    "cat": "benchmark",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_vision.csv"
+  },
+  {
+    "name": "arena-code-leaderboard.csv",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_code.csv",
+    "cat": "benchmark",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_code.csv"
+  },
+  {
+    "name": "arena-text-leaderboard.csv",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_text.csv",
+    "cat": "benchmark",
+    "status": "fail",
+    "error": "HTTP 404 https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/leaderboard_text.csv"
+  },
+  {
+    "name": "gh-issues-litellm.json",
+    "url": "https://api.github.com/repos/BerriAI/litellm/issues?state=all&per_page=100&sort=comments",
+    "cat": "demand",
+    "status": "ok",
+    "bytes": 3302681
+  },
+  {
+    "name": "gh-issues-opencompass.json",
+    "url": "https://api.github.com/repos/open-compass/opencompass/issues?state=all&per_page=100&sort=comments",
+    "cat": "demand",
+    "status": "ok",
+    "bytes": 990298
+  },
+  {
+    "name": "gh-issues-langfuse.json",
+    "url": "https://api.github.com/repos/langfuse/langfuse/issues?state=all&per_page=100&sort=comments",
+    "cat": "demand",
+    "status": "ok",
+    "bytes": 1120917
+  }
+]

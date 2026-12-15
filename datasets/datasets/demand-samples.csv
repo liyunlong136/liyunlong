@@ -1,0 +1,33 @@
+﻿id,repo,title,dims,comments,created_at,url
+1602,llama-cpp,"llama : add Falcon LLM support","",210,2023-05-26T17:45:06Z,https://github.com/ggml-org/llama.cpp/issues/1602
+16207,llama-cpp,"Feature Request: support qwen3-vl series","coding|vision|openweight",151,2025-09-23T21:08:08Z,https://github.com/ggml-org/llama.cpp/issues/16207
+7062,llama-cpp,"Llama3 GGUF conversion with merged LORA Adapter seems to lose training data randomly","coding|audio",147,2024-05-03T19:48:32Z,https://github.com/ggml-org/llama.cpp/issues/7062
+22319,llama-cpp,"Model request: DeepSeek V4 Series","",128,2026-04-24T11:15:18Z,https://github.com/ggml-org/llama.cpp/issues/22319
+21321,llama-cpp,"Eval bug: Gemma 4 generates <unused24> tokens","coding|writing|vision|price|frontend|openweight",109,2026-04-02T17:49:59Z,https://github.com/ggml-org/llama.cpp/issues/21321
+483,open-webui,"feat: OAuth/OIDC","local",54,2024-01-15T17:18:39Z,https://github.com/open-webui/open-webui/issues/483
+12738,langfuse,"MCP Server: Support SSO/OIDC authentication as alternative to static API keys","agent|reasoning",49,2026-03-23T21:43:03Z,https://github.com/langfuse/langfuse/issues/12738
+21893,open-webui,"feat: Thinking mode toggle for Qwen3.5 series","frontend",49,2026-02-26T06:24:18Z,https://github.com/open-webui/open-webui/issues/21893
+1186,hf-tgi,"Model downloads just *hang*","vision",45,2023-10-22T13:26:30Z,https://github.com/huggingface/text-generation-inference/issues/1186
+12228,open-webui,"feat: uploading files without backend processing","vision|longdoc|frontend",41,2025-03-31T09:59:16Z,https://github.com/open-webui/open-webui/issues/12228
+781,hf-tgi,"Add support for AWQ quantized models","",37,2023-08-07T03:10:38Z,https://github.com/huggingface/text-generation-inference/issues/781
+512,hf-tgi,"NTK-Aware Scaled RoPE allows LLaMA models to have extended (8k+) context size without any fine-tuning and minimal perplexity degradation.","coding",33,2023-06-30T05:37:58Z,https://github.com/huggingface/text-generation-inference/issues/512
+3620,open-webui,"enh/issue: performance optimisation","longdoc",31,2024-07-04T01:40:52Z,https://github.com/open-webui/open-webui/issues/3620
+4328,open-webui,"ComfyUI Integration","coding|writing|vision",30,2024-08-03T16:42:12Z,https://github.com/open-webui/open-webui/issues/4328
+601,hf-tgi,"GPTQ Formats that work (and don't)","",30,2023-07-13T07:56:57Z,https://github.com/huggingface/text-generation-inference/issues/601
+2143,hf-tgi,"Unable to load the local model file into LoRA adaptors","coding|local",29,2024-06-28T22:50:56Z,https://github.com/huggingface/text-generation-inference/issues/2143
+1545,hf-tgi,"Template Not Found When Using OpenAI format Chat Completion","coding|writing|vision|local",23,2024-02-09T19:23:07Z,https://github.com/huggingface/text-generation-inference/issues/1545
+1270,openai-cookbook,"[PROBLEM]","",21,2024-07-05T23:23:11Z,https://github.com/openai/openai-cookbook/issues/1270
+832,openai-cookbook,"[SUPPORT] IP egress range for vision API","vision|agent",21,2023-11-08T12:34:07Z,https://github.com/openai/openai-cookbook/issues/832
+405,hf-tgi,"Unable to serve tiiuae/falcon-40b-instruct on EKS G5 nodes","coding|vision",20,2023-06-02T11:39:13Z,https://github.com/huggingface/text-generation-inference/issues/405
+206,hf-tgi,"Issues Running Quantization on A10","coding|vision|reasoning",20,2023-04-19T17:14:30Z,https://github.com/huggingface/text-generation-inference/issues/206
+260,hf-tgi,"Cannot load Vicuna-13B","",17,2023-04-29T08:29:22Z,https://github.com/huggingface/text-generation-inference/issues/260
+480,opencompass,"Gaokao and some datasets appear many zero when I evaluate them [Bug]","coding|vision",16,2023-10-14T06:56:16Z,https://github.com/open-compass/opencompass/issues/480
+1732,opencompass,"[Bug] 微调过的Qwen2.5-7b输出全是感叹号/The output of fine-tuning Qwen2.5-7b is '！！！！！！'","coding|vision|local|reasoning",13,2024-12-03T08:34:05Z,https://github.com/open-compass/opencompass/issues/1732
+160,opencompass,"[Bug] 使用mmbench测试miniGPT4的样例程序报错","coding|vision",13,2023-08-05T09:57:46Z,https://github.com/open-compass/opencompass/issues/160
+371,openai-cookbook,"What are the best parameters for...","writing",13,2023-04-24T22:53:26Z,https://github.com/openai/openai-cookbook/issues/371
+978,opencompass,"[Bug] 增加新的评测数据集遇到了问题","coding",12,2024-03-16T11:20:52Z,https://github.com/open-compass/opencompass/issues/978
+225,opencompass,"在python3.8.13版本遇到问题[Bug]","coding|local",12,2023-08-17T11:22:39Z,https://github.com/open-compass/opencompass/issues/225
+226,opencompass,"怎么评测自己训练的模型呢，我看eval_demo.py都是hugging face的模型","coding",10,2023-08-17T12:05:11Z,https://github.com/open-compass/opencompass/issues/226
+224,opencompass,"不知道怎么在单机多卡上推理","reasoning",10,2023-08-17T11:17:55Z,https://github.com/open-compass/opencompass/issues/224
+1796,opencompass,"您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？","coding|vision",8,2024-12-30T08:00:49Z,https://github.com/open-compass/opencompass/issues/1796
+1056,opencompass,"[Feature] Save bad cases when evaluating datasets","",8,2024-04-17T13:01:32Z,https://github.com/open-compass/opencompass/issues/1056

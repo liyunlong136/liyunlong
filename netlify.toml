@@ -6,6 +6,8 @@
   publish = "."
   # 本地/私有化部署可能没有 node 环境时，可注释掉上面两行直接发布（静态页已随仓库提交）
   # command = ""
+  # 注：datasets/（内部数据集 22.9MB）由仓库根的 .netlifyignore 排除，不参与部署。
+
 
 [[headers]]
   for = "/*"

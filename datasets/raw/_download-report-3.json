@@ -1,0 +1,114 @@
+[
+  {
+    "cat": "pricing",
+    "name": "sakd99-ai-models.json",
+    "status": "ok",
+    "bytes": 16088,
+    "url": "https://raw.githubusercontent.com/Sakd99/llm-price-performance-dataset/HEAD/ai-models.json"
+  },
+  {
+    "cat": "pricing",
+    "name": "sakd99-price-performance.csv",
+    "status": "ok",
+    "bytes": 1130,
+    "url": "https://raw.githubusercontent.com/Sakd99/llm-price-performance-dataset/HEAD/price-performance.csv"
+  },
+  {
+    "cat": "pricing",
+    "name": "aicostbudget-meta.json",
+    "status": "ok",
+    "bytes": 249035,
+    "url": "https://raw.githubusercontent.com/aicostbudget/ai-api-pricing-data/HEAD/api/v1/meta.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-text.json",
+    "status": "fail",
+    "error": "HTTP 404",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/text.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-code.json",
+    "status": "fail",
+    "error": "HTTP 404",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/code.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-vision.json",
+    "status": "fail",
+    "error": "HTTP 404",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/vision.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-index.json",
+    "status": "ok",
+    "bytes": 116,
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/_index.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-document.json",
+    "status": "fail",
+    "error": "HTTP 404",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/document.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-search.json",
+    "status": "fail",
+    "error": "HTTP 404",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/search.json"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-openai-cookbook.json",
+    "status": "ok",
+    "bytes": 564664,
+    "url": "https://api.github.com/repos/openai/openai-cookbook/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-vllm.json",
+    "status": "ok",
+    "bytes": 1136346,
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-open-webui.json",
+    "status": "ok",
+    "bytes": 812743,
+    "url": "https://api.github.com/repos/open-webui/open-webui/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-llama-cpp.json",
+    "status": "ok",
+    "bytes": 961575,
+    "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-hf-tgi.json",
+    "status": "ok",
+    "bytes": 668793,
+    "url": "https://api.github.com/repos/huggingface/text-generation-inference/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "traffic",
+    "name": "hf-trending-llm.json",
+    "status": "fail",
+    "error": "",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=100"
+  },
+  {
+    "cat": "traffic",
+    "name": "hf-downloads-llm.json",
+    "status": "fail",
+    "error": "",
+    "url": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=100"
+  }
+]

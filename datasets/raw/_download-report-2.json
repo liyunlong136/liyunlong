@@ -1,0 +1,135 @@
+[
+  {
+    "cat": "pricing",
+    "name": "tokencanopy-prices.csv",
+    "status": "ok",
+    "bytes": 1673376,
+    "url": "https://raw.githubusercontent.com/tokencanopy/price/HEAD/data/current/prices.csv"
+  },
+  {
+    "cat": "pricing",
+    "name": "tokencanopy-providers.csv",
+    "status": "ok",
+    "bytes": 7948,
+    "url": "https://raw.githubusercontent.com/tokencanopy/price/HEAD/data/current/providers.csv"
+  },
+  {
+    "cat": "pricing",
+    "name": "tokencanopy-openrouter-models.json",
+    "status": "ok",
+    "bytes": 1241717,
+    "url": "https://raw.githubusercontent.com/tokencanopy/price/HEAD/data/raw/openrouter/models.json"
+  },
+  {
+    "cat": "pricing",
+    "name": "sakd99-ai-models.json",
+    "status": "fail",
+    "error": "read ECONNRESET",
+    "url": "https://raw.githubusercontent.com/Sakd99/llm-price-performance-dataset/HEAD/ai-models.json"
+  },
+  {
+    "cat": "pricing",
+    "name": "sakd99-price-performance.csv",
+    "status": "fail",
+    "error": "read ECONNRESET",
+    "url": "https://raw.githubusercontent.com/Sakd99/llm-price-performance-dataset/HEAD/price-performance.csv"
+  },
+  {
+    "cat": "pricing",
+    "name": "aicostbudget-meta.json",
+    "status": "fail",
+    "error": "read ECONNRESET",
+    "url": "https://raw.githubusercontent.com/aicostbudget/ai-api-pricing-data/HEAD/api/v1/meta.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-text.json",
+    "status": "fail",
+    "error": "read ECONNRESET",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/text.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-code.json",
+    "status": "fail",
+    "error": "read ECONNRESET",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/code.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-vision.json",
+    "status": "fail",
+    "error": "HTTP 404",
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/vision.json"
+  },
+  {
+    "cat": "benchmark",
+    "name": "arena-latest-index.json",
+    "status": "ok",
+    "bytes": 116,
+    "url": "https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/HEAD/data/2026-12-14/_index.json"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-openai-cookbook.json",
+    "status": "ok",
+    "bytes": 564664,
+    "url": "https://api.github.com/repos/openai/openai-cookbook/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-vllm.json",
+    "status": "ok",
+    "bytes": 1136346,
+    "url": "https://api.github.com/repos/vllm-project/vllm/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-huggingface-text-generation.json",
+    "status": "ok",
+    "bytes": 668793,
+    "url": "https://api.github.com/repos/huggingface/text-generation-inference/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-open-webui.json",
+    "status": "ok",
+    "bytes": 812743,
+    "url": "https://api.github.com/repos/open-webui/open-webui/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "demand",
+    "name": "gh-issues-ggml-org-llama.json",
+    "status": "ok",
+    "bytes": 961575,
+    "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues?state=all&per_page=100&sort=comments"
+  },
+  {
+    "cat": "traffic",
+    "name": "similarweb-top-ai-tools.json",
+    "status": "fail",
+    "error": "HTTP 202",
+    "url": "https://www.similarweb.com/api/website/performance/ai-tools/top-websites/1-month/"
+  },
+  {
+    "cat": "traffic",
+    "name": "openrouter-models-usage.json",
+    "status": "ok",
+    "bytes": 936206,
+    "url": "https://openrouter.ai/api/v1/models"
+  },
+  {
+    "cat": "traffic",
+    "name": "huggingface-llm-leaderboard.json",
+    "status": "fail",
+    "error": "",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=100&full=true"
+  },
+  {
+    "cat": "traffic",
+    "name": "huggingface-downloads.json",
+    "status": "fail",
+    "error": "",
+    "url": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=100&full=true"
+  }
+]

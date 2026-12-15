@@ -1,0 +1,16 @@
+# Netlify 部署时忽略这些文件。
+# 它们需要进 git（保证数据可追溯、可复现），但不该被发布到线上，
+# 也不该占 Netlify 的构建/部署额度。
+
+# 内部数据集：22.9MB 原始数据 + 训练集 + 采集脚本，不对外
+datasets/
+
+# 临时与本地文件
+.tmp-*
+node_modules/
+jsdomtmp/
+nl-site.json
+update-prices/
+*.zip
+.DS_Store
+Thumbs.db

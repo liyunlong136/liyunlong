@@ -3,3 +3,8 @@ node_modules/
 jsdomtmp/
 nl-site.json
 update-prices/
+
+# datasets/ 有意入库（保证数据可追溯、可复现），不要忽略。
+# 但其中的 raw/ 是 22.9MB 原始数据，如果不想每次 push 都带上，
+# 可以改成用下面这行把 raw/ 排除掉（datasets/ 里的成品仍会入库）：
+# datasets/raw/

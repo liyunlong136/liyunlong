@@ -1,0 +1,620 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-15T13:05:32.669Z",
+    "sources": 8,
+    "total_issues_scanned": 800,
+    "selection_related": 32,
+    "after_dedup": 32,
+    "note": "真实用户需求语料。用于：(1) 训练站内需求理解/反馈模型；(2) 反推长尾关键词与选题。"
+  },
+  "dimension_stats": [
+    {
+      "dim": "coding",
+      "count": 16,
+      "pct": 50
+    },
+    {
+      "dim": "vision",
+      "count": 13,
+      "pct": 40.6
+    },
+    {
+      "dim": "local",
+      "count": 5,
+      "pct": 15.6
+    },
+    {
+      "dim": "writing",
+      "count": 4,
+      "pct": 12.5
+    },
+    {
+      "dim": "reasoning",
+      "count": 4,
+      "pct": 12.5
+    },
+    {
+      "dim": "frontend",
+      "count": 3,
+      "pct": 9.4
+    },
+    {
+      "dim": "openweight",
+      "count": 2,
+      "pct": 6.3
+    },
+    {
+      "dim": "agent",
+      "count": 2,
+      "pct": 6.3
+    },
+    {
+      "dim": "longdoc",
+      "count": 2,
+      "pct": 6.3
+    },
+    {
+      "dim": "audio",
+      "count": 1,
+      "pct": 3.1
+    },
+    {
+      "dim": "price",
+      "count": 1,
+      "pct": 3.1
+    }
+  ],
+  "repo_stats": [
+    {
+      "repo": "opencompass",
+      "count": 9
+    },
+    {
+      "repo": "hf-tgi",
+      "count": 9
+    },
+    {
+      "repo": "open-webui",
+      "count": 5
+    },
+    {
+      "repo": "llama-cpp",
+      "count": 5
+    },
+    {
+      "repo": "openai-cookbook",
+      "count": 3
+    },
+    {
+      "repo": "langfuse",
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "id": 1602,
+      "repo": "llama-cpp",
+      "title": "llama : add Falcon LLM support",
+      "body": "Falcon LLM 40b and 7b were just open sourced under a license which allows commercial use (~~with royalties for over $1 million revenue per year~~) and have are topping the Huggingface Open LLM leaderboard. It seems to be based on a modified gpt3 architecture. I’m wondering if support in llama.cpp would be considered.",
+      "labels": [
+        "help wanted",
+        "model"
+      ],
+      "state": "closed",
+      "comments": 210,
+      "created_at": "2023-05-26T17:45:06Z",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/1602",
+      "dims": [],
+      "demand_hits": 1
+    },
+    {
+      "id": 16207,
+      "repo": "llama-cpp",
+      "title": "Feature Request: support qwen3-vl series",
+      "body": "### Prerequisites\n\n- [x] I am running the latest code. Mention the version if possible as well.\n- [x] I carefully followed the README.md.\n- [x] I searched using keywords relevant to my issue to make sure that I am creating a new issue that is not already open (or closed).\n- [x] I reviewed the Discussions, and have a new and useful enhancement to share.\n\n### Feature Description\n\nQwen has released two new SOTA open source mutlimodal models:\n\n### Motivation\n\nnew SOTA vision models\n\n### Possible Implementation",
+      "labels": [
+        "enhancement"
+      ],
+      "state": "closed",
+      "comments": 151,
+      "created_at": "2025-09-23T21:08:08Z",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/16207",
+      "dims": [
+        "coding",
+        "vision",
+        "openweight"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 7062,
+      "repo": "llama-cpp",
+      "title": "Llama3 GGUF conversion with merged LORA Adapter seems to lose training data randomly",
+      "body": "I'm running Unsloth to fine tune LORA the Instruct model on llama3-8b .\n\n1: I merge the model with the LORA adapter into safetensors\n2: Running inference in python both with the merged model directly or the unsloth loaded model with the adapter on top of it produces correct outputs as per the fine tune\n\n**Bug:** \nGGUF conversion of the merged model does not produce the same output. The GGUF has lost some of its fine tune data, while still maintaining most of it.  \n\nI can ask it who it is, who created it etc. And it responds Llama and Meta as usual, but it incorporates the fine tuned speech style and humor into the response. This is not the case for my fine tuned model. \n\n1: I tried merging the LORA adapter with the original GGUF (non-fine tuned) using llama.cpp, the same results.\n2: I tried running the server on the original GGUF (non-fine tuned) usling llama.cpp server and the adapter loaded into the server terminal command - same results.\n\nIt seemes that GGUF conversion is losing fine tuned data randomly during conversion. \n\nIf this is the case, all GGUF converts of the fine tuned models are basically out the window. And the question is how much the non-fine tuned models are affe",
+      "labels": [
+        "bug-unconfirmed"
+      ],
+      "state": "closed",
+      "comments": 147,
+      "created_at": "2024-05-03T19:48:32Z",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/7062",
+      "dims": [
+        "coding",
+        "audio"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 22319,
+      "repo": "llama-cpp",
+      "title": "Model request: DeepSeek V4 Series",
+      "body": "> We present a preview version of DeepSeek-V4 series, including two strong Mixture-of-Experts (MoE) language models — DeepSeek-V4-Pro with 1.6T parameters (49B activated) and DeepSeek-V4-Flash with 284B parameters (13B activated) — both supporting a context length of one million tokens.\n\nIt would be great to run DeepSeek V4 with llama.cpp!",
+      "labels": [],
+      "state": "closed",
+      "comments": 128,
+      "created_at": "2026-04-24T11:15:18Z",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/22319",
+      "dims": [],
+      "demand_hits": 1
+    },
+    {
+      "id": 21321,
+      "repo": "llama-cpp",
+      "title": "Eval bug: Gemma 4 generates <unused24> tokens",
+      "body": "### Name and Version\n\nversion: 8638 (5803c8d11)\nbuilt with GNU 13.3.0 for Linux aarch64\n\n### Operating systems\n\nLinux\n\n### GGML backends\n\nCUDA\n\n### Hardware\n\nDGX Spark\n\n### Models\n\nggml-org/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-f16.gguf\n\n### Problem description & steps to reproduce\n\nI asked a general knowledge question (\"What is the LHC?), and partway through the response, the model began spamming an unbounded stream of `<unused24>` tokens.\n\n [代码块] \n\nI stopped the generation manually at this point.\n\nPerhaps we should just _not_ sample unused tokens?\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n<details>\n<summary>Logs</summary>\n\n [代码块] \n</details>",
+      "labels": [
+        "bug"
+      ],
+      "state": "closed",
+      "comments": 109,
+      "created_at": "2026-04-02T17:49:59Z",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/21321",
+      "dims": [
+        "coding",
+        "writing",
+        "vision",
+        "price",
+        "frontend",
+        "openweight"
+      ],
+      "demand_hits": 3
+    },
+    {
+      "id": 483,
+      "repo": "open-webui",
+      "title": "feat: OAuth/OIDC",
+      "body": "**Is your feature request related to a problem? Please describe.**\nAdd feature to enable account creation via OAuth/OIDC\n\n**Describe the solution you'd like**\nIntegrating ollama-webui with auth providers such as Authentik, Keycloak, etc\n\n**Describe alternatives you've considered**\nN/A\n\n**Additional context**\nBeing able to create a local account as an admin upon initialization should remain, but afterwards the admin account should be able to add the relevant information to change the default login page to redirect to a self-hosted OAuth/OIDC provider",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "help wanted",
+        "non-core"
+      ],
+      "state": "closed",
+      "comments": 54,
+      "created_at": "2024-01-15T17:18:39Z",
+      "url": "https://github.com/open-webui/open-webui/issues/483",
+      "dims": [
+        "local"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 12738,
+      "repo": "langfuse",
+      "title": "MCP Server: Support SSO/OIDC authentication as alternative to static API keys",
+      "body": "## Feature Request\n\n### Problem\n\nThe current MCP server implementation only supports HTTP Basic Authentication with static project-scoped API key pairs (`pk-lf-xxx` / `sk-lf-xxx`). For self-hosted enterprise deployments, this poses challenges:\n\n* **No SSO integration** — Teams cannot leverage their existing Identity Provider (IdP) for MCP client authentication\n* **Static token management burden** — API keys must be manually distributed, rotated, and revoked\n* **Limited auditability** — Requests are tied to API keys, not individual user identities\n* **Security risk** — Long-lived static tokens are a common target in credential theft scenarios\n\n### Proposed Solution\n\nAdd support for **OIDC/OAuth2-based authentication** for the MCP server endpoints, alongside the existing BasicAuth mechanism. This would allow self-hosted users to:\n\n1. Authenticate MCP clients via their existing IdP (Okta, Azure AD, Keycloak, etc.)\n2. Map authenticated user identities to Langfuse project access\n3. Eliminate static token distribution to end users\n4. Get per-user audit trails for MCP operations\n\n### Suggested Approach\n\nThe MCP server architecture (`mcpServer.ts`, `transport.ts`, `core/validation.ts`) is ",
+      "labels": [
+        "feat-auth",
+        "integration-mcp-server",
+        "feature"
+      ],
+      "state": "open",
+      "comments": 49,
+      "created_at": "2026-03-23T21:43:03Z",
+      "url": "https://github.com/langfuse/langfuse/issues/12738",
+      "dims": [
+        "agent",
+        "reasoning"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 21893,
+      "repo": "open-webui",
+      "title": "feat: Thinking mode toggle for Qwen3.5 series",
+      "body": "### Check Existing Issues\n\n- [x] I have searched for all existing **open AND closed** issues and discussions for similar requests. I have found none that is comparable to my request.\n\n### Verify Feature Scope\n\n- [x] I have read through and understood the scope definition for feature requests in the Issues section. I believe my feature request meets the definition and belongs in the Issues section instead of the Discussions.\n\n### Problem Description\n\nQwen released their new gen model series Qwen3.5, which support use args  [代码块]  to switch thinking model in single model.\n\n### Desired Solution you'd like\n\nWill open-webui have a plan to support this kind of model with a toggle button in chat UI?\nNow I use some tricks to switch thinking/non-thing modes.\nThe single model which can be toggled with args may become a new standard for other models.\n\n### Alternatives Considered\n\n_No response_\n\n### Additional Context\n\n_No response_",
+      "labels": [],
+      "state": "closed",
+      "comments": 49,
+      "created_at": "2026-02-26T06:24:18Z",
+      "url": "https://github.com/open-webui/open-webui/issues/21893",
+      "dims": [
+        "frontend"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 1186,
+      "repo": "hf-tgi",
+      "title": "Model downloads just *hang*",
+      "body": "### System Info\n\n    tag=ghcr.io/huggingface/text-generation-inference:1.1.0\n    model_id=HuggingFaceH4/zephyr-7b-alpha\n    # model_id=mistralai/Mistral-7B-Instruct-v0.1\n    validation_workers=2\n    sharded=false\n    max_concurrent_requests=4\n    max_total_tokens=4096\n    hostname=0.0.0.0\n    port=3001\n    gpuDeviceString=\"device=0\"\n\n    docker run --net=host -i -t \\\n        --gpus ${gpuDeviceString} \\\n        --shm-size 32g \\\n        --volume ${MODELS_DIRECTORY}/deeplearning/huggingface:/data \\\n        -e HUGGING_FACE_HUB_TOKEN=${HUGGINGFACE_TOKEN} \\\n        ${tag} \\\n        --model-id ${model_id} \\\n        --validation-workers ${validation_workers} \\\n        --sharded ${sharded} \\\n        --max-concurrent-requests ${max_concurrent_requests} \\\n        --max-total-tokens ${max_total_tokens} \\\n        --hostname ${hostname} \\\n        --port ${port}\n\n### Information\n\n- [X] Docker\n- [ ] The CLI directly\n\n### Tasks\n\n- [X] An officially supported command\n- [ ] My own modifications\n\n### Reproduction\n\nRun the docker script above, and then check the download folder. I can see the first 3 safetensors download successfully, and then it just hangs.\n\n    Status: Downloaded newer image for ghcr",
+      "labels": [],
+      "state": "closed",
+      "comments": 45,
+      "created_at": "2023-10-22T13:26:30Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/1186",
+      "dims": [
+        "vision"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 12228,
+      "repo": "open-webui",
+      "title": "feat: uploading files without backend processing",
+      "body": "### Check Existing Issues\n\n- [x] I have searched the existing issues and discussions.\n\n### Problem Description\n\nI am trying to use open webui as a frontend webui, and trying to process user reuqest via chating ui, which open webui has a great user experience and works stable. Thanks for your great work.\n\nWe are trying to add more features to make good use of our self-hosted aigc backend. This feature is something like: user upload some files and ask some question\", and then our backend (which is driven by pipeline) get original file and processing it and send sse events to pipeline and then emit it to open webui front end. RAG feature or OCR feature(which i don't know) is always trying to extract data into text, which is not a must for our use case. This takes a lot of time and affect user experience. Also, it seems open webui always trying to send raw text to open webui backend, it's also not required by our feature and affect user experience.\n\nSo I am requesting one feature that:\n1. bypass content extraction feature completely (I already check \"bypass vector database\" inside document tab, but seems not disabled completely)\n2. pipeline can access user uploaded file via raw url(of ",
+      "labels": [
+        "enhancement"
+      ],
+      "state": "closed",
+      "comments": 41,
+      "created_at": "2025-03-31T09:59:16Z",
+      "url": "https://github.com/open-webui/open-webui/issues/12228",
+      "dims": [
+        "vision",
+        "longdoc",
+        "frontend"
+      ],
+      "demand_hits": 2
+    },
+    {
+      "id": 781,
+      "repo": "hf-tgi",
+      "title": "Add support for AWQ quantized models",
+      "body": "Compared to GPTQ, AWQ is more accurate and has much better inference performance.\n\nBenchmark: \n\n~Note: Multi-Query Attention is not yet supported.~",
+      "labels": [],
+      "state": "closed",
+      "comments": 37,
+      "created_at": "2023-08-07T03:10:38Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/781",
+      "dims": [],
+      "demand_hits": 1
+    },
+    {
+      "id": 512,
+      "repo": "hf-tgi",
+      "title": "NTK-Aware Scaled RoPE allows LLaMA models to have extended (8k+) context size without any fine-tuning and minimal perplexity degradation.",
+      "body": "### Feature request\n\nLonger context up to 8k tokens, the given discussion and notebook generate promising results\n\n### Motivation\n\nDiscussion: \n\nColab Notebook: \n\n### Your contribution\n\nAs it's only 3 lines of code to change it would be pretty easy to change\n\nI will start training an model and give an example demo",
+      "labels": [],
+      "state": "closed",
+      "comments": 33,
+      "created_at": "2023-06-30T05:37:58Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/512",
+      "dims": [
+        "coding"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 3620,
+      "repo": "open-webui",
+      "title": "enh/issue: performance optimisation",
+      "body": "**Is your feature request related to a problem? Please describe.**\nThe performance of long chat threads is really bad. I don't know if it is a browser client side issue or an issue on the server side.\n\n**Describe the solution you'd like**\nA performance fix would be great, but even the ability to do a shallow clone where only the last context window or so of the chat is cloned would help.\n\n**Describe alternatives you've considered**\nI am resorting to starting a fresh chat with memory items added and trying to use the prompt to pick up where the last chat left off.\n\n**Additional context**\nI have tried a few different browsers, but the best fix so far has been to start a new chat and try my best to get it back on roughly the same track.",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "help wanted"
+      ],
+      "state": "closed",
+      "comments": 31,
+      "created_at": "2024-07-04T01:40:52Z",
+      "url": "https://github.com/open-webui/open-webui/issues/3620",
+      "dims": [
+        "longdoc"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 4328,
+      "repo": "open-webui",
+      "title": "ComfyUI Integration",
+      "body": "# Bug Report\n\n## Description\nThe integration of ComfyUI into Open-WebUI seems to have been broken with the latest `Flux` inclusion.  No matter what model, including a flux model but not limited to them alone, chosen will give this error:\n\n**Bug Summary:**\n [代码块] \n\n**Steps to Reproduce:**\nMake sure your ComfyUI endpoint is set correctly. Choose any model and try to generate an image.\n\n**Expected Behavior:**\nShould be generating an image whether a `Flux` model is used or not.\n\n**Actual Behavior:**\nTossing the same error no matter what model is chosen as listed above.\n\n## Environment\n\n- **Open WebUI Version:** [e.g., 0.1.120]\n- v0.3.11\n- **Ollama (if applicable):** [e.g., 0.1.30, 0.1.32-rc1]\n- v0.3.3\n\n- **Operating System:** [e.g., Windows 10, macOS Big Sur, Ubuntu 20.04]\n- **Browser (if applicable):** [e.g., Chrome 100.0, Firefox 98.0]\n\n## Reproduction Details\n\n**Confirmation:**\n\n- [x ] I have read and followed all the instructions provided in the README.md.\n- [ x] I am on the latest version of both Open WebUI and Ollama.\n- [ ] I have included the browser console logs.\n- [ x] I have included the Docker container logs.\n\n## Logs and Screenshots\n\n**Browser Console Logs:**\n[Include relev",
+      "labels": [],
+      "state": "closed",
+      "comments": 30,
+      "created_at": "2024-08-03T16:42:12Z",
+      "url": "https://github.com/open-webui/open-webui/issues/4328",
+      "dims": [
+        "coding",
+        "writing",
+        "vision"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 601,
+      "repo": "hf-tgi",
+      "title": "GPTQ Formats that work (and don't)",
+      "body": "Now that we can load GPTQ files that haven't been quantized by TGI's quantization script, I thought I'd do a set of tests to see which formats work and which don't. I'm using  as an example set.\n\n1) The 'most compatible' format ([main] branch) doesn't work. This throws the following error: `RuntimeError: weight model.layers.0.self_attn.q_proj.g_idx does not exist`\n2) Fortunately, the other formats provided by TheBloke do seem to work. In particular: `gptq-4bit-128g-actorder_True` definitely loads correctly. To use this, you need to set the following environment variables: `GPTQ_BITS = 4`, `GPTQ_GROUPSIZE = 128`  (matching the groupsize of the quantized model). Additionally, you need to pass in `REVISION = gptq-4bit-128g-actorder_True` to pull the correct version of this model (rather than the default version which still doesn't work).\n\nSo overall this is great news - we can now load GPTQ files that other people have converted rather than relying on the inbuilt quantizer in TGI!",
+      "labels": [
+        "Stale"
+      ],
+      "state": "closed",
+      "comments": 30,
+      "created_at": "2023-07-13T07:56:57Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/601",
+      "dims": [],
+      "demand_hits": 1
+    },
+    {
+      "id": 2143,
+      "repo": "hf-tgi",
+      "title": "Unable to load the local model file into LoRA adaptors",
+      "body": "### System Info\n\n`\ntext-generation-launcher 2.1.0\n`\n\n### Information\n\n- [X] Docker\n- [X] The CLI directly\n\n### Tasks\n\n- [ ] An officially supported command\n- [ ] My own modifications\n\n### Reproduction\n\nExecute the following statement inside of ghcr.io/huggingface/text-generation-inference:2.1.0:\n\n`\ntext-generation-launcher --hostname 0.0.0.0 -p 5029 -e \n        --lora-adapters \"/var/spool/llm_models/checkpoint-576\" \n        --model-id \"/var/spool/llm_models/Mistral-7B-v0.1_032124\" --cuda-memory-fraction 0.90 --max-total-tokens 5000 --max-input-length 4096\n`\n\nwhere \"/var/spool/llm_models/Mistral-7B-v0.1_032124\" and \"/var/spool/llm_models/checkpoint-576\" are the local filesystem.\n\nThe log and error message are shown below:\n\n`\n2024-06-28T22:38:37.606983Z  INFO text_generation_launcher: Args {\n    model_id: \"/var/spool/llm_models/Mistral-7B-v0.1_032124\",\n    revision: None,\n    validation_workers: 2,\n    sharded: None,\n    num_shard: None,\n    quantize: None,\n    speculate: None,\n    dtype: None,\n    trust_remote_code: false,\n    max_concurrent_requests: 128,\n    max_best_of: 2,\n    max_stop_sequences: 4,\n    max_top_n_tokens: 5,\n    max_input_tokens: None,\n    max_input_length: Some(\n",
+      "labels": [],
+      "state": "open",
+      "comments": 29,
+      "created_at": "2024-06-28T22:50:56Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/2143",
+      "dims": [
+        "coding",
+        "local"
+      ],
+      "demand_hits": 2
+    },
+    {
+      "id": 1545,
+      "repo": "hf-tgi",
+      "title": "Template Not Found When Using OpenAI format Chat Completion",
+      "body": "### System Info\n\nDocker Image: ghcr.io/huggingface/text-generation-inference:sha-1734540\nInstance: AWS A10G via Huggingface Interfence Endpoint\n\n### Information\n\n- [X] Docker\n- [ ] The CLI directly\n\n### Tasks\n\n- [X] An officially supported command\n- [ ] My own modifications\n\n### Reproduction\n\nOn Huggingface Inference Endpoint:\n\nServed a finetuned model: JamAndTeaStudios/dialogue-choice-merged-01-30-sft-mistral-7b-instruct-0.2\nAbove model is a peft fine-tuned and merged Mistral 7B model, including tokenizer\nTask: Text Generation\nTGI Docker Image: ghcr.io/huggingface/text-generation-inference:sha-1734540\nInstance: AWS GPU A10G in east region\n\n### Expected behavior\n\nOnce the inference url is up and running, I followed \n\nand configured Openai client with the URL \nthen call the chat completion endpoint\n\nsaw 402 error:\n [代码块] \n\nlog from TGI endpoint:\n [代码块] \n\nI expected the endpoint to just work. I wonder what caused token file not found and what I should do to help with that",
+      "labels": [],
+      "state": "closed",
+      "comments": 23,
+      "created_at": "2024-02-09T19:23:07Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/1545",
+      "dims": [
+        "coding",
+        "writing",
+        "vision",
+        "local"
+      ],
+      "demand_hits": 2
+    },
+    {
+      "id": 1270,
+      "repo": "openai-cookbook",
+      "title": "[PROBLEM]",
+      "body": "**Identify the file to be fixed**\nexamples/Chat_finetuning_data_prep.ipynb\n\n**Describe the problem**\nRaises exception if the fine-tuning messages include \"weight\" keys.\n\n**Describe a solution**\nThe problem is here:\n [代码块] \nIf `key=='weight'`, you should not call `encode(value)`, because `value` should be numeric.\n(You may want to check that `value` is numeric and indeed that `value in [0,1]`, which is all that is supported now, at least according to OpenAI's documentation.)",
+      "labels": [
+        "bug"
+      ],
+      "state": "open",
+      "comments": 21,
+      "created_at": "2024-07-05T23:23:11Z",
+      "url": "https://github.com/openai/openai-cookbook/issues/1270",
+      "dims": [],
+      "demand_hits": 1
+    },
+    {
+      "id": 832,
+      "repo": "openai-cookbook",
+      "title": "[SUPPORT] IP egress range for vision API",
+      "body": "Regarding the \"gpt-4-vision-preview\" model, we have discovered that when using this model, OpenAI's \"OpenAI Image Downloader\" crawler with the User-Agent \"OpenAI Image Downloader\" comes to fetch the images based on the URL.\n\nWe want to restrict access to the content of the publicly available images only to the \"OpenAI Image Downloader\". We tried searching for a list of IP egress addresses in the documentation but couldn't find it. Currently, we have only known `40.84.182.32/28`.\n\nalso I have read:  but `40.84.182.32/28` was not included in these.\n\n**2024-09-05 updated**\n\n- `40.84.181.32/28`\n- `40.84.182.32/28`\n- `13.65.138.96/27`",
+      "labels": [
+        "support",
+        "Stale"
+      ],
+      "state": "closed",
+      "comments": 21,
+      "created_at": "2023-11-08T12:34:07Z",
+      "url": "https://github.com/openai/openai-cookbook/issues/832",
+      "dims": [
+        "vision",
+        "agent"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 405,
+      "repo": "hf-tgi",
+      "title": "Unable to serve tiiuae/falcon-40b-instruct on EKS G5 nodes",
+      "body": "### System Info\n\n- Platform: EKS\n- Hardware: g5.12xl, 4xGPU(24Gi Each), AWS\n- Deployment on EKS\n- Image used:  ghcr.io/huggingface/text-generation-inference:0.8\n- args passed to containers:\n [代码块] \n\n### Information\n\n- [X] Docker\n- [ ] The CLI directly\n\n### Tasks\n\n- [X] An officially supported command\n- [ ] My own modifications\n\n### Reproduction\n\nWe are deploying the text-inference with falcon model on EKS g5.12xl nodes, this is our config values for the deployment.yaml \n\n [代码块] \n\nWhen we apply the yaml against the cluster,  we are seeing these errors \n [代码块] \n\n### Expected behavior\n\nThe model should run as expected; we ran it inside the g5.12xl EC2 instance where it worked without any problem. If there is any way to get more verbose logs on to what failed, or if we are missing anything in our deployment we will be really grateful.",
+      "labels": [],
+      "state": "closed",
+      "comments": 20,
+      "created_at": "2023-06-02T11:39:13Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/405",
+      "dims": [
+        "coding",
+        "vision"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 206,
+      "repo": "hf-tgi",
+      "title": "Issues Running Quantization on A10",
+      "body": "I am seeing the following failures around bitsandbytes with `BUILD_EXTENSIONS=False`\n [代码块] \n\nIt seems the container can not find the GPU even though it is assigned one as seen below in the output of `describe po`\n [代码块] \n\nHere is the output of running `nvidia-smi` on the node\n [代码块] \n\nI was able to get past this error yesterday by disabling the build extensions which got me to the point where FlashLlama was throwing errors because quantization was not implemented. However today no dice. Am I doing something wrong?",
+      "labels": [],
+      "state": "closed",
+      "comments": 20,
+      "created_at": "2023-04-19T17:14:30Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/206",
+      "dims": [
+        "coding",
+        "vision",
+        "reasoning"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 260,
+      "repo": "hf-tgi",
+      "title": "Cannot load Vicuna-13B",
+      "body": "Hello,\n\n@OlivierDehaene, @patrickvonplaten \n\nI'm running a server with 4xT4 16Gb, I would like to run distributed inference on all 4 of my GPU's, when I run \n [代码块] \n I'm getting this as the error\n [代码块] `\n\nWhen I run with `--num-shard 1` I get a CUDA OOM error",
+      "labels": [],
+      "state": "closed",
+      "comments": 17,
+      "created_at": "2023-04-29T08:29:22Z",
+      "url": "https://github.com/huggingface/text-generation-inference/issues/260",
+      "dims": [],
+      "demand_hits": 1
+    },
+    {
+      "id": 480,
+      "repo": "opencompass",
+      "title": "Gaokao and some datasets appear many zero when I evaluate them [Bug]",
+      "body": "### Prerequisite\n\n- [X] I have searched Issues and Discussions but cannot get the expected help.\n- [X] The bug has not been fixed in the latest version.\n\n### Type\n\nI'm evaluating with the officially supported tasks/models/datasets.\n\n### Environment\n\nlatest environment\n\n### Reproduces the problem - code/configuration sample\n\n1\n\n### Reproduces the problem - command or script\n\nCUDA_VISIBLE_DEVICES='0,1,2,3,4,5,6,7' python run.py --hf-path /Llama-2-7b-hf --datasets gsm8k_gen_1d7fe4 bbh_gen math_gen_265cce GaokaoBench_gen_5cfe9e agieval_gen_a0c741 --model-kwargs device_map='auto' --tokenizer-kwargs padding_side='left' truncation='left' use_fast=False --max-out-len 100 --max-seq-len 4096 --batch-size 8 --no-batch-padding --num-gpus 1  --max-partition-size 15000\n\n### Reproduces the problem - error message\n\n [图片] \nappear too much zero ; \nand in my evaluation, result of Gaokao for llmam2-7b-hf is 7.06 which is not consistent with 18.9 in \nthank u and much appreciate \n\n### Other information\n\ni want to reproduce 18.9 in your website !!",
+      "labels": [],
+      "state": "closed",
+      "comments": 16,
+      "created_at": "2023-10-14T06:56:16Z",
+      "url": "https://github.com/open-compass/opencompass/issues/480",
+      "dims": [
+        "coding",
+        "vision"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 1732,
+      "repo": "opencompass",
+      "title": "[Bug] 微调过的Qwen2.5-7b输出全是感叹号/The output of fine-tuning Qwen2.5-7b is '！！！！！！'",
+      "body": "### Prerequisite\n\n- [X] I have searched Issues and Discussions but cannot get the expected help.\n- [X] The bug has not been fixed in the latest version.\n\n### Type\n\nI have modified the code (config is not considered code), or I'm working on my own tasks/models/datasets.\n\n### Environment\n\n{'CUDA available': True,\n 'CUDA_HOME': '/usr/local/cuda',\n 'GCC': 'gcc (Ubuntu 9.4.0-1ubuntu1~20.04.3) 9.4.0',\n 'GPU 0,1,2,3': 'Tesla V100-PCIE-32GB',\n 'MMEngine': '0.10.5',\n 'MUSA available': False,\n 'NVCC': 'Cuda compilation tools, release 12.1, V12.1.105',\n 'OpenCV': '4.10.0',\n 'PyTorch': '2.5.1',\n 'PyTorch compiling details': 'PyTorch built with:\\n'\n                              '  - GCC 9.3\\n'\n                              '  - C++ Version: 201703\\n'\n                              '  - Intel(R) oneAPI Math Kernel Library Version '\n                              '2023.1-Product Build 20230303 for Intel(R) 64 '\n                              'architecture applications\\n'\n                              '  - Intel(R) MKL-DNN v3.5.3 (Git Hash '\n                              '66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\\n'\n                              '  - OpenMP 201511 (a.k.a. OpenMP 4.5)\\n'\n             ",
+      "labels": [],
+      "state": "closed",
+      "comments": 13,
+      "created_at": "2024-12-03T08:34:05Z",
+      "url": "https://github.com/open-compass/opencompass/issues/1732",
+      "dims": [
+        "coding",
+        "vision",
+        "local",
+        "reasoning"
+      ],
+      "demand_hits": 2
+    },
+    {
+      "id": 160,
+      "repo": "opencompass",
+      "title": "[Bug] 使用mmbench测试miniGPT4的样例程序报错",
+      "body": "### Describe the bug\n\n描述\n修改文件minigpt_4_7b_mmbench.py的minigpt4_model的llama_model参数和minigpt_4_load_from参数，执行python run.py ./configs/multimodal/minigpt_4/minigpt_4_7b_mmbench.py --mm-eval --debug -w outputs/minigpt_4命令，报错如下。\nTraceback (most recent call last):\n  File \"/home/taas/lidan6/opencompass/run.py\", line 372, in <module>\n    main()\n  File \"/home/taas/lidan6/opencompass/run.py\", line 213, in main\n    tasks = partitioner(cfg)\n  File \"/home/taas/lidan6/opencompass/opencompass/partitioners/mm_naive.py\", line 99, in __call__\n    models = cfg['models']\n  File \"/home/taas/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/config/config.py\", line 1483, in __getitem__\n    return self._cfg_dict.__getitem__(name)\n  File \"/home/taas/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/config/config.py\", line 131, in __getitem__\n    return self.build_lazy(super().__getitem__(key))\n  File \"/home/taas/anaconda3/envs/opencompass/lib/python3.10/site-packages/mmengine/config/config.py\", line 98, in __missing__\n    raise KeyError(name)\nKeyError: 'models'\n定位问题：错误原因是没有读到模型，感觉框架内部参数传递中间格式错了\n\n### Environment\n\n环境配置无误，LLM模型评测可以跑通\n\n### Other information\n\n_No response_",
+      "labels": [],
+      "state": "closed",
+      "comments": 13,
+      "created_at": "2023-08-05T09:57:46Z",
+      "url": "https://github.com/open-compass/opencompass/issues/160",
+      "dims": [
+        "coding",
+        "vision"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 371,
+      "repo": "openai-cookbook",
+      "title": "What are the best parameters for...",
+      "body": "I need GPT-3.5 API to classify my email, resulting in 2-3 words. What would be the best parameters for gpt-3.5-turbo model for doing this? (I mean: temperature, frequency penalty, etc., etc....)",
+      "labels": [],
+      "state": "closed",
+      "comments": 13,
+      "created_at": "2023-04-24T22:53:26Z",
+      "url": "https://github.com/openai/openai-cookbook/issues/371",
+      "dims": [
+        "writing"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 978,
+      "repo": "opencompass",
+      "title": "[Bug] 增加新的评测数据集遇到了问题",
+      "body": "### Prerequisite\n\n- [X] I have searched Issues and Discussions but cannot get the expected help.\n- [X] The bug has not been fixed in the latest version.\n\n### Type\n\nI have modified the code (config is not considered code), or I'm working on my own tasks/models/datasets.\n\n### Environment\n\nnull\n\n### Reproduces the problem - code/configuration sample\n\nnull\n\n### Reproduces the problem - command or script\n\npython run.py --datasets mydataset  \\\n--hf-path /home/Mistral-7B-v0.1 \\\n--model-kwargs device_map='auto' trust_remote_code=True \\\n--tokenizer-kwargs padding_side='left' truncation='left' use_fast=False trust_remote_code=True \\\n--max-out-len 100 \\\n--max-seq-len 2048 \\\n--batch-size 8 \\\n--num-gpus 1 \\\n\n### Reproduces the problem - error message\n\n您好，我尝试新添加数据集进行评测，遇到了上述报错。请问如何解决，我的哪个步骤有问题吗\n我对项目的修改如下：\n\n1、新建mydataset.py：\nimport csv\nimport os.path as osp\n\nfrom datasets import Dataset, DatasetDict\n\nfrom opencompass.registry import LOAD_DATASET\n\nfrom .base import BaseDataset\n\n@LOAD_DATASET.register_module()\nclass MyDataset(BaseDataset):\n\n    @staticmethod\n    def load(path: str, name: str):\n        dataset = DatasetDict()\n        for split in ['dev', 'test']:\n            raw_data = []\n          ",
+      "labels": [],
+      "state": "closed",
+      "comments": 12,
+      "created_at": "2024-03-16T11:20:52Z",
+      "url": "https://github.com/open-compass/opencompass/issues/978",
+      "dims": [
+        "coding"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 225,
+      "repo": "opencompass",
+      "title": "在python3.8.13版本遇到问题[Bug]",
+      "body": "### Prerequisite\n\n- [X] I have searched Issues and Discussions but cannot get the expected help.\n- [X] The bug has not been fixed in the latest version.\n\n### Type\n\nI'm evaluating with the officially supported tasks/models/datasets.\n\n### Environment\n\n除了python版本，其他均与官方一致。\npython版本3.8.13\n\n### Reproduces the problem - code/configuration sample\n\n同官方\n\n### Reproduces the problem - command or script\n\n同官方\n\n### Reproduces the problem - error message\n\n``ImportError: No module named site\nTraceback (most recent call last):\n  File \"/checkpoint/binary/train_package/eval.py\", line 40, in <module>\n    run.main()\n  File \"/checkpoint/binary/train_package/run.py\", line 196, in main\n    cfg = Config.fromfile(output_config_path, format_python_code=False)\n  File \"/root/.local/lib/python3.8/site-packages/mmengine/config/config.py\", line 455, in fromfile\n    lazy_import is None and not Config._is_lazy_import(filename):\n  File \"/root/.local/lib/python3.8/site-packages/mmengine/config/config.py\", line 1653, in _is_lazy_import\n    parsed_codes = ast.parse(codes_str)\n  File \"/opt/conda/envs/python3.8.13/lib/python3.8/ast.py\", line 47, in parse\n    return compile(source, filename, mode, flags,\n  File \"<unknown>",
+      "labels": [],
+      "state": "closed",
+      "comments": 12,
+      "created_at": "2023-08-17T11:22:39Z",
+      "url": "https://github.com/open-compass/opencompass/issues/225",
+      "dims": [
+        "coding",
+        "local"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 226,
+      "repo": "opencompass",
+      "title": "怎么评测自己训练的模型呢，我看eval_demo.py都是hugging face的模型",
+      "body": "### Prerequisite\n\n- [X] I have searched Issues and Discussions but cannot get the expected help.\n- [X] The bug has not been fixed in the latest version.\n\n### Type\n\nI'm evaluating with the officially supported tasks/models/datasets.\n\n### Environment\n\n1\n\n### Reproduces the problem - code/configuration sample\n\n1\n\n### Reproduces the problem - command or script\n\n1\n\n### Reproduces the problem - error message\n\n1\n\n### Other information\n\n1",
+      "labels": [],
+      "state": "closed",
+      "comments": 10,
+      "created_at": "2023-08-17T12:05:11Z",
+      "url": "https://github.com/open-compass/opencompass/issues/226",
+      "dims": [
+        "coding"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 224,
+      "repo": "opencompass",
+      "title": "不知道怎么在单机多卡上推理",
+      "body": "### Describe the feature\n\n目前能跑通单机单卡。但是在单机多卡，以及多机多卡我不知道怎么设置。\n\n我期望 \n    我的模型比较小，我一台机器8张卡，每个卡均加载一份模型，然后8个卡同时推理，快很多。\n\n但是目前我不知道怎么设置。\n\n看了之前的issue，  run_cfg=dict(num_gpus=1, num_procs=1), 这俩是位大模型加载而服务的\n\n我不太明白max-partition-size 的运作机制，是多开几个并发，那每个并发都会加载一个模型么？并发和GPU使用的数量有啥关系。\n\n### Will you implement it?\n\n- [ ] I would like to implement this feature and create a PR!",
+      "labels": [],
+      "state": "closed",
+      "comments": 10,
+      "created_at": "2023-08-17T11:17:55Z",
+      "url": "https://github.com/open-compass/opencompass/issues/224",
+      "dims": [
+        "reasoning"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 1796,
+      "repo": "opencompass",
+      "title": "您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？",
+      "body": "### Prerequisite\n\n- [X] I have searched Issues and Discussions but cannot get the expected help.\n- [X] The bug has not been fixed in the latest version.\n\n### Type\n\nI'm evaluating with the officially supported tasks/models/datasets.\n\n### Environment\n\n您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？\n [图片] \n\n### Reproduces the problem - code/configuration sample\n\n您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？\n [图片] \n\n### Reproduces the problem - command or script\n\n您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？\n [图片] \n\n### Reproduces the problem - error message\n\n您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？\n [图片] \n\n### Other information\n\n您好，请问OpenCompass最新公开学术榜单中，各个评测数据集分别是使用哪些配置文件的，还有数据集下载地址在哪里？特别是LiveCodeBench评测是使用哪个时间段数据集评测的？\n [图片]",
+      "labels": [],
+      "state": "closed",
+      "comments": 8,
+      "created_at": "2024-12-30T08:00:49Z",
+      "url": "https://github.com/open-compass/opencompass/issues/1796",
+      "dims": [
+        "coding",
+        "vision"
+      ],
+      "demand_hits": 1
+    },
+    {
+      "id": 1056,
+      "repo": "opencompass",
+      "title": "[Feature] Save bad cases when evaluating datasets",
+      "body": "### Describe the feature\n\nCurrently I can only get the scores of datasets. However, only have the score is not clear that in what aspect / cases the model is not good enough.\n\nI think opencompass should have the function that extract those bad cases in order to deeply analysis models.\n\nI am glad to implement this feature, but I think I need some guidance on how to do this, thanks!\n\n### Will you implement it?\n\n- [ ] I would like to implement this feature and create a PR!",
+      "labels": [],
+      "state": "closed",
+      "comments": 8,
+      "created_at": "2024-04-17T13:01:32Z",
+      "url": "https://github.com/open-compass/opencompass/issues/1056",
+      "dims": [],
+      "demand_hits": 1
+    }
+  ]
+}

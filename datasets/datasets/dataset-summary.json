@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-15T13:05:32.266Z",
+    "total_samples": 446
+  },
+  "by_task": {
+    "recommend_reason": 55,
+    "need_understanding": 267,
+    "feedback_classify": 124
+  },
+  "by_source": {
+    "site-task-hall": 6,
+    "github-issues": 440
+  },
+  "dims_covered": {
+    "写作表达": 58,
+    "性价比": 49,
+    "代码工程": 184,
+    "中文语感": 5,
+    "数学计算": 13,
+    "智能体": 118,
+    "复杂推理": 44,
+    "长文本": 36,
+    "多模态": 43,
+    "响应速度": 32
+  },
+  "source_data": {
+    "demand_items": 998,
+    "site_models": 227,
+    "task_templates": 10,
+    "openrouter_market_share": "raw/openrouter-rankings-traffic.json",
+    "tranco_ranks": "raw/tranco-traffic-ranks.json",
+    "prices_merged": "cleaned/prices-merged.json"
+  }
+}

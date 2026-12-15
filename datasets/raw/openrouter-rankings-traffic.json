@@ -1,0 +1,153 @@
+{
+  "_meta": {
+    "source": "https://openrouter.ai/rankings",
+    "captured_at": "2026-12-15T19:55:00+08:00",
+    "week_beginning": "2026-12-07",
+    "note": "OpenRouter 公开排行榜 —— 真实世界使用量（流量口径），非用户数。Market Share 按请求数计，Leaderboard 按 token 计。",
+    "methodology_excerpt": "Each model is ranked by the number of tokens it processed through the OpenRouter API, counting both prompt and completion tokens. Usage is aggregated into daily buckets in UTC and totalled per model variant. Requests that a user or app keeps private are excluded before aggregation. BYOK traffic is capped for models with sustained BYOK-heavy usage."
+  },
+  "market_share_by_author": {
+    "unit": "share of text requests, week beginning 2026-12-07",
+    "rows": [
+      { "rank": 1, "author": "DeepSeek", "share_pct": 31.6, "change_pct": 6 },
+      { "rank": 2, "author": "OpenAI", "share_pct": 20.3, "change_pct": -3 },
+      { "rank": 3, "author": "Google", "share_pct": 12.3, "change_pct": -29 },
+      { "rank": 4, "author": "Z.ai", "share_pct": 7.9, "change_pct": 10 },
+      { "rank": 5, "author": "Anthropic", "share_pct": 6.9, "change_pct": 9 },
+      { "rank": 6, "author": "Qwen", "share_pct": 5.9, "change_pct": 29 },
+      { "rank": 7, "author": "Meta", "share_pct": 4.0, "change_pct": null },
+      { "rank": 8, "author": "Mistral", "share_pct": 2.1, "change_pct": 4 },
+      { "rank": 9, "author": "Moonshotai", "share_pct": 1.9, "change_pct": null },
+      { "rank": null, "author": "All other authors", "share_pct": 7.1, "change_pct": 2 }
+    ]
+  },
+  "task_spend_distribution": {
+    "unit": "share of total spend on OpenRouter",
+    "rows": [
+      { "task": "Software", "share_pct": 39.2 },
+      { "task": "Data", "share_pct": 24.6 },
+      { "task": "Information", "share_pct": 13.2 },
+      { "task": "Writing", "share_pct": 6.7 },
+      { "task": "Assistance", "share_pct": 5.9 },
+      { "task": "Creative", "share_pct": 5.6 },
+      { "task": "Media", "share_pct": 4.1 },
+      { "task": "Retrieval", "share_pct": 0.1 }
+    ]
+  },
+  "implementation_task_leaders": {
+    "unit": "share of spend on Implementation tasks (16.4% of all spend)",
+    "rows": [
+      { "rank": 1, "model": "Claude Opus 5.5", "author": "anthropic", "share_pct": 18.7, "change_pp": -7.0 },
+      { "rank": 2, "model": "Kimi K3.1 Pro", "author": "moonshotai", "share_pct": 12.4, "change_pp": 5.0 },
+      { "rank": 3, "model": "Gemini 4 Neon", "author": "google", "share_pct": 10.9, "change_pp": 10.9 },
+      { "rank": 4, "model": "Claude Fable 5.2", "author": "anthropic", "share_pct": 7.7, "change_pp": 6.4 },
+      { "rank": 5, "model": "DeepSeek V4.1 Flash 1017", "author": "deepseek", "share_pct": 5.7, "change_pp": 1.5 },
+      { "rank": 6, "model": "Gemini 4 Carbon", "author": "google", "share_pct": 3.7, "change_pp": 3.4 },
+      { "rank": 7, "model": "Claude Sonnet 5.5", "author": "anthropic", "share_pct": 3.5, "change_pp": -3.0 },
+      { "rank": 8, "model": "GPT-6.2 Astra", "author": "openai", "share_pct": 3.1, "change_pp": 3.1 },
+      { "rank": 9, "model": "GLM 5.3", "author": "z-ai", "share_pct": 2.8, "change_pp": -1.9 },
+      { "rank": 10, "model": "GPT-6.2 Sol", "author": "openai", "share_pct": 2.7, "change_pp": 2.7 }
+    ]
+  },
+  "top_apps": {
+    "unit": "tokens processed, today",
+    "note": "Apps/agents opt into usage tracking —— 与本项目同类的「工具型 AI 产品」可作直接对标",
+    "rows": [
+      { "rank": 1, "app": "Claude Code", "tokens": "2.91T", "desc": "Anthropic 的 agentic 编程工具，读取整个代码库、规划并执行跨文件修改、跑测试、迭代修复。" },
+      { "rank": 2, "app": "Hermes Agent", "tokens": "2.12T", "desc": "Nous Research 开源自我改进 AI agent，跨会话持久记忆，从经验构建可复用技能，40+ 内置工具。" },
+      { "rank": 3, "app": "pi", "tokens": "1.87T", "desc": "可自托管的编码 agent。" },
+      { "rank": 4, "app": "Kilo Code", "tokens": "1.16T", "desc": "开源 AI 编程 agent，支持 VS Code / JetBrains / CLI。" },
+      { "rank": 5, "app": "Strix", "tokens": "1.11T", "desc": "开源 AI 黑客，在代码/API/基础设施中找并验证漏洞，直接开修复 PR。" },
+      { "rank": 6, "app": "omp", "tokens": "500B", "is_new": true },
+      { "rank": 7, "app": "Codex", "tokens": "467B", "desc": "帮你用 AI 构建和交付的编码 agent。" },
+      { "rank": 8, "app": "DeepSeek Harness", "tokens": "424B", "is_new": true },
+      { "rank": 9, "app": "goose", "tokens": "386B", "is_new": true },
+      { "rank": 10, "app": "OpenClaw", "tokens": "270B", "desc": "开源 AI agent，连接消息应用并代替你执行真实动作。" }
+    ]
+  },
+  "artificial_analysis_intelligence_index": {
+    "source": "Artificial Analysis (via OpenRouter)",
+    "note": "客观能力分 —— 可直接作为站内十维 dims 的客观依据/校准参考",
+    "rows": [
+      { "rank": 1, "model": "Claude Fable 5.2 (Max, Default Fallback)", "author": "anthropic", "index": 65.0 },
+      { "rank": 2, "model": "GPT-6.3 Astra (Max)", "author": "openai", "index": 64.0 },
+      { "rank": 3, "model": "Gemini 4 Neon (Xhigh)", "author": "google", "index": 62.0 },
+      { "rank": 4, "model": "GPT-6.2 Astra (Max)", "author": "openai", "index": 62.0 },
+      { "rank": 5, "model": "Gemini 4 Carbon (High)", "author": "google", "index": 60.0 },
+      { "rank": 6, "model": "Claude Opus 5.5 (Max, Default Fallback)", "author": "anthropic", "index": 59.0 },
+      { "rank": 7, "model": "GPT-6 Astra (Max)", "author": "openai", "index": 57.0 },
+      { "rank": 8, "model": "GPT-6.2 Sol (Max)", "author": "openai", "index": 57.0 },
+      { "rank": 9, "model": "Claude Sonnet 5.5 (Max, Default Fallback)", "author": "anthropic", "index": 55.0 },
+      { "rank": 10, "model": "GPT-6.1 Sol (Max)", "author": "openai", "index": 55.0 }
+    ]
+  },
+  "fastest_models": {
+    "note": "吞吐 + 价格 —— 对应站内「速度」维度与「快模型省钱路线」",
+    "rows": [
+      { "rank": 1, "model": "gpt-oss-120b", "provider": "Cerebras", "tok_per_s": 847, "price_per_m": 0.35 },
+      { "rank": 2, "model": "DeepSeek V4.1 Flash 1017", "provider": "BaseTen", "tok_per_s": 665, "price_per_m": 0.60 },
+      { "rank": 3, "model": "Nemotron 3.5 Lightning", "provider": "ModelRun", "tok_per_s": 486, "price_per_m": 0.03 },
+      { "rank": 4, "model": "Qwen3.8 27B", "provider": "Cerebras", "tok_per_s": 467, "price_per_m": 0.99 },
+      { "rank": 5, "model": "gpt-oss-20b", "provider": "Groq", "tok_per_s": 461, "price_per_m": 0.17 },
+      { "rank": 6, "model": "Beam 1.0 501B A23B", "provider": "BaseTen", "tok_per_s": 460, "price_per_m": 0.40 },
+      { "rank": 7, "model": "DeepSeek V4.1 Flash 1214", "provider": "Modal", "tok_per_s": 457, "price_per_m": 0.25 },
+      { "rank": 8, "model": "gpt-oss-safeguard-20b", "provider": "Groq", "tok_per_s": 443, "price_per_m": 0.17 },
+      { "rank": 9, "model": "Qwen3.6 35B A3B", "provider": "PrimeIntellect", "tok_per_s": 378, "price_per_m": 0.06 },
+      { "rank": 10, "model": "Llama 3.1 8B Instruct", "provider": "Groq", "tok_per_s": 346, "price_per_m": 0.05 }
+    ]
+  },
+  "top_models_by_tokens": {
+    "unit": "tokens processed",
+    "today": [
+      { "rank": 1, "author": "deepseek", "tokens": "86.1T", "change": "+11%" },
+      { "rank": 2, "author": "meta", "tokens": "18.2T", "change": "new" },
+      { "rank": 3, "author": "z-ai", "tokens": "14.3T", "change": "+13%" },
+      { "rank": 4, "author": "deepseek", "tokens": "12.4T", "change": "-4%" },
+      { "rank": 5, "author": "anthropic", "tokens": "11.2T", "change": "+14%" },
+      { "rank": 6, "author": "openai", "tokens": "8.63T", "change": "+16%" },
+      { "rank": 7, "author": "moonshotai", "tokens": "8.31T", "change": "+67%" },
+      { "rank": 8, "author": "tencent", "tokens": "7.1T", "change": "-17%" },
+      { "rank": 9, "author": "minimax", "tokens": "4.14T", "change": "-11%" },
+      { "rank": 10, "author": "amazon", "tokens": "3.66T", "change": "+46%" }
+    ],
+    "this_month": [
+      { "rank": 1, "author": "deepseek", "tokens": "10.7T", "change": "-18%" },
+      { "rank": 2, "author": "deepseek", "tokens": "5.72T", "change": "new" },
+      { "rank": 3, "author": "meta", "tokens": "4.35T", "change": "+31%" },
+      { "rank": 4, "author": "z-ai", "tokens": "1.87T", "change": "+16%" },
+      { "rank": 5, "author": "deepseek", "tokens": "1.85T", "change": "+24%" },
+      { "rank": 6, "author": "anthropic", "tokens": "1.51T", "change": "+39%" },
+      { "rank": 7, "author": "openai", "tokens": "1.47T", "change": "+30%" },
+      { "rank": 8, "author": "tencent", "tokens": "1.01T", "change": "-6%" },
+      { "rank": 9, "author": "moonshotai", "tokens": "751B", "change": "+78%" },
+      { "rank": 10, "author": "anthropic", "tokens": "566B", "change": "+42%" }
+    ],
+    "new_and_trending_week": [
+      { "rank": 1, "author": "meta", "tokens": "18.2T", "change": "new" },
+      { "rank": 2, "author": "deepseek", "tokens": "2.06T", "change": "new" },
+      { "rank": 3, "author": "openai", "tokens": "408B", "change": "new" },
+      { "rank": 4, "author": "amazon", "tokens": "8.63B", "change": "new" },
+      { "rank": 5, "author": "z-ai", "tokens": "6.65B", "change": "new" },
+      { "rank": 6, "author": "anthropic", "tokens": "1.35B", "change": ">999%" },
+      { "rank": 7, "author": "qwen", "tokens": "30.7M", "change": ">999%" },
+      { "rank": 8, "author": "qwen", "tokens": "311M", "change": ">999%" },
+      { "rank": 9, "author": "qwen", "tokens": "39M", "change": ">999%" },
+      { "rank": 10, "author": "google", "tokens": "678M", "change": ">999%" }
+    ]
+  },
+  "top_models_by_requests_10k_context": {
+    "unit": "requests, week beginning 2026-12-07, 10K context window",
+    "rows": [
+      { "rank": 1, "model": "typesafe/jev-1.13-20260917", "requests": "591m" },
+      { "rank": 2, "model": "typesafe/jev-1.14-20261014", "requests": "536m" },
+      { "rank": 3, "model": "openai/gpt-6-luna-20260922", "requests": "421m" },
+      { "rank": 4, "model": "deepseek/deepseek-v4.1-flash-20261017", "requests": "412m" },
+      { "rank": 5, "model": "deepseek/deepseek-v4.1-flash-20260910", "requests": "214m" },
+      { "rank": 6, "model": "z-ai/glm-5.3-flash-20260826", "requests": "192m" },
+      { "rank": 7, "model": "anthropic/claude-haiku-5.5-20261007", "requests": "188m" },
+      { "rank": 8, "model": "perplexity/pplx-decider-v1.3-20261112:free", "requests": "155m" },
+      { "rank": 9, "model": "deepseek/deepseek-v4-flash-20260731", "requests": "134m" },
+      { "rank": null, "model": "Others", "requests": "2b" }
+    ]
+  }
+}

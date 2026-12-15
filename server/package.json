@@ -1,5 +1,16 @@
 {
   "name": "modelpick-gateway",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "description": "模选 ModelPick 反馈接口 —— Cloudflare Workers 版（worker.js）与 Node 版（app.js）共用 feedback-core.mjs 的校验逻辑",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test feedback-core.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

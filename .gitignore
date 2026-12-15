@@ -4,6 +4,14 @@ jsdomtmp/
 nl-site.json
 update-prices/
 
+# 服务器部署的环境变量（含数据库密码与 APP_SECRET），绝不能进 git
+deploy/.env
+server/.env
+
+# 服务器本地生成的备份文件
+backups/
+*.sql.gz
+
 # datasets/ 有意入库（保证数据可追溯、可复现），不要忽略。
 # 但其中的 raw/ 是 22.9MB 原始数据，如果不想每次 push 都带上，
 # 可以改成用下面这行把 raw/ 排除掉（datasets/ 里的成品仍会入库）：

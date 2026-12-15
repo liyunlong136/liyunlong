@@ -1,0 +1,390 @@
+# 模选 ModelPick · 自建服务器部署手册
+
+> 目标机器：阿里云 ECS · 华中1（武汉）· 2核2G · Ubuntu 24.04 LTS · ESSD Entry 40GiB · 峰值 5Mbps
+> 用途：跑**反馈 API + 匿名统计**（主站暂时留在 Netlify）
+> 配套代码：本仓库 `deploy/` 与 `server/`
+
+---
+
+## 零、先看这里：整体架构
+
+```
+访客浏览器
+   │
+   │  ① 反馈提交（POST /api/feedback）
+   ▼
+https://myaskmate.com  ──→  Netlify（主站，仍是 git push 自动部署）
+   │
+   │  ② 反代
+   ▼
+feedback.myaskmate.com  ──→  Nginx ──→ 127.0.0.1:8787  feedback-api（Docker）
+                                              │
+                                              ▼
+                                        PostgreSQL（Docker，127.0.0.1:5432）
+
+analytics.myaskmate.com ──→  Nginx ──→ 127.0.0.1:3000  Umami（Docker）
+```
+
+**为什么主站先不搬过来**：
+- ICP 备案要等实例买满 3 个月 + 7-20 工作日审核
+- 备案期间未备案域名无法对外服务
+- 反馈与统计走独立子域名，**跟主站部署完全解耦** —— 主站继续 `git push` 自动上线
+
+---
+
+## 一、下单后立刻在控制台做（不用 SSH）
+
+### 1.1 申请备案服务码（越早越好）
+
+```
+阿里云控制台 → 备案 → 申请备案服务码 → 选择这台 ECS 实例 → 提交
+→ 审核通过后会给你一个备案服务码（一个实例一个码）
+```
+
+> 现在就能申请，不用等满 3 个月 —— 满 3 个月是**提交备案申请**的限制，不是申请服务码的限制。
+> 但备案服务码本身有有效期（通常 1 个月），到提交备案时可能需要重新申请。
+
+### 1.2 安全组开放端口
+
+```
+ECS 控制台 → 实例 → 安全组 → 配置规则 → 入方向 → 手动添加
+
+TCP  22    来源 你的IP/32      SSH
+TCP  80    来源 0.0.0.0/0      HTTP
+TCP  443   来源 0.0.0.0/0      HTTPS
+```
+
+**不要开放 3000 / 5432** —— PostgreSQL 和 Umami 只在本机监听，由 Nginx 反代出去。
+
+### 1.3 记下公网 IP
+
+```
+ECS 控制台 → 实例详情 → 公网 IPv4 地址
+```
+
+---
+
+## 二、SSH 登录与初始化
+
+```bash
+ssh root@<你的公网IP>
+
+# 更新系统
+apt update && apt upgrade -y
+
+# 装环境
+apt install -y docker.io docker-compose-plugin nginx certbot python3-certbot-nginx ufw fail2ban rsync
+
+# 开机自启
+systemctl enable --now docker nginx
+
+# 确认 Docker 版本（要 ≥ 20.10，compose v2 是插件形式）
+docker --version
+docker compose version
+```
+
+### 2.1 防火墙
+
+```bash
+ufw allow 22/tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw enable
+ufw status verbose
+```
+
+> 注意：阿里云安全组和 ufw 是**两层**。安全组放行 + ufw 放行 才算真的通。
+
+### 2.2 创建非 root 用户（日常操作用）
+
+```bash
+adduser deploy
+usermod -aG sudo,docker deploy
+```
+
+---
+
+## 三、部署代码
+
+### 3.1 拉代码
+
+```bash
+mkdir -p /opt/modelpick && cd /opt/modelpick
+# 方式 A：从 GitHub 拉（推荐）
+git clone ssh://git@ssh.github.com:443/liyunlong136/liyunlong.git repo
+cd repo && git checkout main && cd ..
+# 方式 B：从本机 scp 上传
+```
+
+> ⚠️ 仓库里有 `datasets/`（22.9MB），服务器上用不到。拉完后可以删掉省空间：
+> ```bash
+> rm -rf repo/datasets
+> ```
+
+### 3.2 准备环境变量
+
+```bash
+cd /opt/modelpick/repo
+cp deploy/.env.example deploy/.env
+```
+
+编辑 `deploy/.env`：
+
+```bash
+cd /opt/modelpick/repo/deploy
+nano .env
+```
+
+填入：
+
+```ini
+# 生成两个随机值
+#   openssl rand -base64 24
+#   openssl rand -base64 32
+POSTGRES_PASSWORD=<上面生成的第一段>
+APP_SECRET=<上面生成的第二段>
+
+ALLOWED_ORIGINS=https://myaskmate.com
+FEEDBACK_DOMAIN=feedback.myaskmate.com
+ANALYTICS_DOMAIN=analytics.myaskmate.com
+```
+
+### 3.3 启动
+
+```bash
+cd /opt/modelpick/repo
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+
+# 看状态
+docker compose -f deploy/docker-compose.yml ps
+docker compose -f deploy/docker-compose.yml logs -f feedback-api
+```
+
+**首次启动会自动建表**（compose 把 `server/schema-pg.sql` 挂到 Postgres 的 init 目录）。
+
+验证：
+
+```bash
+curl http://127.0.0.1:8787/health
+# 期望：{"ok":true,"db":"up"}
+
+curl http://127.0.0.1:3000
+# 期望：Umami 登录页
+```
+
+### 3.4 灌一条测试反馈
+
+```bash
+curl -X POST http://127.0.0.1:8787/api/feedback \
+  -H 'Content-Type: application/json' \
+  -H 'Origin: https://myaskmate.com' \
+  -d '{"id":"fb_manual_test","text":"这是一条手动测试的反馈内容","type":"其他","rating":3}'
+# 期望：{"ok":true}
+```
+
+查库确认：
+
+```bash
+docker exec -it mp-db psql -U modelpick -d modelpick -c \
+  "SELECT id,type,rating,left(text,30) FROM feedback ORDER BY created_at DESC LIMIT 5;"
+```
+
+---
+
+## 四、Nginx 反代 + HTTPS
+
+### 4.1 配置
+
+```bash
+nano /etc/nginx/sites-available/modelpick
+```
+
+内容：
+
+```nginx
+# 反馈接口
+server {
+    listen 80;
+    server_name feedback.myaskmate.com;
+    location / {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# 匿名统计后台
+server {
+    listen 80;
+    server_name analytics.myaskmate.com;
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+启用：
+
+```bash
+ln -s /etc/nginx/sites-available/modelpick /etc/nginx/sites-enabled/
+nginx -t && systemctl reload nginx
+```
+
+### 4.2 HTTPS（备案前先用 Cloudflare Tunnel，见第六节）
+
+备案通过、域名解析到这台服务器之后：
+
+```bash
+certbot --nginx -d feedback.myaskmate.com -d analytics.myaskmate.com
+```
+
+---
+
+## 五、接入主站
+
+改 `assets/js/feedback-config.js`：
+
+```js
+window.MP_FEEDBACK = {
+  endpoint: 'https://feedback.myaskmate.com/api/feedback',
+  email: '13208789560@163.com',
+  github: 'https://github.com/liyunlong136/liyunlong/issues/new'
+};
+```
+
+> ⚠️ 改完要**同步到 `01-最终版本/`** 再部署，并同步 `04-文档/` 两处。
+
+接入匿名统计（`index.html` 的 `</body>` 前）：
+
+```html
+<script defer
+  src="https://analytics.myaskmate.com/script.js"
+  data-website-id="你的 Umami Website ID"
+  data-domains="myaskmate.com">
+</script>
+```
+
+**Umami Website ID 在哪**：登录 Umami 后台 → Add website → 填 `myaskmate.com` → 复制 Website ID。
+
+---
+
+## 六、备案前的临时方案：Cloudflare Tunnel
+
+备案要等 3 个月，这期间你想立刻用上反馈接口，就用隧道：
+
+```bash
+# 1. 装 cloudflared
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main/cloudflared.deb -o cloudflared.deb
+apt install -y ./cloudflared.deb
+
+# 2. 登录（会给你一个链接，浏览器打开授权）
+cloudflared tunnel login
+
+# 3. 建隧道
+cloudflared tunnel create modelpick
+
+# 4. 绑定域名（feedback.myaskmate.com 已在 Cloudflare 托管）
+cloudflared tunnel route dns modelpick feedback.myaskmate.com
+
+# 5. 跑起来（建议做成 systemd 服务）
+cloudflared tunnel run modelpick
+```
+
+> ⚠️ 隧道只在 `cloudflared` 进程活着时有效。用 systemd 托管：
+> ```bash
+> cloudflared service install
+> systemctl enable cloudflared
+> ```
+
+**备案通过后**：把 DNS 解析改成 A 记录指向服务器公网 IP，然后停掉隧道（否则两边抢同一个域名）。
+
+---
+
+## 七、运维
+
+### 7.1 备份（重要）
+
+PostgreSQL 里有真实的用户反馈，**必须备份**。
+
+```bash
+cat > /opt/modelpick/backup.sh <<'EOF'
+#!/bin/bash
+set -e
+cd /opt/modelpick
+mkdir -p backups
+STAMP=$(date +%F)
+docker exec mp-db pg_dump -U modelpick modelpick | gzip > "backups/modelpick-$STAMP.sql.gz"
+# 只保留最近 30 天
+find backups -name '*.sql.gz' -mtime +30 -delete
+EOF
+chmod +x /opt/modelpick/backup.sh
+```
+
+加到定时任务：
+
+```bash
+crontab -e
+# 每天 03:17 备份（避开整点，减少与其他任务撞车）
+17 3 * * * /opt/modelpick/backup.sh >> /var/log/modelpick-backup.log 2>&1
+```
+
+把备份同步到本机或对象存储（阿里云 OSS）：
+
+```bash
+# 简单做法：另开一个 cron，用 rsync 推
+```
+
+### 7.2 磁盘监控
+
+40GiB 有点紧，定期看看：
+
+```bash
+docker exec mp-db psql -U modelpick -d modelpick -c \
+  "SELECT pg_size_pretty(pg_database_size('modelpick'));"
+df -h
+```
+
+### 7.3 看反馈
+
+```sql
+-- 最近 20 条
+SELECT created_at, type, rating, model, left(text, 60) AS text
+FROM feedback ORDER BY created_at DESC LIMIT 20;
+
+-- 按类型统计
+SELECT type, count(*) FROM feedback GROUP BY type ORDER BY 2 DESC;
+
+-- 被投诉最多的模型（数据纠错信号）
+SELECT model, count(*) FROM feedback
+WHERE type = '数据纠错' AND model <> ''
+GROUP BY model ORDER BY 2 DESC LIMIT 10;
+```
+
+---
+
+## 八、常见问题
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| `curl /health` 返回 503 | 数据库连不上 | `docker compose logs db` 看日志；确认 `.env` 里密码一致 |
+| 反馈返回 403 | Origin 不在 `ALLOWED_ORIGINS` | 检查 `.env` 的 `ALLOWED_ORIGINS`，改后 `docker compose up -d` |
+| 反馈返回 429 | 触发限流（IP 每日 10 次） | 正常。等次日，或调 `feedback-core.mjs` 的 `RATE_LIMIT` |
+| Nginx 502 | 上游容器没起 | `docker compose ps` 看状态 |
+| 提交成功但查不到记录 | 连的是别的库 | `docker exec mp-db psql -U modelpick -d modelpick -c "SELECT count(*) FROM feedback;"` |
+| 备案提交被拒 | 域名未在阿里云 / 实例不满 3 个月 | 对照控制台的备案要求逐条查 |
+
+---
+
+## 九、不要做
+
+- ❌ 不要把 3000 / 5432 开到公网（只走 Nginx 反代）
+- ❌ 不要把问题正文、文件、API Key 发给统计接口
+- ❌ 不要让统计或反馈服务故障影响主站（主站在 Netlify，天然隔离）
+- ❌ 不要把 `.env` 提交到 git（`.gitignore` 已排除）
+- ❌ 不要在没有备份的情况下改数据库结构

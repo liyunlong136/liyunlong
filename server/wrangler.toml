@@ -1,4 +1,4 @@
-# Cloudflare Worker 配置（2026-12-12）
+# Cloudflare Worker 配置（2026-12-12 建仓，2026-12-15 修正路径）
 #
 # 用途：把反馈正式落库到 D1，带 IP 限流与蜜罐。
 #
@@ -12,9 +12,13 @@
 #
 # 然后：npx wrangler deploy
 # 拿到域名后填进 assets/js/feedback-config.js 的 endpoint 字段。
+#
+# ⚠️ 路径说明：wrangler 的 main 是相对「本配置文件所在目录」解析的。
+#    本文件在 server/ 下，worker.js 也在 server/ 下 → main = "worker.js"（不是 "src/worker.js"）。
+#    原来写 "src/worker.js" 指向不存在的目录，deploy 会直接失败。
 
 name = "modelpick-gateway"
-main = "src/worker.js"
+main = "worker.js"
 compatibility_date = "2026-12-12"
 
 # 反馈落库

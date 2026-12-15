@@ -16,6 +16,16 @@ jobs:
       - name: Engine tests
         run: node tests/engine.test.mjs
 
+      # 12-15 新增：反馈接口测试
+      # server/feedback-core.mjs 是 worker.js（Cloudflare D1）与 app.js（自建 PostgreSQL）
+      # 共用的校验逻辑 —— 改坏了会同时影响两边，所以单独跑测试守住。
+      # app.test.mjs 用内存数据库（MP_DB_MODULE 注入），不需要真装 PostgreSQL。
+      - name: Feedback API tests
+        working-directory: server
+        run: |
+          npm install --omit=dev --no-audit --no-fund
+          node --test feedback-core.test.mjs app.test.mjs
+
       - name: Build static pages
         run: node tools/build-pages.mjs
 

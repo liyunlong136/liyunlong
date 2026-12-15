@@ -1,8 +1,38 @@
 # 模选 ModelPick · 自建服务器部署手册
 
-> 目标机器：阿里云 ECS · 华中1（武汉）· 2核2G · Ubuntu 24.04 LTS · ESSD Entry 40GiB · 峰值 5Mbps
+> 目标机器：阿里云 ECS · 华中1（武汉）A · 2核2G `ecs.e-c1m1.large` · **Ubuntu 26.04** ·
+> ESSD Entry 40GiB · 峰值 5Mbps · 包年包月 · 到期 2027-12-15
+> 公网 IP：`8.162.13.225`　主网卡 IP：`172.20.164.209`　实例 ID：`i-n4a1xw79yjkw4wk2e9o7Z`
 > 用途：跑**反馈 API + 匿名统计**（主站暂时留在 Netlify）
 > 配套代码：本仓库 `deploy/` 与 `server/`
+
+> ⚠️ **镜像实际是 Ubuntu 26.04（codename `resolute`），不是 24.04**。
+> 已实测 Docker 官方仓库**已支持 resolute**（2026-12-15 当天还在更新），所以能用。
+> `deploy/setup-server.sh` 里会自动读 `$VERSION_CODENAME`，不用手改。
+
+---
+
+## 〇、先装 SSH 密钥（否则连不上）
+
+本机公钥（阿里云控制台 → 实例 → 「远程连接」→ 执行命令）：
+
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMqoPiJYHUfcA3EJGGq/RsGdGdGhXNB1aKL7ssjWgWLw 13208789560@163.com
+```
+
+在控制台的「远程连接」终端里执行：
+
+```bash
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && \
+echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMqoPiJYHUfcA3EJGGq/RsGdGdGhXNB1aKL7ssjWgWLw 13208789560@163.com' >> ~/.ssh/authorized_keys && \
+chmod 600 ~/.ssh/authorized_keys && echo 'KEY INSTALLED'
+```
+
+之后本机已配好别名，直接连：
+
+```bash
+ssh aliyun-modelpick
+```
 
 ---
 
@@ -64,42 +94,60 @@ ECS 控制台 → 实例详情 → 公网 IPv4 地址
 
 ---
 
-## 二、SSH 登录与初始化
+## 二、初始化环境（一键脚本）
+
+本机已配好 SSH 别名 `aliyun-modelpick`。拉代码并跑初始化脚本：
 
 ```bash
-ssh root@<你的公网IP>
+# ① 在本机：拉代码到服务器
+ssh aliyun-modelpick 'mkdir -p /opt/modelpick'
+# 用 git clone 或 scp 都行：
+ssh aliyun-modelpick 'cd /opt/modelpick && git clone ssh://git@ssh.github.com:443/liyunlong136/liyunlong.git repo'
 
-# 更新系统
+# ② 跑初始化（装 Docker/Nginx/certbot、配 ufw、建 deploy 用户）
+ssh aliyun-modelpick 'bash -s' < deploy/setup-server.sh
+```
+
+脚本做五件事：
+
+```
+1. 打印系统信息（确认 codename 与 Node 版本）
+2. 装 Docker（用官方源，自动适配 $VERSION_CODENAME；失败会回退 apt 的 docker.io）
+3. 装 Nginx + certbot + fail2ban + rsync
+4. 配 ufw（只开 22/80/443）
+5. 建 deploy 用户（加入 sudo,docker 组）+ 复制 SSH 密钥
+   + 写 2GiB 小机器的内存优化参数
+```
+
+跑完确认：
+
+```bash
+ssh aliyun-modelpick 'docker --version; docker compose version; nginx -v'
+```
+
+### 2.1 如果想手动来
+
+```bash
+ssh aliyun-modelpick
 apt update && apt upgrade -y
-
-# 装环境
 apt install -y docker.io docker-compose-plugin nginx certbot python3-certbot-nginx ufw fail2ban rsync
-
-# 开机自启
 systemctl enable --now docker nginx
 
-# 确认 Docker 版本（要 ≥ 20.10，compose v2 是插件形式）
-docker --version
-docker compose version
+ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw enable
 ```
 
-### 2.1 防火墙
-
-```bash
-ufw allow 22/tcp
-ufw allow 80/tcp
-ufw allow 443/tcp
-ufw enable
-ufw status verbose
-```
-
-> 注意：阿里云安全组和 ufw 是**两层**。安全组放行 + ufw 放行 才算真的通。
+> ⚠️ Ubuntu 26.04 的 apt 源里 `docker.io` 可能还没有对应包，
+> 优先用 Docker 官方源（见 `setup-server.sh` 的做法）。
 
 ### 2.2 创建非 root 用户（日常操作用）
+
+`setup-server.sh` 已经建好 `deploy` 用户并复制了密钥。手动做的话：
 
 ```bash
 adduser deploy
 usermod -aG sudo,docker deploy
+mkdir -p /home/deploy/.ssh && cp ~/.ssh/authorized_keys /home/deploy/.ssh/
+chown -R deploy:deploy /home/deploy/.ssh
 ```
 
 ---
@@ -110,10 +158,8 @@ usermod -aG sudo,docker deploy
 
 ```bash
 mkdir -p /opt/modelpick && cd /opt/modelpick
-# 方式 A：从 GitHub 拉（推荐）
 git clone ssh://git@ssh.github.com:443/liyunlong136/liyunlong.git repo
-cd repo && git checkout main && cd ..
-# 方式 B：从本机 scp 上传
+cd repo && git checkout main
 ```
 
 > ⚠️ 仓库里有 `datasets/`（22.9MB），服务器上用不到。拉完后可以删掉省空间：

@@ -6,12 +6,17 @@
 #   db            PostgreSQL，反馈表与统计表同库
 #
 # 用法：
-#   cd /opt/modelpick
-#   cp .env.example .env && nano .env     # 填密码与域名
-#   docker compose up -d
-#   docker compose exec -T db psql -U modelpick -d modelpick < server/schema-pg.sql
+#   cd /opt/modelpick/repo
+#   cp deploy/.env.example deploy/.env && nano deploy/.env     # 填密码与域名
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 #
 # 端口只在本机暴露（127.0.0.1），对外一律走 Nginx 反代。
+#
+# ⚠️ 镜像源说明（2026-12-16 实测国内阿里云 ECS）：
+#   · Docker Hub 的 registry-1.docker.io 与 auth.docker.io 在境内连不上
+#     → node 基础镜像改用 public.ecr.aws（AWS 官方 Docker Hub 镜像）
+#   · ghcr.io 可达但传输不稳 → umami 拉取失败会自动重试 5 次
+#   · postgres 官方镜像走 Docker Hub 官方源，能拉到（已实测）
 
 services:
   feedback-api:
@@ -42,6 +47,8 @@ services:
     image: ghcr.io/umami-software/umami:postgresql-latest
     container_name: mp-umami
     restart: always
+    # ghcr.io 在境内传输不稳，拉不动时重试
+    pull_retries: 5
     ports:
       - "127.0.0.1:3000:3000"
     environment:

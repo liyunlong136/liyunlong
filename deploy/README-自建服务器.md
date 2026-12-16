@@ -390,21 +390,25 @@ window.MP_FEEDBACK = {
 那要付出改 NS 的代价，并且**备案要等 NS 改回来之后才能提交**（或做「接入备案」，
 把域名从 Cloudflare 接入阿里云）。这条路更绕，不建议。
 
-### 备选：Netlify Forms 兜底（现在就能用）
+### 备选：Netlify Forms 兜底（**现在就能用，已验证开启**）
 
-前端 `feedback.js` 的提交优先级是：
+实测 `POST https://myaskmate.com/` → **200**，说明 Netlify Forms 的 form detection
+**已经开好了**（不用再去后台点）。所以反馈从现在起就在收。
 
+导出与分流：
+
+```bash
+# ① Netlify 控制台 → Forms → mp-feedback → Export → 下载 CSV
+# ② 在本机跑分流
+cd 模选ModelPick
+node tools/feedback-from-netlify.mjs --file=~/Downloads/xxx.csv
+# → 自动归类到「数据/引擎/交互/内容/功能」五桶
+# → 直接指出该改哪个文件 + 按紧急度排序
+# → 输出 docs/反馈待办.md
 ```
-Worker/D1 endpoint  >  Netlify Forms  >  本地草稿
-```
 
-所以在隧道/备案就绪之前，只要在 Netlify 后台 **Forms → Enable form detection**，
-反馈就能通过 Netlify Forms 收到（后台导出 CSV），而 `feedback-config.js` 的
-`endpoint` 指向的服务器接口会在隧道没通时返回连接错误 —— 前端会自动降级，
-不会假装已提交。
-
-> 但这样反馈就落在 Netlify Forms 而不是自建 PostgreSQL 里了。
-> 等备案完成后 endpoint 通了，数据自然就转到自建库。
+数据落在 Netlify Forms 后台（CSV 导出），而不是自建 PostgreSQL —— 等备案通过、
+`endpoint` 指向自建接口后，数据自然就转到自建库里。
 
 ---
 

@@ -76,11 +76,21 @@ const RULES = [
     hint: '可用 Artificial Analysis 智力指数校准（见 datasets/docs/采集报告.md）',
   },
   {
+    id: 'content-prompt',
+    bucket: '内容',
+    target: 'assets/js/data/prompts-*.js',
+    action: '补/改提示词',
+    // 提示词相关要先于 ux 判定 —— 「提示词库里找不到」是内容问题不是交互问题
+    re: /(提示词|prompt|模板|话术)/i,
+    priority: 2,
+    hint: '站内提示词 506 条在 assets/js/data/prompts-pack-1~5.js 与 prompts-extra.js',
+  },
+  {
     id: 'ux',
     bucket: '交互',
     target: 'index.html / assets/js/app.js',
     action: '改界面交互',
-    re: /(找不到|加载|卡|闪|错位|按钮|点不动|返回|跳转|排版|手机|移动端|适配)/i,
+    re: /(找不到|加载|卡|闪|错位|按钮|点不动|返回|跳转|排版|手机|移动端|适配|入口|点了)/i,
     priority: 2,
     hint: '先复现：记下是哪个页面（feedback 里有 page 字段）',
   },

@@ -10,6 +10,21 @@
 > 已实测 Docker 官方仓库**已支持 resolute**（2026-12-15 当天还在更新），所以能用。
 > `deploy/setup-server.sh` 里会自动读 `$VERSION_CODENAME`，不用手改。
 
+> ⚠️ **这台机的网络限制（2026-12-16 实测，踩坑记录）**：
+> ```
+> ❌ registry-1.docker.io   manifest 超时
+> ❌ auth.docker.io         token 拿不到 → Docker Hub 镜像全拉不动
+> ❌ download.docker.com    连不上 → Docker CE 改用 mirrors.aliyun.com
+> ❌ pkg.cloudflare.com     .deb 地址 404
+> ❌ GitHub Release 直连    180 秒只下 249KB/40MB
+> ✅ mirrors.aliyun.com/docker-ce          装 Docker CE（含 resolute）
+> ✅ public.ecr.aws/docker/library/*       拉 Docker Hub 镜像（1.1 MB/s，快 58 倍）
+> ✅ ghcr.io                               能连，但只有 ~20 KB/s（Umami 304MB 要 4 小时）
+> ✅ gh-proxy.com / ghfast.top            GitHub Release 代理
+> ✅ docker.m.daocloud.io                 Docker Hub 代理
+> ```
+> 上面这些**都已写进 `deploy/setup-server.sh` 与 `deploy/docker-compose.yml`**，照着做就行。
+
 ---
 
 ## 〇、先装 SSH 密钥（否则连不上）
@@ -199,11 +214,21 @@ ANALYTICS_DOMAIN=analytics.myaskmate.com
 
 ```bash
 cd /opt/modelpick/repo
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+
+# ⚠️ 只起 db + feedback-api（Umami 的镜像在境内要拉 4 小时，先不急）
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build db feedback-api
 
 # 看状态
 docker compose -f deploy/docker-compose.yml ps
 docker compose -f deploy/docker-compose.yml logs -f feedback-api
+```
+
+**Umami 放后台慢慢拉**（不占你时间，等它自己下完）：
+
+```bash
+nohup docker pull ghcr.io/umami-software/umami:postgresql-latest > /tmp/umami-pull.log 2>&1 &
+# 下完之后再起
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d umami
 ```
 
 **首次启动会自动建表**（compose 把 `server/schema-pg.sql` 挂到 Postgres 的 init 目录）。
@@ -322,33 +347,49 @@ window.MP_FEEDBACK = {
 
 ## 六、备案前的临时方案：Cloudflare Tunnel
 
-备案要等 3 个月，这期间你想立刻用上反馈接口，就用隧道：
+备案要等 3 个月，这期间你想立刻用上反馈接口，就用隧道。
+
+**cloudflared 已装在服务器上**（`/usr/local/bin/cloudflared`，2026.12.0 版）。
+`cloudflared tunnel login` 会给你一个浏览器链接 —— **这个链接要在你自己电脑上打开**，
+因为它要登录你的 Cloudflare 账号。授权完成后，服务器上会生成 `~/.cloudflared/` 凭据。
 
 ```bash
-# 1. 装 cloudflared
-curl -fsSL https://pkg.cloudflare.com/cloudflare-main/cloudflared.deb -o cloudflared.deb
-apt install -y ./cloudflared.deb
+# 1. 登录（输出一个链接，用本机浏览器打开并授权）
+ssh aliyun-modelpick 'cloudflared tunnel login'
 
-# 2. 登录（会给你一个链接，浏览器打开授权）
-cloudflared tunnel login
+# 2. 建隧道
+ssh aliyun-modelpick 'cloudflared tunnel create modelpick'
 
-# 3. 建隧道
-cloudflared tunnel create modelpick
+# 3. 绑定域名（feedback.myaskmate.com 已在 Cloudflare 托管）
+ssh aliyun-modelpick 'cloudflared tunnel route dns modelpick feedback.myaskmate.com'
 
-# 4. 绑定域名（feedback.myaskmate.com 已在 Cloudflare 托管）
-cloudflared tunnel route dns modelpick feedback.myaskmate.com
-
-# 5. 跑起来（建议做成 systemd 服务）
-cloudflared tunnel run modelpick
+# 4. 跑起来
+ssh aliyun-modelpick 'cloudflared tunnel run modelpick'
 ```
 
-> ⚠️ 隧道只在 `cloudflared` 进程活着时有效。用 systemd 托管：
-> ```bash
-> cloudflared service install
-> systemctl enable cloudflared
-> ```
+第 4 步会占住终端，建议做成 systemd 服务：
 
-**备案通过后**：把 DNS 解析改成 A 记录指向服务器公网 IP，然后停掉隧道（否则两边抢同一个域名）。
+```bash
+ssh aliyun-modelpick 'cloudflared service install && systemctl enable cloudflared && systemctl restart cloudflared && systemctl status cloudflared'
+```
+
+**验证**（在自己电脑上）：
+
+```bash
+curl https://feedback.myaskmate.com/health
+# 期望：{"ok":true,"db":"up"}
+
+curl -X POST https://feedback.myaskmate.com/api/feedback \
+  -H 'Content-Type: application/json' \
+  -H 'Origin: https://myaskmate.com' \
+  -d '{"text":"通过隧道提交的测试反馈内容"}'
+```
+
+> ⚠️ 隧道只在 `cloudflared` 进程活着时有效。进程挂了反馈就收不到，
+> 所以**要设成 systemd 服务 + 开机自启**（上面第 4 步的补充命令）。
+>
+> **备案通过后**：把 DNS 解析改成 A 记录指向 `8.162.13.225`，然后停掉隧道
+> （否则两边抢同一个域名）。
 
 ---
 

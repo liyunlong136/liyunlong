@@ -107,11 +107,45 @@ EOF
 sysctl --system >/dev/null 2>&1 || true
 
 echo ""
+echo "===== 6/6 装 cloudflared（备案前用隧道暴露服务）====="
+if ! command -v cloudflared >/dev/null 2>&1; then
+  # ⚠️ pkg.cloudflare.com 的 .deb 地址已失效（404），且 GitHub Release 直连极慢
+  #    （实测 180 秒只下了 249KB/40MB）→ 优先用国内代理
+  CF_ARCH=$(uname -m); [ "$CF_ARCH" = "aarch64" ] && CF_ARCH="arm64"
+  CF_FILE="cloudflared-linux-${CF_ARCH}"
+  for M in \
+    "https://gh-proxy.com/https://github.com/cloudflare/cloudflared/releases/latest/download/${CF_FILE}" \
+    "https://ghfast.top/https://github.com/cloudflare/cloudflared/releases/latest/download/${CF_FILE}" \
+    "https://github.com/cloudflare/cloudflared/releases/latest/download/${CF_FILE}" ; do
+    echo "  试 $M"
+    if curl -fsSL --max-time 300 -o /usr/local/bin/cloudflared "$M"; then
+      chmod +x /usr/local/bin/cloudflared
+      echo "  ✓ 装好了"
+      break
+    fi
+  done
+fi
+cloudflared --version 2>&1 | head -1
+
+echo ""
 echo "===== 完成 ====="
 cat <<'EOF'
 下一步（在服务器上）：
-  1. 拉代码： cd /opt/modelpick && git clone ssh://git@ssh.github.com:443/liyunlong136/liyunlong.git repo
+  1. 拉代码： cd /opt/modelpick && git clone --depth 1 https://github.com/liyunlong136/liyunlong.git repo
   2. 配环境： cd /opt/modelpick/repo && cp deploy/.env.example deploy/.env && nano deploy/.env
-  3. 启动：   cd /opt/modelpick/repo && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
-  4. 验证：   curl http://127.0.0.1:8787/health
+  3. 启动：   cd /opt/modelpick/repo && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build db feedback-api
+  4. 验证：   curl http://127.0.0.1:8787/health     → {"ok":true,"db":"up"}
+
+⚠️ 拉镜像注意（这台机的实测）：
+  · Docker Hub（registry-1.docker.io / auth.docker.io）在境内连不上
+    → node 基础镜像用 public.ecr.aws/docker/library/node:22-alpine
+  · ghcr.io 能连但只有 ~20KB/s，Umami 304MB 要 4 小时
+    → 先只起 db + feedback-api，Umami 放后台慢慢拉
+  · postgres:16-alpine 能正常拉
+
+⚠️ 备案前想立刻对外服务，用 Cloudflare Tunnel：
+  cloudflared tunnel login          # 浏览器授权（在服务器上跑，会给链接）
+  cloudflared tunnel create modelpick
+  cloudflared tunnel route dns modelpick feedback.myaskmate.com
+  cloudflared tunnel run modelpick
 EOF

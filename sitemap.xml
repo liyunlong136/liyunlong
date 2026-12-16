@@ -124,7 +124,7 @@
   <url><loc>https://myaskmate.com/model/hunyuan-turbos.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://myaskmate.com/model/hunyuan-vision.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://myaskmate.com/model/hyperclova-x.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://myaskmate.com/model/index.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://myaskmate.com/model/index.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://myaskmate.com/model/jamba-1.5-large.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://myaskmate.com/model/jamba-2-pro.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://myaskmate.com/model/jamba-2-ultra.html</loc><lastmod>2026-12-16</lastmod></url>
@@ -230,11 +230,16 @@
   <url><loc>https://myaskmate.com/model/yi-lightning.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://myaskmate.com/task/bug.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/competitor.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://myaskmate.com/task/contract-review.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://myaskmate.com/task/docs-compare.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://myaskmate.com/task/excel.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/finance.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/task/index.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/task/index.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://myaskmate.com/task/interview.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/invoice.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://myaskmate.com/task/manual-qa.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://myaskmate.com/task/paper-review.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://myaskmate.com/task/report-extract.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://myaskmate.com/task/support.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/teach.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/task/translate.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -243,7 +248,7 @@
   <url><loc>https://myaskmate.com/solution/coding.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://myaskmate.com/solution/content.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/solution/data.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/solution/index.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/solution/index.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://myaskmate.com/solution/longdoc.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/solution/ocr.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/solution/private.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -340,7 +345,7 @@
   <url><loc>https://myaskmate.com/prompt/cat-88.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/prompt/cat-89.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://myaskmate.com/prompt/cat-90.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://myaskmate.com/prompt/index.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://myaskmate.com/prompt/index.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://myaskmate.com/compare/baichuan-4-vs-doubao-seed-2.0-turbo.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://myaskmate.com/compare/baichuan-4-vs-qwen3.7-plus.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://myaskmate.com/compare/baichuan-4-vs-qwen3.8-turbo.html</loc><lastmod>2026-12-11</lastmod></url>

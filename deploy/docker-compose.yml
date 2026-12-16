@@ -21,7 +21,9 @@
 services:
   feedback-api:
     build:
-      context: .
+      # ⚠️ context 相对「本 compose 文件所在目录」解析，
+      #    所以这里要从 deploy/ 往上退一级才是仓库根（server/ 与 deploy/ 的父目录）。
+      context: ..
       dockerfile: deploy/feedback-api.Dockerfile
     container_name: mp-feedback-api
     restart: always
@@ -73,7 +75,8 @@ services:
     volumes:
       - mp-db:/var/lib/postgresql/data
       # 建表脚本：容器首次启动时自动执行
-      - ./server/schema-pg.sql:/docker-entrypoint-initdb.d/10-schema-pg.sql:ro
+      # （路径相对 compose 文件所在目录，所以是 ../server/schema-pg.sql）
+      - ../server/schema-pg.sql:/docker-entrypoint-initdb.d/10-schema-pg.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U modelpick -d modelpick"]
       interval: 10s

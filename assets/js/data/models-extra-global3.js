@@ -52,7 +52,7 @@ window.MP_MODELS_GLOBAL3 = (window.MP_MODELS_GLOBAL3 || []).concat([
     modalities: ['text', 'image', 'audio'],
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'gpt-5.5-ultra',
     regionAvailability: '需海外账号/信用卡，国内直连困难',
-    dims: { reasoning: 9.9, coding: 9.8, writing: 9.4, chinese: 8.6, longctx: 9.6, vision: 9.4, speed: 3.6, value: 1.8, agent: 9.8, math: 9.9 },
+    dims: { reasoning: 8.2, coding: 9.8, writing: 9.4, chinese: 8.6, longctx: 9.6, vision: 9.4, speed: 3.6, value: 1.8, agent: 9.8, math: 9.9 },
     desc: 'OpenAI 家族的最高配档。为"一次答错代价极高"的场景准备，日常任务完全不必要。',
     strengths: ['OpenAI 能力上限', '多模态齐全'],
     weaknesses: ['价格极高', '速度最慢', '绝大多数任务不划算'],

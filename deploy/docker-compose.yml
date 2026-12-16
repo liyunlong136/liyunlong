@@ -44,11 +44,12 @@ services:
       start_period: 15s
 
   umami:
+    # ⚠️ 拉取说明：ghcr.io 在境内只有 ~20KB/s，304MB 要 4 小时。
+    #    建议先跑 db + feedback-api（反馈收集是刚需），
+    #    Umami 放后台慢慢拉：docker compose pull umami
     image: ghcr.io/umami-software/umami:postgresql-latest
     container_name: mp-umami
     restart: always
-    # ghcr.io 在境内传输不稳，拉不动时重试
-    pull_retries: 5
     ports:
       - "127.0.0.1:3000:3000"
     environment:

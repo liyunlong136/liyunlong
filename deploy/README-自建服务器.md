@@ -345,51 +345,66 @@ window.MP_FEEDBACK = {
 
 ---
 
-## 六、备案前的临时方案：Cloudflare Tunnel
+## 六、备案前的对外暴露：三条路
 
-备案要等 3 个月，这期间你想立刻用上反馈接口，就用隧道。
+> ⚠️ **实测结论（2026-12-16）**：这台机器**只有 22 端口能通**，80/443/8787 全部被
+> 阿里云拦截（未备案实例的封禁策略）。所以「备案前就用公网 IP 暴露服务」这条路**走不通**。
 
-**cloudflared 已装在服务器上**（`/usr/local/bin/cloudflared`，2026.12.0 版）。
-`cloudflared tunnel login` 会给你一个浏览器链接 —— **这个链接要在你自己电脑上打开**，
-因为它要登录你的 Cloudflare 账号。授权完成后，服务器上会生成 `~/.cloudflared/` 凭据。
-
-```bash
-# 1. 登录（输出一个链接，用本机浏览器打开并授权）
-ssh aliyun-modelpick 'cloudflared tunnel login'
-
-# 2. 建隧道
-ssh aliyun-modelpick 'cloudflared tunnel create modelpick'
-
-# 3. 绑定域名（feedback.myaskmate.com 已在 Cloudflare 托管）
-ssh aliyun-modelpick 'cloudflared tunnel route dns modelpick feedback.myaskmate.com'
-
-# 4. 跑起来
-ssh aliyun-modelpick 'cloudflared tunnel run modelpick'
+```
+端口实测（从外部连 8.162.13.225）：
+  22    通     ← SSH
+  80    不通   ← 被阿里云封
+  443   不通
+  8787  不通
 ```
 
-第 4 步会占住终端，建议做成 systemd 服务：
+### 方案对比
 
-```bash
-ssh aliyun-modelpick 'cloudflared service install && systemctl enable cloudflared && systemctl restart cloudflared && systemctl status cloudflared'
+| 方案 | 需要什么 | 代价 | 推荐 |
+| --- | --- | --- | --- |
+| **A. Cloudflare Tunnel** | 把 `myaskmate.com` 的 NS 改到 Cloudflare | ⚠️ **备案期间不能改** —— 备案要求域名在阿里云 | 备案前 |
+| **B. 等备案**（3 个月 + 审核） | 什么都不用做 | 等 | **推荐终态** |
+| **C. 主站一起搬到这台上** | 同 B | 要搭 CI/CD，丢 Netlify 自动部署 | 不建议 |
+
+### 方案 A 细节：Cloudflare Tunnel
+
+⚠️ **前提**：域名必须托管在 Cloudflare。你的域名现在在**阿里云**（`dns3/4.hichina.com`），
+所以要用隧道，得先把 NS 改成 Cloudflare 的 —— **但这会跟备案冲突**（备案要求域名在阿里云）。
+
+所以实际可行的顺序是：
+
+```
+备案期间（现在 → 3 个月后）
+  → 域名 NS 保持在阿里云
+  → 反馈接口只能本机访问 + 手动灌数据（curl 到 127.0.0.1:8787）
+  → 或者：用 Netlify Forms 兜底（前端已支持，见 feedback.js 的三级降级）
+
+备案通过后
+  → 阿里云 DNS 加 A 记录：feedback → 8.162.13.225
+  → certbot --nginx 签证书
+  → Nginx 反代生效，反馈通道正式上线
 ```
 
-**验证**（在自己电脑上）：
+### 如果你就是想现在就用隧道
 
-```bash
-curl https://feedback.myaskmate.com/health
-# 期望：{"ok":true,"db":"up"}
+那要付出改 NS 的代价，并且**备案要等 NS 改回来之后才能提交**（或做「接入备案」，
+把域名从 Cloudflare 接入阿里云）。这条路更绕，不建议。
 
-curl -X POST https://feedback.myaskmate.com/api/feedback \
-  -H 'Content-Type: application/json' \
-  -H 'Origin: https://myaskmate.com' \
-  -d '{"text":"通过隧道提交的测试反馈内容"}'
+### 备选：Netlify Forms 兜底（现在就能用）
+
+前端 `feedback.js` 的提交优先级是：
+
+```
+Worker/D1 endpoint  >  Netlify Forms  >  本地草稿
 ```
 
-> ⚠️ 隧道只在 `cloudflared` 进程活着时有效。进程挂了反馈就收不到，
-> 所以**要设成 systemd 服务 + 开机自启**（上面第 4 步的补充命令）。
->
-> **备案通过后**：把 DNS 解析改成 A 记录指向 `8.162.13.225`，然后停掉隧道
-> （否则两边抢同一个域名）。
+所以在隧道/备案就绪之前，只要在 Netlify 后台 **Forms → Enable form detection**，
+反馈就能通过 Netlify Forms 收到（后台导出 CSV），而 `feedback-config.js` 的
+`endpoint` 指向的服务器接口会在隧道没通时返回连接错误 —— 前端会自动降级，
+不会假装已提交。
+
+> 但这样反馈就落在 Netlify Forms 而不是自建 PostgreSQL 里了。
+> 等备案完成后 endpoint 通了，数据自然就转到自建库。
 
 ---
 

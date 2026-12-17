@@ -114,7 +114,7 @@ window.MP_MODELS = [
     priceIn: 13, priceOut: 68, priceConf: 'official', priceNote: '火山方舟渠道价；缓存命中输入 ¥1.3/M；Batch 6 折',
     ctx: 1048576, maxOut: 262144, speed: 4.0, open: false,
     modalities: ['text', 'image'],
-    dims: { reasoning: 8.9, coding: 9.3, writing: 9.4, chinese: 9.2, longctx: 10, vision: 7.8, speed: 4.0, value: 5.2, agent: 9.4, math: 8.6 },
+    dims: { reasoning: 8.9, coding: 9.3, writing: 9.4, chinese: 9.2, longctx: 10, vision: 7.8, speed: 6.9, value: 9.3, agent: 9.4, math: 8.6 },
     desc: '长文档与深度研究里公认的第一梯队：1M 上下文、262K 输出，擅长把几十份材料揉成一份有观点的报告。价格贵，但「一次读完整套资料」的能力值这个价。',
     strengths: ['1M 上下文 + 262K 输出，长文续写几乎不断片', '中文长报告结构感强，观点密度高', 'Agent 与工具链成熟，适合深度研究'],
     weaknesses: ['输出价 ¥68/M，长文成本高', '速度偏慢，不适合实时对话'],

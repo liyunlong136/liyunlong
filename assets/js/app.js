@@ -1711,7 +1711,8 @@
     $('aboutTrack').innerHTML = '<div class="kv"><div><span>匿名 ID</span><b>' + esc(s.id) + '</b></div>' +
       '<div><span>本地记录事件</span><b>' + s.total + ' 条</b></div></div>' +
       '<div class="src">' + (rows || '<div>还没有事件</div>') + '</div>' +
-      '<p class="hint-line">只存在这台设备的 localStorage，不上传、不跨站跟踪；清空浏览器即重置。</p>';
+      '<p class="hint-line">上面这些事件只存在这台设备的 localStorage，不上传、不跨站跟踪；清空浏览器即重置。' +
+      '本站另外使用 Netlify 的匿名访问统计（页面访问量），它不设 cookie，也不记录你输入的内容。</p>';
   }
 
   /* ================= 全局搜索 ================= */

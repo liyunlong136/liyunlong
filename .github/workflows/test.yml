@@ -26,6 +26,11 @@ jobs:
           npm install --omit=dev --no-audit --no-fund
           node --test feedback-core.test.mjs app.test.mjs
 
+      # 12-17 新增：匿名统计的 Netlify Function 测试
+      # 重点是隐私边界（白名单字段过滤）与「统计失败不影响访客」
+      - name: Analytics function tests
+        run: node --test netlify/functions/analytics.test.mjs
+
       - name: Build static pages
         run: node tools/build-pages.mjs
 

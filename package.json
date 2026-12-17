@@ -6,6 +6,9 @@
     "build": "node tools/build-pages.mjs && node tools/fix-lastmod.js",
     "test": "node tests/engine.test.mjs"
   },
+  "dependencies": {
+    "@netlify/blobs": "^7.0.0"
+  },
   "engines": {
     "node": ">=18"
   }

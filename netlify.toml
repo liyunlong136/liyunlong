@@ -9,6 +9,15 @@
   # 注：datasets/（内部数据集 22.9MB）由仓库根的 .netlifyignore 排除，不参与部署。
 
 
+# 匿名访问统计：前端上报到 /api/analytics，这里转到 Netlify Function。
+# ⚠️ Function 需要在 Netlify 后台启用 Blobs（免费额度够用）。
+#    没启用的话统计会静默失败，站点功能不受影响。
+[[redirects]]
+  from = "/api/analytics"
+  to = "/.netlify/functions/analytics"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -21,6 +30,7 @@
     # connect-src 留出 Supabase（评分聚合，未配置时不发起请求也不受影响）。
     # 'unsafe-inline' 保留给 index.html 里的内联 JSON-LD 与少量 style 属性——
     # 去掉会直接导致页面报错，比留着风险更实际。
+    # 匿名统计走同源的 /api/analytics，不需要额外放行 connect-src。
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
 # 静态页不缓存，HTML 每次回源校验；静态资源可以长缓存

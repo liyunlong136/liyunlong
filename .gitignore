@@ -4,6 +4,9 @@ jsdomtmp/
 nl-site.json
 update-prices/
 
+# Netlify 本地构建产物（函数编译缓存、状态目录）
+.netlify/
+
 # 服务器部署的环境变量（含数据库密码与 APP_SECRET），绝不能进 git
 deploy/.env
 server/.env

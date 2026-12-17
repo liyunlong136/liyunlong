@@ -525,9 +525,10 @@
         <h3>免费承诺</h3>
         <p>本站无登录、无广告、不卖课。数据分三类，边界写在这里：</p>
         <ul class="privacy-list">
-          <li><b>本地</b>：选型、文件解析、成本估算和历史记录都在浏览器里完成；文件内容不上传服务器。</li>
+          <li><b>本地</b>：选型、文件解析、成本估算和历史记录都在浏览器里完成；文件内容不上传服务器。站内记录的行为事件（点了什么、看了哪些模型）也只存在你的浏览器里。</li>
           <li><b>第三方</b>：PK 真跑不是本地功能。只有你主动填写 Key 并确认后，问题与提示词才会发送给你选择的模型厂商；不填 Key 时只做结构与成本对比，不发送任何内容。</li>
           <li><b>站长</b>：你主动提交的反馈会进入站长邮箱或 Netlify Forms 后台，用于处理问题；不会进入模型厂商。默认不附带设备信息，勾选「附上页面与浏览器信息」才会带上。</li>
+          <li><b>访问统计</b>：本站使用 Netlify 的匿名访问统计，了解页面访问量和核心功能使用情况。它不设 cookie、不做跨站追踪、不用于广告，也<b>不记录你输入的问题、上传的文件或 API Key</b>。你也可以完全不访问本站来避免被统计。</li>
         </ul>
         <p>评分只保存在本机，不参与全站总榜。站点目前没有公共评分，也没有广告追踪。</p>
       </div>
@@ -546,7 +547,7 @@
           <div id="aboutPriceSync"></div>
         </div>
         <div class="panel" style="margin-top:16px">
-          <div class="panel-head"><h2>匿名统计（只存本地）</h2></div>
+          <div class="panel-head"><h2>匿名统计</h2></div>
           <div id="aboutTrack"></div>
         </div>
         <div class="panel" style="margin-top:16px">
@@ -702,6 +703,13 @@
 <script src="assets/js/data/algorithms.js"></script>
 <script src="assets/js/data/tasks.js"></script>
 <script src="assets/js/data/prompts-extra.js"></script>
+<!-- 匿名访问统计（assets/js/analytics.js）
+     上报页面路径、referrer、设备与语言，用于了解访问量。
+     不设 cookie、不做跨站追踪、不记录你输入的问题/文件/API Key。
+     ⚠️ 需要在 Netlify 后台 → 站点 → Analytics → 启用 才有数据；
+        未启用时脚本只是不做事，不影响站点功能。
+     关于页的隐私说明与此保持一致。 -->
+<script defer src="assets/js/analytics.js"></script>
 <script src="assets/js/track.js"></script>
 <script src="assets/js/prompt-kit.js"></script>
 <script src="assets/js/file-analyzer.js"></script>

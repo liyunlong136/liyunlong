@@ -27,7 +27,7 @@ window.MP_MODELS_GLOBAL6 = (window.MP_MODELS_GLOBAL6 || []).concat([
     modalities: ['text', 'image'],
     license: '商业 API', params: '未公开', status: 'active', apiModelId: 'glm-5.4',
     regionAvailability: '国内直连可用',
-    dims: { reasoning: 9, coding: 9.7, writing: 8.6, chinese: 9.0, longctx: 9.4, vision: 7.0, speed: 5.6, value: 6.6, agent: 9.6, math: 9.0 },
+    dims: { reasoning: 9, coding: 9.7, writing: 8.6, chinese: 9.0, longctx: 9.4, vision: 7.0, speed: 8.8, value: 9.2, agent: 9.6, math: 9.0 },
     desc: '智谱 GLM 家族的新旗舰。代码与 Agent 能力继续往上走，上下文扩到 100 万，国内直连延迟低。',
     strengths: ['代码与 Agent 强', '100 万上下文', '国内直连'],
     weaknesses: ['视觉能力一般', '价格比 GLM-5.3 高'],

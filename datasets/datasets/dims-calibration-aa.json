@@ -1,0 +1,393 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-17T09:55:43.107Z",
+    "source": "datasets/raw/artificial-analysis-leaderboard.json",
+    "note": "AA 完整榜单（210 模型）校准 speed 与 value。只动 L5。",
+    "rejected_basis": "OpenRouter Implementation 任务花费份额 —— 与站内 coding 的 ρ 仅 0.088，已弃用"
+  },
+  "matched_count": 19,
+  "speed_plan": [
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "vendor": "Google",
+      "tier": 2,
+      "time_min": 1.5,
+      "current": 10,
+      "target": 9.8,
+      "ttft": 4.76
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "NVIDIA Nemotron 3.5 Lightning",
+      "vendor": "NVIDIA",
+      "tier": 3,
+      "time_min": 3.4,
+      "current": 9,
+      "target": 9.6,
+      "ttft": 11.14
+    },
+    {
+      "id": "command-a",
+      "name": "Command A",
+      "vendor": "Cohere",
+      "tier": 3,
+      "time_min": 3.8,
+      "current": 7.4,
+      "target": 9.6,
+      "ttft": 15.1
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "tier": 4,
+      "time_min": 8.5,
+      "current": 7.8,
+      "target": 9.2,
+      "ttft": 72.38
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "tier": 5,
+      "time_min": 10.1,
+      "current": 5.4,
+      "target": 9.1,
+      "ttft": 122.15
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "vendor": "Meta",
+      "tier": 5,
+      "time_min": 12.7,
+      "current": 5,
+      "target": 8.9,
+      "ttft": 24.02
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "tier": 5,
+      "time_min": 13.2,
+      "current": 6.4,
+      "target": 8.9,
+      "ttft": 43.05
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "vendor": "智谱 AI",
+      "tier": 5,
+      "time_min": 13.3,
+      "current": 5.6,
+      "target": 8.8,
+      "ttft": 42.19
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "tier": 4,
+      "time_min": 14.8,
+      "current": 8.6,
+      "target": 8.7,
+      "ttft": 226.11
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "tier": 4,
+      "time_min": 16.9,
+      "current": 6,
+      "target": 8.6,
+      "ttft": 243.63
+    },
+    {
+      "id": "grok-4.7",
+      "name": "Grok 4.7",
+      "vendor": "xAI",
+      "tier": 5,
+      "time_min": 18.1,
+      "current": 5.8,
+      "target": 8.5,
+      "ttft": 57.87
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google",
+      "tier": 5,
+      "time_min": 19.8,
+      "current": 5.2,
+      "target": 8.3,
+      "ttft": 53.63
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "tier": 5,
+      "time_min": 24.3,
+      "current": 4.8,
+      "target": 8,
+      "ttft": 67.46
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "vendor": "Google",
+      "tier": 4,
+      "time_min": 24.7,
+      "current": 5,
+      "target": 7.9,
+      "ttft": 45.19
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "tier": 5,
+      "time_min": 25.7,
+      "current": 4.4,
+      "target": 7.8,
+      "ttft": 384.26
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "tier": 5,
+      "time_min": 32.6,
+      "current": 6.6,
+      "target": 7.3,
+      "ttft": 269.34
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "vendor": "智谱 AI",
+      "tier": 2,
+      "time_min": 36.3,
+      "current": 8.6,
+      "target": 7,
+      "ttft": 104.44
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "月之暗面",
+      "tier": 5,
+      "time_min": 37,
+      "current": 4,
+      "target": 6.9,
+      "ttft": 180.1
+    },
+    {
+      "id": "claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "tier": 5,
+      "time_min": 42.2,
+      "current": 3.4,
+      "target": 6.5,
+      "ttft": 302.19
+    }
+  ],
+  "value_plan": [
+    {
+      "id": "command-a",
+      "name": "Command A",
+      "vendor": "Cohere",
+      "tier": 3,
+      "cost_usd": 0,
+      "current": 7.2,
+      "target": 9.8,
+      "intel": 6
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "tier": 4,
+      "cost_usd": 0.2,
+      "current": 9.6,
+      "target": 9.8,
+      "intel": 28
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "NVIDIA Nemotron 3.5 Lightning",
+      "vendor": "NVIDIA",
+      "tier": 3,
+      "cost_usd": 0.24,
+      "current": 9.6,
+      "target": 9.8,
+      "intel": 6
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "vendor": "智谱 AI",
+      "tier": 2,
+      "cost_usd": 0.58,
+      "current": 9.8,
+      "target": 9.7,
+      "intel": 28
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "vendor": "Google",
+      "tier": 2,
+      "cost_usd": 0.69,
+      "current": 9.6,
+      "target": 9.7,
+      "intel": 12
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "tier": 4,
+      "cost_usd": 0.96,
+      "current": 7.2,
+      "target": 9.7,
+      "intel": 51
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "tier": 5,
+      "cost_usd": 1.01,
+      "current": 5.6,
+      "target": 9.7,
+      "intel": 57
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "tier": 4,
+      "cost_usd": 1.87,
+      "current": 9.6,
+      "target": 9.6,
+      "intel": 37
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "tier": 5,
+      "cost_usd": 3.16,
+      "current": 7.2,
+      "target": 9.4,
+      "intel": 54
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "月之暗面",
+      "tier": 5,
+      "cost_usd": 3.68,
+      "current": 5.2,
+      "target": 9.3,
+      "intel": 47
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "vendor": "智谱 AI",
+      "tier": 5,
+      "cost_usd": 5.08,
+      "current": 6.6,
+      "target": 9.2,
+      "intel": 42
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google",
+      "tier": 5,
+      "cost_usd": 6.44,
+      "current": 4.6,
+      "target": 9,
+      "intel": 62
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "vendor": "Meta",
+      "tier": 5,
+      "cost_usd": 6.95,
+      "current": 4.4,
+      "target": 8.9,
+      "intel": 44
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "vendor": "Google",
+      "tier": 4,
+      "cost_usd": 7.06,
+      "current": 3.8,
+      "target": 8.9,
+      "intel": 51
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "tier": 5,
+      "cost_usd": 7.76,
+      "current": 3.8,
+      "target": 8.8,
+      "intel": 60
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "tier": 5,
+      "cost_usd": 10.02,
+      "current": 6.6,
+      "target": 8.6,
+      "intel": 55
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "tier": 5,
+      "cost_usd": 10.04,
+      "current": 4.6,
+      "target": 8.6,
+      "intel": 59
+    },
+    {
+      "id": "grok-4.7",
+      "name": "Grok 4.7",
+      "vendor": "xAI",
+      "tier": 5,
+      "cost_usd": 12.43,
+      "current": 6.4,
+      "target": 8.3,
+      "intel": 35
+    },
+    {
+      "id": "claude-fable-5.2",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "tier": 5,
+      "cost_usd": 26.54,
+      "current": 2.4,
+      "target": 6.5,
+      "intel": 65
+    }
+  ]
+}

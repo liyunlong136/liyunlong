@@ -84,8 +84,9 @@ jobs:
       - name: Health check
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
           sleep 5
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
-            root@${{ secrets.DEPLOY_HOST }} \
-            'curl -sS --max-time 10 http://127.0.0.1/health && echo && ls /var/www/modelpick | head -5'
+            ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} \
+            'curl -sS --max-time 10 http://127.0.0.1/health && echo && sudo ls /var/www/modelpick | head -5'

@@ -1,10 +1,15 @@
 /* 反馈入口：默认保存在本地；配置 endpoint 后可直传；未配置时回落到 Netlify Forms。 */
 (function () {
   var FB = window.MP_FEEDBACK || {};
+  /* 后端地址可放在 MP_BACKEND.feedback（见 assets/js/backend-config.js），
+     优先于 MP_FEEDBACK.endpoint —— 这样换后端只改一个文件。 */
+  if (window.MP_BACKEND && window.MP_BACKEND.feedback) {
+    FB.endpoint = window.MP_BACKEND.feedback;
+  }
   var ONLINE = !!FB.endpoint;
   var HAS_CHANNEL = !!(FB.email || FB.github);
   /* Netlify Forms 兜底：同域 POST，无需 CORS，部署即用。
-     优先级：Worker/D1 endpoint > Netlify Forms > 本地草稿 */
+     优先级：自建后端 endpoint > Netlify Forms > 本地草稿 */
   var USE_NETLIFY_FORMS = !ONLINE && !!(document.querySelector('form[name="mp-feedback"]'));
   var CAN_SUBMIT = ONLINE || USE_NETLIFY_FORMS;
   var TYPES = [

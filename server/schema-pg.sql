@@ -34,3 +34,35 @@ CREATE INDEX IF NOT EXISTS idx_feedback_type ON feedback(type);
 CREATE INDEX IF NOT EXISTS idx_feedback_created ON feedback(created_at DESC);
 -- 低评分优先（待处理清单）
 CREATE INDEX IF NOT EXISTS idx_feedback_rating ON feedback(rating) WHERE rating > 0 AND rating <= 2;
+
+
+-- ---------------------------------------------------------------------------
+-- 匿名访问统计（12-17 新增）
+--
+-- ⚠️ 隐私边界：这张表**只允许**存下面这些字段。
+--    前端多传的字段一律不存（服务端用白名单过滤，见 server/analytics-core.mjs）。
+--    不存问题正文、不存上传文件、不存 API Key、不存反馈内容。
+--
+-- aid 是浏览器本地生成的随机 ID，不与任何账号关联、不跨站。
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS analytics (
+  id            BIGSERIAL PRIMARY KEY,
+  aid           TEXT NOT NULL DEFAULT '',  -- 浏览器本地随机 ID（不可逆关联到人）
+  path          TEXT NOT NULL DEFAULT '',  -- 页面路径
+  ref           TEXT NOT NULL DEFAULT '',  -- referrer（截断）
+  lang          TEXT NOT NULL DEFAULT '',  -- 浏览器语言
+  w             INTEGER,                   -- 视口宽
+  dpr           NUMERIC(4,2),              -- 设备像素比
+  ts            BIGINT,                    -- 客户端时间戳
+  ip            TEXT NOT NULL DEFAULT '',  -- 来源 IP（用于去重计数，不做用户画像）
+  ua            TEXT NOT NULL DEFAULT '',  -- User-Agent
+  referrer_host TEXT NOT NULL DEFAULT '',  -- referrer 的 host（不带路径与参数）
+  received_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- 按天统计访问量
+CREATE INDEX IF NOT EXISTS idx_analytics_received ON analytics(received_at DESC);
+-- 按页面统计（看哪些页面有人看）
+CREATE INDEX IF NOT EXISTS idx_analytics_path ON analytics(path);
+-- 按匿名 ID 去重（算独立访客）
+CREATE INDEX IF NOT EXISTS idx_analytics_aid ON analytics(aid);

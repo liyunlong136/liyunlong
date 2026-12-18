@@ -1,0 +1,91 @@
+name: deploy
+
+# 12-17 新增：Netlify 免费构建额度用完，改用自建服务器托管 + 自动部署。
+#
+# 流程：push main → 测试 → 构建静态页 → rsync 到服务器 → 重载 Nginx
+#
+# ⚠️ 需要在仓库 Settings → Secrets 里配：
+#   DEPLOY_HOST     服务器 IP（8.162.13.225）
+#   DEPLOY_USER     部署用户（deploy）
+#   DEPLOY_SSH_KEY  该用户的私钥（不是本机的）
+#
+# 备案未通过前，主站对外仍走 Netlify（已上线的版本不受影响）；
+# 这个工作流先跑通，等备案通过 + DNS 切换后就是唯一入口。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Engine tests
+        run: node tests/engine.test.mjs
+
+      - name: Feedback API tests
+        working-directory: server
+        run: |
+          npm install --omit=dev --no-audit --no-fund
+          node --test feedback-core.test.mjs app.test.mjs
+
+      - name: Analytics function tests
+        run: node --test netlify/functions/analytics.test.mjs
+
+      - name: Build static pages
+        run: |
+          node tools/build-pages.mjs
+          node tools/fix-lastmod.js
+
+      - name: SEO submission readiness check
+        run: node tools/seo-submit.mjs check
+
+      - name: Check for dead links
+        run: node tools/check-deadlinks.mjs .
+
+      # ---- 部署到服务器 ----
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H ${{ secrets.DEPLOY_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          rsync -az --delete \
+            --exclude '.git/' --exclude 'node_modules/' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            . ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/opt/modelpick/repo/
+
+      - name: Publish site
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
+            ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} \
+            'sudo bash /opt/modelpick/repo/deploy/deploy-site.sh /opt/modelpick/repo'
+
+      - name: Health check
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          sleep 5
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
+            root@${{ secrets.DEPLOY_HOST }} \
+            'curl -sS --max-time 10 http://127.0.0.1/health && echo && ls /var/www/modelpick | head -5'

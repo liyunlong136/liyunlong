@@ -703,12 +703,14 @@
 <script src="assets/js/data/algorithms.js"></script>
 <script src="assets/js/data/tasks.js"></script>
 <script src="assets/js/data/prompts-extra.js"></script>
+<!-- 后端地址配置（反馈接口 / 匿名统计的地址都放这里，换后端只改这一个文件） -->
+<script src="assets/js/backend-config.js"></script>
 <!-- 匿名访问统计（assets/js/analytics.js）
      上报页面路径、referrer、设备与语言，用于了解访问量。
      不设 cookie、不做跨站追踪、不记录你输入的问题/文件/API Key。
-     ⚠️ 需要在 Netlify 后台 → 站点 → Analytics → 启用 才有数据；
-        未启用时脚本只是不做事，不影响站点功能。
-     关于页的隐私说明与此保持一致。 -->
+     地址优先读 assets/js/backend-config.js 的 MP_BACKEND.analytics；
+     没配置时用同源的 /api/analytics（Netlify 部署）。
+     两处都没有时上报静默失败，不影响站点功能。 -->
 <script defer src="assets/js/analytics.js"></script>
 <script src="assets/js/track.js"></script>
 <script src="assets/js/prompt-kit.js"></script>

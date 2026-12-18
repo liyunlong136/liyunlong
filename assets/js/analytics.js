@@ -1,32 +1,29 @@
-/* Netlify Analytics —— 匿名访问统计
+/* 匿名访问统计 —— 上报页面访问情况，用于了解有多少人访问、看了哪些页面。
  *
- * 为什么站内自带这份而不是引 CDN：
- *   · Netlify 官方推荐的做法是「后台启用 Analytics，Netlify 自动往页面里注入
- *     /js/netlify-analytics.js」。但那样脚本不在仓库里，
- *     本地打开 index.html 会出现一条 404（不影响功能，但会误导检查工具）。
- *   · 自带一份反而更可控：没有外部依赖、没有第三方脚本被劫持的风险，
- *     而且能明确写出「到底上报了什么」。
+ * ⚠️ 上报地址是可配置的：
+ *   默认用同源的 /api/analytics。
+ *   但如果主站不在同一个后端（比如 Netlify 构建额度用完了、主站要迁到自建服务器），
+ *   就在 window.MP_ANALYTICS_ENDPOINT 里写绝对地址，例如
+ *     window.MP_ANALYTICS_ENDPOINT = 'https://feedback.myaskmate.com/api/analytics';
+ *   读法：优先读 window.MP_ANALYTICS_ENDPOINT，没有就用同源路径。
  *
  * 它上报什么：
- *   · 页面路径、referrer、浏览器与设备类型、语言、国家地区（由 Netlify 边缘节点判定）
+ *   · 页面路径、referrer、浏览器语言、视口宽度、设备像素比、时间戳
+ *   · 一个本地随机生成的匿名 ID（不与任何账号关联、不跨站）
  * 它不碰什么：
  *   · 你输入的问题正文、上传的文件、API Key、反馈内容 —— 这些都不会被读
  *   · 不设 cookie、不做跨站追踪、不用于广告
  *
- * 生效条件：Netlify 后台 → 站点 → Analytics → 启用。
- * 没启用时这个脚本只是加载了、什么也不做，站点功能完全不受影响。
+ * 生效条件：后端有可用的 /api/analytics 端点。
+ * 没有的话上报会失败并静默忽略，站点功能完全不受影响。
  */
 (function () {
   if (window.__mpAnalyticsLoaded) return;
   window.__mpAnalyticsLoaded = true;
 
-  // 未启用时 Netlify 不会定义这个全局，脚本直接不做事
-  if (typeof window.netlifyAnalytics === 'undefined') {
-    // 后台启用后，Netlify 会在页面里注入 netlify-analytics.js 并定义全局。
-    // 如果那一刻全局还不存在（注入顺序问题），退回到标准端点上报。
-  }
-
-  var endpoint = '/api/analytics';
+  var endpoint = window.MP_ANALYTICS_ENDPOINT
+    || (window.MP_BACKEND && window.MP_BACKEND.analytics)
+    || '/api/analytics';
 
   function payload() {
     return {
@@ -61,6 +58,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: body,
         keepalive: true,
+        mode: endpoint.charAt(0) === '/' ? 'same-origin' : 'cors',
       }).catch(function () { });
     } catch (e) { }
   }

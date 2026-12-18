@@ -19,6 +19,7 @@
  */
 import http from 'node:http';
 import { normalizeFeedback, hashIp, rateLimitKeys, RATE_LIMIT, CORS_HEADERS, LIMITS } from './feedback-core.mjs';
+import { pickAnalyticsFields, safeHost } from './analytics-core.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
 const DATABASE_URL = process.env.DATABASE_URL || '';
@@ -119,6 +120,45 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       return json(res, 503, { ok: false, db: 'down', error: e.message });
     }
+  }
+
+  // 匿名访问统计：只收白名单字段，存到 feedback 同库的另一张表。
+  // ⚠️ 统计失败不能影响访客 —— 任何异常都返回 200。
+  if (url.pathname === '/api/analytics') {
+    if (req.method !== 'POST') return json(res, 405, { error: 'method not allowed' });
+    let payload;
+    try {
+      const raw = await readBody(req, 2000);
+      payload = JSON.parse(raw || '{}');
+    } catch (e) {
+      return json(res, 200, { ok: true });   // 解析失败也静默放过
+    }
+    const rec = pickAnalyticsFields(payload);
+    if (!rec.path) return json(res, 200, { ok: true });
+    try {
+      const db = await getPool();
+      const ip = clientIp(req);
+      await db.query(
+        'INSERT INTO analytics (aid, path, ref, lang, w, dpr, ts, ip, ua, referrer_host, received_at) ' +
+        'VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',
+        [
+          String(rec.aid || '').slice(0, 64),
+          String(rec.path || '').slice(0, 200),
+          String(rec.ref || '').slice(0, 200),
+          String(rec.lang || '').slice(0, 32),
+          rec.w != null ? Number(rec.w) : null,
+          rec.dpr != null ? Number(rec.dpr) : null,
+          rec.ts != null ? Number(rec.ts) : Date.now(),
+          ip ? ip.slice(0, 64) : '',
+          String(req.headers['user-agent'] || '').slice(0, 300),
+          safeHost(req.headers.referer || ''),
+          new Date().toISOString(),
+        ]
+      );
+    } catch (e) {
+      console.error('[analytics] insert failed:', e.message);
+    }
+    return json(res, 200, { ok: true });
   }
 
   if (url.pathname !== '/api/feedback') {
